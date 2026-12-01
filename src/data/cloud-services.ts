@@ -57,6 +57,7 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'Cognito', proto: 'JSON 1.1', category: 'identity', url: 'https://aws.amazon.com/cognito/', since: '1.0.0' },
   { name: 'KMS', proto: 'JSON 1.1', category: 'security', url: 'https://aws.amazon.com/kms/', since: '1.0.0' },
   { name: 'Kinesis', proto: 'JSON 1.1', category: 'messaging', url: 'https://aws.amazon.com/kinesis/data-streams/', since: '1.0.0' },
+  { name: 'Kinesis Video Streams', proto: 'REST JSON', category: 'messaging', url: 'https://aws.amazon.com/kinesis/video-streams/', since: 'main' },
   { name: 'Secrets Manager', proto: 'JSON 1.1', category: 'security', url: 'https://aws.amazon.com/secrets-manager/', since: '1.0.0' },
   { name: 'SSM Parameter Store', proto: 'JSON 1.1', category: 'devtools', url: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html', since: '1.0.0' },
   { name: 'CloudFormation', proto: 'Query', category: 'devtools', url: 'https://aws.amazon.com/cloudformation/', since: '1.0.0' },
@@ -123,7 +124,7 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'EFS', proto: 'REST JSON', category: 'storage', url: 'https://docs.aws.amazon.com/efs/', since: '2.0.0' },
   { name: 'Redshift', proto: 'Query + Postgres', category: 'analytics', docker: 'default', url: 'https://docs.aws.amazon.com/redshift/', since: '2.0.0' },
   { name: 'EMR Serverless', proto: 'REST JSON', category: 'analytics', url: 'https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/', since: '2.0.0' },
-  { name: 'EMR on EKS', proto: 'REST JSON', category: 'analytics', url: 'https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/', since: 'main' },
+  { name: 'EMR on EKS', proto: 'REST JSON', category: 'analytics', url: 'https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/', since: '2.6.0' },
   { name: 'Lake Formation', proto: 'REST JSON', category: 'analytics', url: 'https://docs.aws.amazon.com/lake-formation/', since: '2.0.0' },
   { name: 'ELB Classic', proto: 'Query', category: 'networking', url: 'https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/', since: '2.0.0' },
   { name: 'Route 53 Resolver', proto: 'JSON 1.1', category: 'networking', url: 'https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html', since: '2.0.0' },
@@ -207,8 +208,8 @@ export const AZURE_SERVICES: CloudService[] = [
   { name: 'ARM Deployments', proto: 'ARM · Templates', category: 'devtools', url: 'https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/', since: '0.16.0' },
   { name: 'Resource Graph', proto: 'ARM · KQL', category: 'devtools', url: 'https://learn.microsoft.com/en-us/azure/governance/resource-graph/', since: '0.16.0' },
   { name: 'Management Groups', proto: 'ARM · REST JSON', category: 'identity', url: 'https://learn.microsoft.com/en-us/azure/governance/management-groups/', since: '0.16.0' },
-  { name: 'IoT Hub', proto: 'ARM · access policies', category: 'messaging', url: 'https://learn.microsoft.com/en-us/azure/iot-hub/', since: 'main' },
-  { name: 'AI Search', proto: 'ARM · REST JSON · indexes', category: 'analytics', url: 'https://learn.microsoft.com/en-us/azure/search/', since: 'main' },
+  { name: 'IoT Hub', proto: 'ARM · access policies', category: 'messaging', url: 'https://learn.microsoft.com/en-us/azure/iot-hub/', since: '0.18.0' },
+  { name: 'AI Search', proto: 'ARM · REST JSON · indexes', category: 'analytics', url: 'https://learn.microsoft.com/en-us/azure/search/', since: '0.18.0' },
 ];
 
 export const GCP_SERVICES: CloudService[] = [
@@ -240,7 +241,7 @@ export const GCP_SERVICES: CloudService[] = [
   { name: 'Locations', proto: 'gRPC · REST JSON', category: 'devtools', url: 'https://cloud.google.com/docs/geography-and-regions', since: '0.11.0' },
   { name: 'Compute Engine', proto: 'REST JSON · LRO', category: 'compute', url: 'https://cloud.google.com/compute/docs', since: '0.10.0' },
   { name: 'Cloud Billing', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs', since: '0.12.0' },
-  { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: 'main' },
+  { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: '0.14.0' },
 ];
 
 export const OCI_SERVICES: CloudService[] = [
@@ -255,12 +256,20 @@ export const OCI_SERVICES: CloudService[] = [
   { name: 'Organizations', proto: 'REST JSON', category: 'identity', url: 'https://docs.oracle.com/en-us/iaas/Content/General/organization/home.htm', since: '0.6.0' },
   { name: 'Governance Rules', proto: 'REST JSON', category: 'security', url: 'https://docs.oracle.com/en-us/iaas/Content/General/organization/add-governance.htm', since: '0.6.0' },
   { name: 'PostgreSQL', proto: 'REST JSON + PostgreSQL wire', category: 'database', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/postgresql/home.htm', since: '0.6.0' },
-  { name: 'Events', proto: 'REST JSON · rules', category: 'messaging', url: 'https://docs.oracle.com/en-us/iaas/Content/Events/home.htm', since: 'main' },
-  { name: 'Notifications', proto: 'REST JSON · topics / subscriptions', category: 'messaging', url: 'https://docs.oracle.com/en-us/iaas/Content/Notification/home.htm', since: 'main' },
-  { name: 'Monitoring', proto: 'REST JSON · MQL / alarms', category: 'observability', url: 'https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm', since: 'main' },
-  { name: 'Logging', proto: 'REST JSON · ingestion / search', category: 'observability', url: 'https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm', since: 'main' },
-  { name: 'Networking (VCN)', proto: 'REST JSON · core network', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/overview.htm', since: 'main' },
-  { name: 'Container Registry', proto: 'REST JSON · registry:2', category: 'containers', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/Registry/home.htm', since: 'main' },
+  { name: 'Events', proto: 'REST JSON · rules', category: 'messaging', url: 'https://docs.oracle.com/en-us/iaas/Content/Events/home.htm', since: '0.8.0' },
+  { name: 'Notifications', proto: 'REST JSON · topics / subscriptions', category: 'messaging', url: 'https://docs.oracle.com/en-us/iaas/Content/Notification/home.htm', since: '0.8.0' },
+  { name: 'Monitoring', proto: 'REST JSON · MQL / alarms', category: 'observability', url: 'https://docs.oracle.com/en-us/iaas/Content/Monitoring/home.htm', since: '0.8.0' },
+  { name: 'Logging', proto: 'REST JSON · ingestion / search', category: 'observability', url: 'https://docs.oracle.com/en-us/iaas/Content/Logging/home.htm', since: '0.8.0' },
+  { name: 'Networking (VCN)', proto: 'REST JSON · core network', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/overview.htm', since: '0.8.0' },
+  { name: 'Container Registry', proto: 'REST JSON · registry:2', category: 'containers', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/Registry/home.htm', since: '0.8.0' },
+  { name: 'MySQL HeatWave', proto: 'REST JSON + MySQL wire', category: 'database', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/mysql-database/home.htm', since: '0.8.0' },
+  { name: 'Autonomous Database', proto: 'REST JSON', category: 'database', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/index.html', since: '0.8.0' },
+  { name: 'OCI Cache', proto: 'REST JSON + Redis / Valkey', category: 'database', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/ocicache/home.htm', since: '0.8.0' },
+  { name: 'NoSQL Database', proto: 'REST JSON · DDL / SQL', category: 'database', url: 'https://docs.oracle.com/en-us/iaas/nosql-database/index.html', since: '0.8.0' },
+  { name: 'DNS', proto: 'REST JSON · zones / views', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/DNS/home.htm', since: '0.8.0' },
+  { name: 'Container Instances', proto: 'REST JSON', category: 'containers', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/container-instances/home.htm', since: '0.8.0' },
+  { name: 'API Gateway', proto: 'REST JSON · deployments', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/APIGateway/home.htm', since: '0.8.0' },
+  { name: 'Load Balancer', proto: 'REST JSON · control plane', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/Balance/home.htm', since: '0.8.0' },
 ];
 
 for (const [label, list, expected] of [

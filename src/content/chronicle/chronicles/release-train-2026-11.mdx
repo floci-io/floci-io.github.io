@@ -1,0 +1,63 @@
+---
+title: "Release Train: November 2026"
+subtitle: "A Little More on Its Own"
+description: "A pending pod gets a node, a PostgreSQL row turns up in Redshift, a down service trips an alert. What the November 30 releases of all four emulators let you do, who built it, and what is still unfinished."
+pubDate: 2026-11-30
+author: hectorvent
+tags: [release, announcement, open-source]
+heroImage: /chronicle/release-train-2026-11/cover.webp
+draft: true
+---
+
+Last month I wrote that things in Floci had started to [really run](/chronicle/release-train-2026-10/). This month, a few of them started to happen without anyone asking.
+
+A pending pod gets a node. A row written to PostgreSQL turns up in Redshift. A service that stops answering trips an alert. Nobody calls an API for any of it. It's still an emulator, and there are rough edges, but it's a little closer to how the real clouds feel to work with. Almost all of it came from people in the community, so most of this post is about them.
+
+- **AWS**: `floci/floci` [2.6.0](https://github.com/floci-io/floci/releases/tag/2.6.0)
+- **Azure**: `floci/floci-az` [0.18.0](https://github.com/floci-io/floci-az/releases/tag/0.18.0)
+- **Google Cloud**: `floci/floci-gcp` [0.14.0](https://github.com/floci-io/floci-gcp/releases/tag/0.14.0)
+- **Oracle Cloud**: `floci/floci-oci` [0.8.0](https://github.com/floci-io/floci-oci/releases/tag/0.8.0)
+
+## What you can do now
+
+**Let EKS Auto Mode look after your nodes.** [@mrfelek](https://github.com/mrfelek) built this one patiently, a piece at a time. When a pod has nowhere to run, a node is launched for it ([#9444](https://github.com/floci-io/floci/pull/9444)). When a node sits empty past its pool's `consolidateAfter`, it goes away ([#9465](https://github.com/floci-io/floci/pull/9465)), the way Karpenter does it. A LoadBalancer Service gets a Network Load Balancer, and an ALB Ingress gets an Application Load Balancer ([#9357](https://github.com/floci-io/floci/pull/9357), [#9413](https://github.com/floci-io/floci/pull/9413)).
+
+**Watch your data move on its own.** [@vuthehuyht](https://github.com/vuthehuyht) brought RDS zero-ETL integrations. Floci loads the source into Redshift, then follows PostgreSQL's change stream and applies each row as it changes ([#9353](https://github.com/floci-io/floci/pull/9353), [#9447](https://github.com/floci-io/floci/pull/9447)). They also made records on a Kinesis stream or an MSK topic flow into a Redshift streaming materialized view ([#8880](https://github.com/floci-io/floci/pull/8880), [#9206](https://github.com/floci-io/floci/pull/9206)).
+
+**Find out when something breaks.** This one I worked on myself. On GCP, Cloud Monitoring now evaluates your alert policies and actually probes the URLs in your uptime checks ([#702](https://github.com/floci-io/floci-gcp/pull/702), [#703](https://github.com/floci-io/floci-gcp/pull/703)), and log sinks deliver to Pub/Sub and BigQuery ([#701](https://github.com/floci-io/floci-gcp/pull/701)).
+
+**Push an image once on OCI.** Oracle Cloud got a local Container Registry ([#131](https://github.com/floci-io/floci-oci/pull/131)). Push an image there and OKE and Functions can pull it ([#147](https://github.com/floci-io/floci-oci/pull/147), [#140](https://github.com/floci-io/floci-oci/pull/140)). Each Autonomous Database now runs in a real Autonomous Database Free container ([#169](https://github.com/floci-io/floci-oci/pull/169)).
+
+**Search your Azure data.** [@McFizh](https://github.com/McFizh) built Azure AI Search, from the management plane through full-text search, filters, facets and scoring ([#680](https://github.com/floci-io/floci-az/pull/680), [#726](https://github.com/floci-io/floci-az/pull/726), [#797](https://github.com/floci-io/floci-az/pull/797)), and found time for IoT Hub as well ([#716](https://github.com/floci-io/floci-az/pull/716)).
+
+There's more than fits here. [@pgermosen](https://github.com/pgermosen) kept going on EMR on EKS, down to retrying a failed Spark driver under its retry policy ([#9218](https://github.com/floci-io/floci/pull/9218)). [@gafiatulin](https://github.com/gafiatulin) added Workload Identity Pools on GCP ([#753](https://github.com/floci-io/floci-gcp/pull/753)). The rest is in the release notes above.
+
+## What this is preparing
+
+**Being gentler with Docker.** Floci starts many more containers than it used to, and it was getting rough on the Docker daemon. Now each service has its own container budget and answers with its own capacity error when it runs out ([#9176](https://github.com/floci-io/floci/pull/9176)), and calls fail fast when the daemon is unreachable instead of hanging ([#9047](https://github.com/floci-io/floci/pull/9047)). [@vuthehuyht](https://github.com/vuthehuyht) made it work with a remote `ssh://` Docker host, too ([#9531](https://github.com/floci-io/floci/pull/9531)).
+
+**One way in for tools.** AWS, Azure and GCP now serve the same `/_floci` control-plane contract ([#8431](https://github.com/floci-io/floci/pull/8431), [#664](https://github.com/floci-io/floci-az/pull/664), [#661](https://github.com/floci-io/floci-gcp/pull/661)), so a tool that knows one of them can talk to all three.
+
+Plenty is still unfinished. OCI load balancers exist, but they don't forward traffic yet; [#179](https://github.com/floci-io/floci-oci/pull/179) is open for that. And in the spirit of honesty: three of today's four releases didn't happen on their own either. GitHub ran our scheduler hours late, so I started them by hand. If something in Floci doesn't behave the way the real cloud does, please open an issue. Those are the ones I learn the most from.
+
+## Thank you
+
+94 people merged 1,365 pull requests in the fifteen days behind this release. For 36 of them, it was the first time they contributed to any of the emulators. Thank you for trusting us with your time, and welcome:
+
+[@adityam1810](https://github.com/floci-io/floci/pull/8481), [@akg418](https://github.com/floci-io/floci/pull/9121), [@andretorresdg](https://github.com/floci-io/floci/pull/9594), [@b84330808](https://github.com/floci-io/floci/pull/8454), [@Bortlesboat](https://github.com/floci-io/floci/pull/7925), [@Chirag0401](https://github.com/floci-io/floci/pull/8612), [@dacevedo12](https://github.com/floci-io/floci/pull/9006), [@DHavelberg](https://github.com/floci-io/floci/pull/9071), [@GitForArtTech](https://github.com/floci-io/floci-az/pull/751), [@glorfindel33](https://github.com/floci-io/floci/pull/8864), [@Hoffs](https://github.com/floci-io/floci/pull/8970), [@ItayBen-Ami](https://github.com/floci-io/floci-az/pull/829), [@JGamboa](https://github.com/floci-io/floci/pull/8594), [@JohnG45](https://github.com/floci-io/floci/pull/9517), [@jonathanmorley](https://github.com/floci-io/floci/pull/8882), [@KrishAdi6969](https://github.com/floci-io/floci/pull/9470), [@lBroth](https://github.com/floci-io/floci/pull/9393), [@mamccorm](https://github.com/floci-io/floci-az/pull/690), [@med01-flutter-uki](https://github.com/floci-io/floci/pull/9003), [@mitchjust-canva](https://github.com/floci-io/floci/pull/9309), [@murtazayusuf](https://github.com/floci-io/floci/pull/8642), [@nandofarias](https://github.com/floci-io/floci/pull/8658), [@NeilDuToit92](https://github.com/floci-io/floci/pull/9381), [@Nick-Lucas](https://github.com/floci-io/floci/pull/8967), [@paulo-raca](https://github.com/floci-io/floci/pull/7718), [@qq2514568380](https://github.com/floci-io/floci/pull/9428), [@rajp33](https://github.com/floci-io/floci/pull/8619), [@Reitzzz](https://github.com/floci-io/floci/pull/9433), [@sahuadarsh0](https://github.com/floci-io/floci/pull/9154), [@saranya15js](https://github.com/floci-io/floci/pull/8779), [@SimoneMarconi](https://github.com/floci-io/floci/pull/8652), [@spatel-synnepha](https://github.com/floci-io/floci-az/pull/720), [@varun1505](https://github.com/floci-io/floci/pull/8709), [@Vietpr](https://github.com/floci-io/floci-gcp/pull/681), [@XuXcode](https://github.com/floci-io/floci/pull/8836), [@zim2510](https://github.com/floci-io/floci-az/pull/788).
+
+Sponsors keep Floci free. Sponsorship buys gratitude and nothing else, so here is the gratitude:
+
+- **Gold**: [IceGuard](https://github.com/iceguard) and [Softmax](https://softmax.com/)
+- **Community**: [AutoScout24](https://www.autoscout24.com), [Nexxion AI](https://nexxion.ai/), [Rod Jenkins](https://github.com/scriptmonkey) and [RangeWX](https://rangewx.com)
+- **Friends of the Flock**: [chant](https://intentius.io/chant), [Blake Girardot](https://github.com/Blake-Loveland), [Allan Pereira Abrahão](https://github.com/all-an), [Matheus Oliveira](https://github.com/omatheusmesmo), [Daniel Silva](https://github.com/danielsilva-loanpro), [Dmitry Spikhalsky](https://github.com/Spikhalskiy), [Ethan Troy](https://github.com/ethanolivertroy), [Ramperto Pasaribu](https://github.com/ramperto), [kk](https://github.com/kannandreams), [Albert E. Hidalgo Taveras](https://github.com/itsalb3rt), [Eduardo Lugo Vela](https://github.com/JESUSLUG) and [Nickalus Brewer](https://github.com/Nickalus12)
+
+Thanks as well to everyone sponsoring privately.
+
+Floci stays free, MIT-licensed, no gates, no telemetry.
+
+The next release is on Tuesday, December 15, together with State of the Flock #006.
+
+Join the Flock: [GitHub](https://github.com/floci-io/floci) · [r/floci](https://reddit.com/r/floci) · [Slack](https://floci.io/slack) · [floci.io](http://floci.io)
+
+Any Cloud. Locally. Let's keep Emulating.

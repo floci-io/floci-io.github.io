@@ -9,13 +9,13 @@
 ### floci (AWS)
 - URL: https://floci.io/aws/
 - GitHub: https://github.com/floci-io/floci
-- 136 emulated AWS services on port 4566
+- 137 emulated AWS services on port 4566
 - Drop-in LocalStack replacement: same AWS SDK endpoint override, same CLI flags
 - 138× faster startup than LocalStack, 91% less memory
 
 Supported services include: S3, SQS, SNS, DynamoDB, Lambda, API Gateway, IAM, KMS,
 Secrets Manager, SSM Parameter Store, CloudFormation, EventBridge, Step Functions,
-Kinesis, Firehose, ElastiCache, RDS, Aurora, Cognito, SES, STS, Redshift, EFS,
+Kinesis, Kinesis Video Streams, Firehose, ElastiCache, RDS, Aurora, Cognito, SES, STS, Redshift, EFS,
 Organizations, IAM Identity Center, Resource Access Manager, Service Catalog,
 Service Quotas, Control Tower, Lake Formation, EMR Serverless, EMR on EKS, Network Firewall,
 Route 53 Resolver, Managed Prometheus, Amazon Connect, Comprehend, Rekognition,
@@ -47,12 +47,14 @@ Compute Engine, GKE, BigQuery, Managed Kafka, Cloud Billing Budgets, and more.
 ### floci-oci (Oracle Cloud)
 - URL: https://floci.io/oci/
 - GitHub: https://github.com/floci-io/floci-oci
-- 17 emulated OCI services on port 4599
+- 25 emulated OCI services on port 4599
 - No Oracle Cloud account or uploaded API keys required
 
 Supported services: Object Storage, Identity (IAM), Queue, Streaming, KMS,
 Vault Secrets, Functions, OKE, Organizations, Governance Rules, PostgreSQL,
-Events, Notifications, Monitoring, Logging, Networking (VCN), Artifacts (Container Registry).
+Events, Notifications, Monitoring, Logging, Networking (VCN), Artifacts (Container Registry),
+MySQL HeatWave, Autonomous Database, OCI Cache, NoSQL Database, DNS, Container Instances,
+API Gateway, Load Balancer.
 
 ## Key Facts
 
