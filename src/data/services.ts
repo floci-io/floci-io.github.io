@@ -17,10 +17,10 @@
  *   oci   — `*ServiceConfig` accessors on `EmulatorConfig.ServicesConfig`
  */
 export const SERVICE_COUNTS = {
-  aws: 137,
+  aws: 138,
   azure: 35,
   gcp: 29,
-  oci: 25,
+  oci: 26,
 } as const;
 
 export type Cloud = keyof typeof SERVICE_COUNTS;
