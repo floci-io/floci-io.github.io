@@ -1,56 +1,61 @@
 {
   "items": [
     {
-      "kind": "release",
-      "product": "aws",
-      "version": "2.3.0",
-      "date": "2026-10-15",
-      "title": "Floci 2.3.0",
-      "summary": "Cognito passkeys and TOTP MFA, EC2 instances that join EKS clusters as nodes, ElastiCache serverless caches, more CloudFormation resources, and a dashboard with light and dark themes.",
-      "url": "https://github.com/floci-io/floci/releases/tag/2.3.0"
-    },
-    {
-      "kind": "release",
-      "product": "azure",
-      "version": "0.15.0",
-      "date": "2026-10-15",
-      "title": "floci-az 0.15.0",
-      "summary": "Adds the Azure Policy control plane, blob index tags, Cosmos DB stored procedures and triggers, Event Grid dead-lettering and an App Service managed identity endpoint.",
-      "url": "https://github.com/floci-io/floci-az/releases/tag/0.15.0"
-    },
-    {
-      "kind": "release",
-      "product": "gcp",
-      "version": "0.11.0",
-      "date": "2026-10-15",
-      "title": "floci-gcp 0.11.0",
-      "summary": "Adds the Locations API with opt-in strict location checks, Cloud Run service IAM enforcement, and opt-in per-project API enablement in Service Usage.",
-      "url": "https://github.com/floci-io/floci-gcp/releases/tag/0.11.0"
-    },
-    {
-      "kind": "release",
-      "product": "oci",
-      "version": "0.5.0",
-      "date": "2026-10-15",
-      "title": "floci-oci 0.5.0",
-      "summary": "Each tenancy gets its own Object Storage namespace and home region, regional resources are isolated by region, and kubectl authenticates to OKE with oci ce generate-token.",
-      "url": "https://github.com/floci-io/floci-oci/releases/tag/0.5.0"
-    },
-    {
       "kind": "announcement",
-      "date": "2026-10-13",
-      "title": "Floci now has an agent skill, shipped with floci-cli",
-      "summary": "It teaches Claude Code, Codex, Cursor, Kiro and other coding agents to run the emulators with floci-cli and point your cloud tools at them. Install it with: npx skills add floci-io/floci-cli",
+      "date": "2026-12-03",
+      "title": "floci-mcp: one MCP server for all four emulators",
+      "summary": "Claude Code, Cursor, Codex and other agents can list, create and act on AWS, Azure, GCP and OCI resources through 11 tools. Add it with: npx -y @floci/mcp (or the floci/floci-mcp image)",
+      "url": "https://github.com/floci-io/floci-ui#mcp-server-for-ai-agents"
+    },
+    {
+      "kind": "community",
+      "date": "2026-12-03",
+      "title": "State of the Flock #005: 30+ projects moved their tests onto Floci",
+      "summary": "Dagger, Apache Camel, Trino, Twenty and GCHQ among them, and why Floci stays different now that AWS has its own emulator. Using Floci in your project? Tell us in Discussions.",
+      "url": "https://floci.io/chronicle/state-of-the-flock-005/"
+    },
+    {
+      "kind": "guide",
+      "date": "2026-12-03",
+      "title": "Reminder: floci-cli ships an agent skill for your coding agent",
+      "summary": "It teaches Claude Code, Codex, Cursor, Kiro and Gemini CLI to run the emulators and point your cloud tools at them, without touching real cloud. Install: npx skills add floci-io/floci-cli",
       "url": "https://github.com/floci-io/floci-cli#ai-agents"
     },
     {
       "kind": "release",
       "product": "aws",
-      "version": "2.2.0",
-      "date": "2026-10-06",
-      "title": "Floci 2.2.0",
-      "summary": "Scheduler gains retry backoff and dead-letter queue handling, and API Gateway and AppSync VTL rendering is now sandboxed with execution limits.",
-      "url": "https://github.com/floci-io/floci/releases/tag/2.2.0"
+      "version": "2.6.0",
+      "date": "2026-11-30",
+      "title": "Floci 2.6.0",
+      "summary": "Athena runs Iceberg and S3 Tables queries, CloudFormation provisions EMR, EKS Auto Mode and ElastiCache replication groups, plus CloudFront multi-tenant distributions and EBS snapshots.",
+      "url": "https://github.com/floci-io/floci/releases/tag/2.6.0"
+    },
+    {
+      "kind": "release",
+      "product": "azure",
+      "version": "0.18.0",
+      "date": "2026-11-30",
+      "title": "floci-az 0.18.0",
+      "summary": "Adds Azure AI Search with full-text search, facets and scoring, the IoT Hub management plane and device registry, Blob Batch Delete and access tiers, and App Service plans.",
+      "url": "https://github.com/floci-io/floci-az/releases/tag/0.18.0"
+    },
+    {
+      "kind": "release",
+      "product": "gcp",
+      "version": "0.14.0",
+      "date": "2026-11-30",
+      "title": "floci-gcp 0.14.0",
+      "summary": "Adds the Billing Budget API, Workload Identity Pools, Monitoring alert policies and uptime checks, log sinks to Pub/Sub and BigQuery, and OIDC tokens on Pub/Sub push and Scheduler.",
+      "url": "https://github.com/floci-io/floci-gcp/releases/tag/0.14.0"
+    },
+    {
+      "kind": "release",
+      "product": "oci",
+      "version": "0.8.0",
+      "date": "2026-11-30",
+      "title": "floci-oci 0.8.0",
+      "summary": "Adds 14 services, including Core VCN networking, the Container Registry, Autonomous Database, MySQL HeatWave, Load Balancer and DNS, plus the S3 Compatibility API for Object Storage.",
+      "url": "https://github.com/floci-io/floci-oci/releases/tag/0.8.0"
     }
   ]
 }
