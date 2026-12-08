@@ -60,6 +60,11 @@
         {
           "name": "RangeWX",
           "url": "https://rangewx.com"
+        },
+        {
+          "name": "Kris Monsen",
+          "url": "https://github.com/N35N0M",
+          "person": true
         }
       ]
     }
