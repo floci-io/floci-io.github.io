@@ -18,9 +18,9 @@
  */
 export const SERVICE_COUNTS = {
   aws: 138,
-  azure: 35,
-  gcp: 29,
-  oci: 26,
+  azure: 37,
+  gcp: 30,
+  oci: 27,
 } as const;
 
 export type Cloud = keyof typeof SERVICE_COUNTS;

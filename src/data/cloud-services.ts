@@ -211,6 +211,8 @@ export const AZURE_SERVICES: CloudService[] = [
   { name: 'Management Groups', proto: 'ARM · REST JSON', category: 'identity', url: 'https://learn.microsoft.com/en-us/azure/governance/management-groups/', since: '0.16.0' },
   { name: 'IoT Hub', proto: 'ARM · access policies', category: 'messaging', url: 'https://learn.microsoft.com/en-us/azure/iot-hub/', since: '0.18.0' },
   { name: 'AI Search', proto: 'ARM · REST JSON · indexes', category: 'analytics', url: 'https://learn.microsoft.com/en-us/azure/search/', since: '0.18.0' },
+  { name: 'App Service', proto: 'ARM · HTTP sites · Kudu', category: 'compute', url: 'https://learn.microsoft.com/en-us/azure/app-service/', since: 'main' },
+  { name: 'AI Services (Cognitive)', proto: 'ARM · accounts / deployments', category: 'ai', url: 'https://learn.microsoft.com/en-us/azure/ai-services/', since: 'main' },
 ];
 
 export const GCP_SERVICES: CloudService[] = [
@@ -243,6 +245,7 @@ export const GCP_SERVICES: CloudService[] = [
   { name: 'Compute Engine', proto: 'REST JSON · LRO', category: 'compute', url: 'https://cloud.google.com/compute/docs', since: '0.10.0' },
   { name: 'Cloud Billing', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs', since: '0.12.0' },
   { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: '0.14.0' },
+  { name: 'Cloud DNS', proto: 'REST JSON · zones / record sets', category: 'networking', url: 'https://cloud.google.com/dns/docs', since: 'main' },
 ];
 
 export const OCI_SERVICES: CloudService[] = [
@@ -272,6 +275,7 @@ export const OCI_SERVICES: CloudService[] = [
   { name: 'Container Instances', proto: 'REST JSON', category: 'containers', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/container-instances/home.htm', since: '0.8.0' },
   { name: 'API Gateway', proto: 'REST JSON · deployments', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/APIGateway/home.htm', since: '0.8.0' },
   { name: 'Load Balancer', proto: 'REST JSON · control plane', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/Balance/home.htm', since: '0.8.0' },
+  { name: 'Recovery Service', proto: 'REST JSON · subnets', category: 'database', url: 'https://docs.oracle.com/en-us/iaas/recovery-service/index.html', since: 'main' },
 ];
 
 for (const [label, list, expected] of [
