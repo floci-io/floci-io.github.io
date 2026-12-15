@@ -1,6 +1,42 @@
 {
   "items": [
     {
+      "kind": "release",
+      "product": "aws",
+      "version": "2.7.0",
+      "date": "2026-12-15",
+      "title": "Floci 2.7.0",
+      "summary": "CloudWatch serves PromQL queries and alarms, EventBridge v2 gains retries, replay and dead-letters, S3 Tables serves Iceberg REST, and Bedrock Runtime can answer from a local command.",
+      "url": "https://github.com/floci-io/floci/releases/tag/2.7.0"
+    },
+    {
+      "kind": "release",
+      "product": "azure",
+      "version": "0.19.0",
+      "date": "2026-12-15",
+      "title": "floci-az 0.19.0",
+      "summary": "App Service runs code and container sites with deployment slots, AI Search adds vector, hybrid and semantic queries, IoT Hub takes MQTT telemetry, and Cosmos DB serves the change feed.",
+      "url": "https://github.com/floci-io/floci-az/releases/tag/0.19.0"
+    },
+    {
+      "kind": "release",
+      "product": "gcp",
+      "version": "0.15.0",
+      "date": "2026-12-15",
+      "title": "floci-gcp 0.15.0",
+      "summary": "Adds Cloud DNS and the Cloud Tasks v2 REST API, Pub/Sub push retries with backoff and dead-lettering, Cloud Logging audit entries, and dozens of BigQuery SQL fixes.",
+      "url": "https://github.com/floci-io/floci-gcp/releases/tag/0.15.0"
+    },
+    {
+      "kind": "release",
+      "product": "oci",
+      "version": "0.9.0",
+      "date": "2026-12-15",
+      "title": "floci-oci 0.9.0",
+      "summary": "Compute instances run on Docker with SSH, IMDS, block volumes and cloud-init user data, Load Balancer forwards traffic with health checks, and NoSQL serves the driver protocol.",
+      "url": "https://github.com/floci-io/floci-oci/releases/tag/0.9.0"
+    },
+    {
       "kind": "announcement",
       "date": "2026-12-03",
       "title": "floci-mcp: one MCP server for all four emulators",
@@ -20,42 +56,6 @@
       "title": "Reminder: floci-cli ships an agent skill for your coding agent",
       "summary": "It teaches Claude Code, Codex, Cursor, Kiro and Gemini CLI to run the emulators and point your cloud tools at them, without touching real cloud. Install: npx skills add floci-io/floci-cli",
       "url": "https://github.com/floci-io/floci-cli#ai-agents"
-    },
-    {
-      "kind": "release",
-      "product": "aws",
-      "version": "2.6.0",
-      "date": "2026-11-30",
-      "title": "Floci 2.6.0",
-      "summary": "Athena runs Iceberg and S3 Tables queries, CloudFormation provisions EMR, EKS Auto Mode and ElastiCache replication groups, plus CloudFront multi-tenant distributions and EBS snapshots.",
-      "url": "https://github.com/floci-io/floci/releases/tag/2.6.0"
-    },
-    {
-      "kind": "release",
-      "product": "azure",
-      "version": "0.18.0",
-      "date": "2026-11-30",
-      "title": "floci-az 0.18.0",
-      "summary": "Adds Azure AI Search with full-text search, facets and scoring, the IoT Hub management plane and device registry, Blob Batch Delete and access tiers, and App Service plans.",
-      "url": "https://github.com/floci-io/floci-az/releases/tag/0.18.0"
-    },
-    {
-      "kind": "release",
-      "product": "gcp",
-      "version": "0.14.0",
-      "date": "2026-11-30",
-      "title": "floci-gcp 0.14.0",
-      "summary": "Adds the Billing Budget API, Workload Identity Pools, Monitoring alert policies and uptime checks, log sinks to Pub/Sub and BigQuery, and OIDC tokens on Pub/Sub push and Scheduler.",
-      "url": "https://github.com/floci-io/floci-gcp/releases/tag/0.14.0"
-    },
-    {
-      "kind": "release",
-      "product": "oci",
-      "version": "0.8.0",
-      "date": "2026-11-30",
-      "title": "floci-oci 0.8.0",
-      "summary": "Adds 14 services, including Core VCN networking, the Container Registry, Autonomous Database, MySQL HeatWave, Load Balancer and DNS, plus the S3 Compatibility API for Object Storage.",
-      "url": "https://github.com/floci-io/floci-oci/releases/tag/0.8.0"
     }
   ]
 }
