@@ -1,0 +1,160 @@
+---
+title: "State of the Flock #006"
+subtitle: "Nine Months, Many Hands"
+description: "Nine months in: what Floci's emulators and the new MCP server let you do on a laptop today, what shipped in the December 15 releases, and the people who made it."
+pubDate: 2026-12-15
+author: hectorvent
+tags: [community,milestone,open-source]
+heroImage: /chronicle/state-of-the-flock-006/cover.webp
+draft: true
+---
+
+Nine months ago, Floci was one person, a laptop, and a lot of late nights. Today it's hundreds of people, and this month you could feel it.
+
+One morning I opened the review queue and it was empty. The maintainers had already been through it. Across the four emulators, 130 people got a pull request merged this month, and each of them made Floci a little better for everyone else.
+
+This issue is about them: the people who reviewed, fixed and closed, the projects that trusted Floci with their tests, what all that work lets you do on a laptop today, and the work underway so that what one emulator learns, all four learn.
+
+## The numbers
+
+Month 8 ([Nov 15](/chronicle/state-of-the-flock-005/)) to month 9 (Dec 15):
+
+- GitHub stars (AWS emulator): 31,770 to 32,544
+- Forks: 3,498 to 3,658
+- Contributors: 396 to 447 on the AWS emulator, 443 to 506 across all four emulators
+- Merged PRs (all time): 5,327 to 7,493
+- Open issues (AWS emulator): 169 to 93
+- Docker pulls: 8,129,007 to 15,916,425
+- AWS services: 135 to 138
+- Oracle Cloud services: 10 to 26
+
+The line I keep looking at is open issues. It went down, by a lot, in a month when more people than ever were opening them.
+
+## A cloud you can talk to
+
+Here's what an ordinary afternoon can look like now.
+
+You're building a small service that takes readings from devices, stores them, and raises an alert when something drifts. It needs a queue, a bucket, a table and a function. Not long ago, testing that meant a cloud account, a bill, and a teardown script you hoped you'd remember to run.
+
+Now you type `floci start`, and the AWS emulator comes up on your laptop. Then you ask your coding agent, in plain words: "Set up a queue, a bucket and a table for the readings service." The agent talks to Floci through `floci-mcp`, Floci's MCP server. It creates all three, and when you ask how your tests should connect, it hands back the endpoint, the account and the region, ready to export.
+
+You run the tests, and they hit real engines, not mocks. One test fails, so you ask the agent why. It reads the queue and finds the message still sitting there, runs a Logs Insights query over the function's logs, and shows you the line where your handler threw. You fix it, ask the agent to send the message again, and watch it go through.
+
+And the afternoon can go further than it used to: PromQL alerts in CloudWatch, Trino on EMR, devices talking MQTT to IoT Hub. More on those below.
+
+If you connect through the console, its activity feed shows every change the agent made, marked as the agent's. If you'd rather it only look, there's a read-only mode. Nothing left your laptop, and nothing was billed.
+
+None of this is one big feature. It's months of work from hundreds of people, adding up to something you can simply ask.
+
+## What one learns, all four learn
+
+Anyone who has worked on more than one Floci emulator has run into this. Each emulator grew up on its own, so each has its own copy of the same plumbing: how state is stored, how containers get started and labeled, DNS, TLS, the startup and shutdown lifecycle. A storage fix in one emulator had to be made three more times by hand, and sometimes one got missed.
+
+This month that started to change. On December 5, [floci-core](https://github.com/floci-io/floci-core) 0.1.0 was released: one shared home for that code. By the next day, all four emulators were storing their state and labeling their containers through it, and their copies were deleted.
+
+The plan is short. The rest of the shared code moves in one area at a time: Docker, DNS, TLS, the lifecycle. What makes each cloud itself stays in its own emulator: the wire protocols, auth, error codes, the service catalogs. floci-core stays at 0.x while the code moves, and reaches 1.0 when all four run on it completely.
+
+What changes for contributors is the process. A fix to shared behavior lands once, in floci-core, and every emulator picks it up with a version bump. A plumbing fix made for one cloud reaches the others for free, because the ground underneath them is the same.
+
+And it makes the next cloud cheaper to start. Floci began as one emulator. Now there are four. A fifth would begin on floci-core, with storage, containers and lifecycle already working, instead of starting as a copy of one of the others. Nobody knows how far that goes, and that's part of the fun.
+
+## What ships today
+
+The release train ran on November 30 and again this morning, both on schedule: [AWS 2.7.0](https://github.com/floci-io/floci/releases/tag/2.7.0), [Azure 0.19.0](https://github.com/floci-io/floci-az/releases/tag/0.19.0), [Google Cloud 0.15.0](https://github.com/floci-io/floci-gcp/releases/tag/0.15.0) and [Oracle Cloud 0.9.0](https://github.com/floci-io/floci-oci/releases/tag/0.9.0). Every cloud got at least one new service this time.
+
+On AWS, CloudWatch now answers PromQL: instant and range queries, native histograms, and alarms written in PromQL. The dashboards and alert rules you would point at Prometheus can now be tested against CloudWatch on your own machine, long before they meet a real account. Observability Admin arrived alongside it, and Kinesis Video Streams joined the service list.
+
+The data side grew too. EMR clusters run Trino workers, PrestoDB, HBase, Phoenix and Livy as real containers, and resize themselves under managed scaling, so you can watch a job scale out and back without paying for the nodes. Zero-ETL now keeps replicating ongoing changes from RDS into Redshift, and Redshift can run federated queries against PostgreSQL on RDS and Aurora directly. A pipeline from an application database to a warehouse can be tested end to end, locally.
+
+Infrastructure that usually only behaves for real in production behaves locally now as well. EKS Auto Mode consolidates underused nodes the way Karpenter does and spreads pods across zones, VPC peering routes real traffic between instances, Cognito federates SAML 2.0 identity providers for the single sign-on flows enterprise apps depend on, and EventBridge v2 retries failed deliveries and sends what still fails to a dead-letter queue, so you can test what happens when a target is down.
+
+On Azure, Cognitive Services is new, and AI Search runs vector, hybrid and semantic queries, which means the retrieval step of an AI app can be tested without a search service in the cloud. IoT Hub receives device telemetry over MQTT, and Service Bus can schedule messages for later. Google Cloud gained Cloud DNS and the Cloud Tasks REST API, and Pub/Sub now retries push deliveries and dead-letters the ones that keep failing. Oracle Cloud got Compute, with instances that run as containers you can SSH into, plus Recovery Service and deny policies on Object Storage.
+
+Everything else is in the release notes linked above. The next train leaves on December 31.
+
+Today's releases are the work of 85 contributors. Thank you to every one of them: 4Raisan, AaronJeffers-BHR, ahumellihuk, alessandrolattao, allensanborn, AndreKurait, Assertive-xxh, avison9, Beehtrix, Boulea7, CBGQuocDai, chenxiaokeng666-prog, chhil, danielvanza, divya0795, dominik246, exoego, gafiatulin, galsuchetzky-act, GitForArtTech, glorfindel33, gotpist1, herom-s, Hoffs, IamYipi, ianpardal, ItayBen-Ami, jayhemnani9910, JGamboa, JimmyLiuJia, jonathanmorley, jprice8, jwoa95, jychp, koustreak, lBroth, libterty, lnuxe, lpmi-13, luiseterc, M-khalifa, Maddog2050, mariotoffia, matheusandre1, McFizh, med01-flutter-uki, mhayen, MK023, Mohith1612, mrfelek, mvanhorn, ngtrthvu3007, nkootstra, nrutherford, nsandroni, okinaka, pedjak, pgermosen, prd-tri-tran, primdahl, qq2514568380, rajp33, rani-sh, Ridzzz0Alam, rogueserenity, scrocquesel-ml150, Sekator778, sethbacon, shanmukha-pothukuchi, snazy, soreavis, stefando, sujashaj, TAKEDA-Takashi, thejrose1984, thomhurst, tjsousa, TomokiOdakaSecureNavi, tomzx, vdsirotkin, vuthehuyht, whoalin1, x-labb, Xeltic69, xujiantop-crypto.
+
+## A promise that shipped
+
+In October I wrote that the MCP server would go into floci-ui and run headless, and that I wasn't going to put a date on it. It took until December 4. It shipped in floci-ui 0.10.0, and 0.11.0 added search across a cloud's services, Logs Insights queries, Lambda triggers and SQL.
+
+It's built on the same adapters as the console, so when the console learns a service, agents learn it too. It runs from Docker or npm, no console needed:
+
+```
+claude mcp add floci -- docker run -i --rm --add-host=host.docker.internal:host-gateway floci/floci-mcp
+claude mcp add floci -- npx -y @floci/mcp
+```
+
+Cursor, Claude Desktop, Windsurf and Kiro take the same command, and the [MCP guide](https://github.com/floci-io/floci-ui/blob/main/docs/mcp.md) has the details. When the console is running, it serves the same tools at `/api/mcp`.
+
+## Who moved in
+
+Last issue asked: if your project runs on Floci, tell me. Nobody wrote in, so I went looking. Here is what I found, and every one is a team that chose to trust Floci with their tests.
+
+Twingate tests IAM login to RDS against Floci, and their pull request says why in one line: "The database, IAM and STS run in floci, a free AWS emulator in Docker, so the test needs no AWS account." Unleash Edge moved its S3 tests off LocalStack. Estuary moved its DynamoDB tests off dynamodb-local, because Floci "has support for using restricted permissions."
+
+My favorite is Lenses. They needed to test conditional deletes on S3, and their old tool "ignores If-Match on DeleteObject." Floci, they wrote, "answers like AWS S3: a match deletes, another version is refused with 412 PreconditionFailed." Real engines, not mocks, explained better than our own docs do. Thank you for that. Alpakka added SQS, SNS and Kinesis tests on the Floci module for Testcontainers .NET, and Vortexa wrote the choice into an architecture decision.
+
+Two made me smile. The LocalStack .NET client now runs its own test suite against Floci, right next to two versions of LocalStack. And awslabs/swe-cloud, a benchmark of 100 cloud tasks for coding agents, runs every task "against AWS services emulated by Floci."
+
+Some old friends went deeper. Trino added tests against the Azure emulator, and Apache Iggy tests its new tiered storage on Floci.
+
+Last issue also mentioned three on their way: Langfuse, Payload and the Azure module for Testcontainers .NET. They haven't moved since September, and that's fine; open source runs on its own time. Langfuse did merge a different Floci test in November, for IAM role chaining. And the offer stands: if your project runs on Floci, say hi in [Discussions](https://github.com/floci-io/floci/discussions).
+
+## Flock highlights
+
+On the AWS emulator, Priamo Germosen, a maintainer since the summer, reviewed 1,933 of the 2,199 pull requests merged this month and wrote 637 of them. 588 issues were closed, 157 of them older than the month, most of them by a merged pull request. Thank you, Priamo.
+
+65 people sent their first pull request to one of the emulators this month, 55 of them to the AWS emulator. Welcome, all of you. That's down from 75 last month.
+
+On Google Cloud, David Opaogun, a maintainer since November, reviewed 79 pull requests and wrote 12. That's the AWS story starting to happen somewhere else.
+
+[@sethbacon](https://github.com/sethbacon) got a first pull request merged on December 8: customer gateways for EC2. In the week that followed came Azure Monitor alerts and VM disks, Secret Manager fixes on Google Cloud, and Recovery Service on Oracle Cloud. Four emulators in one week, starting from a first pull request. Thank you.
+
+And [@melihsakarya](https://github.com/melihsakarya) picked Floci as ["Repo of the Day"](https://www.youtube.com/watch?v=s1W4tKSSr-A) on a Turkish YouTube channel about GitHub projects, with English subtitles. It's the first one I know of in Turkish.
+
+## Sponsors this month
+
+One new sponsor joined this month. [Kris Monsen](https://github.com/N35N0M), a developer in Bergen, became a Community Sponsor on December 8. Welcome, Kris, and thank you.
+
+And to everyone who has ever sponsored Floci, thank you:
+
+- **Gold Sponsors:** IceGuard and Softmax.
+- **Community Sponsors:** AutoScout24, Nexxion AI, Rod Jenkins, RangeWX and Kris Monsen.
+- **Friends of the Flock:** the chant project, Nickalus Brewer, Eduardo Lugo Vela, Allan Pereira Abrahão, Albert E. Hidalgo Taveras, Matheus Oliveira, kk, Ramperto Pasaribu, Ethan Troy, Daniel Silva, Dmitry Spikhalsky and Blake Girardot.
+
+Sponsorship buys gratitude and nothing else. Every emulated service is free for everyone, forever, and no sponsor gets features, priority, or roadmap influence that the rest of the Flock doesn't. The full list, with links, is on [floci.io](/#sponsors).
+
+## New labs
+
+No new labs this month.
+
+## What's not going well
+
+**Azure and Oracle Cloud need more hands.** What happened on the AWS emulator hasn't happened on the other two yet. 42% of the pull requests merged on floci-az, and 86 of the 90 on floci-oci, came from the same person: me. Oracle Cloud went from 10 services to 26 this month, which is good news for anyone testing against it. But a project that leans on one person is fragile, however good the month.
+
+**One project moved off Floci.** Last issue I wrote that I couldn't find a single project that moved onto Floci and then left. Two days before that issue went out, lambroll moved its CI from Floci to AWS Emulator. Their reason was fair, and they wrote it down clearly: AWS Emulator rejected a Lambda configuration that Floci accepted, and real Lambda would have rejected it too. That one's on us, and thank you to lambroll for telling us exactly what to fix.
+
+**A release broke someone.** floci-az 0.18.0 broke Event Hubs sends for Kestra, and they pinned 0.17.0 to keep working. Thank you for pinning instead of leaving, and sorry for the trouble.
+
+**What broke Assemblyline.** In October I said that finding out what broke Assemblyline's builds on 2.1.0 was my job, not theirs. This month I did it. Their storage test signs in to S3 the way a Kubernetes pod does, with a web identity token, but the token is made up: no real signature, from an issuer Floci has never seen. In 2.1.0, @nkootstra made Floci reject that kind of token when IAM enforcement is on, which is what real AWS does. Floci got more correct, and a team that trusted it got a red build with no warning they could have spotted: the change was one entry among more than five hundred in the release notes. I replayed their test against 2.6.0, and once the sign-in works, every S3 step passes. The change itself was right; the way it reached them wasn't. Sorry, Assemblyline team.
+
+**Snapshots still has no code.** I skipped it last month, so here it is: the format the Flock named hasn't been started yet. The [poll](https://github.com/floci-io/floci/discussions/1783) that named it closed in October, with Snapshots well ahead.
+
+## One ask this month
+
+**Review one pull request on floci-az, floci-gcp or floci-oci.** You don't need to be a maintainer. Read the change, run it if you can, and say what you think. That's how the AWS emulator grew this month, and it's how the other three will too.
+
+## Thank you
+
+To Priamo, for a month that changed how this project works. To the 130 people who got a pull request merged, the first-timers most of all, and to every team that moved its tests onto Floci: thank you. If you've ever contributed to Floci, this is your project too.
+
+Floci stays free, MIT-licensed, no gates, no telemetry. Forever.
+
+Same time next month for #007.
+
+**Join the Flock:** [GitHub](https://github.com/floci-io/floci) · [r/floci](https://reddit.com/r/floci) · [Slack](https://join.slack.com/t/floci/shared_invite/zt-3tjn02s3q-A00kEjJ1cZxsg_imTfy6Cw) · [LinkedIn](https://www.linkedin.com/company/floci/)
+
+*Any Cloud. Locally. Let's keep Emulating.*
+
+\#opensource #aws #azure #googlecloud #oraclecloud #devops #testing #docker #mcp
