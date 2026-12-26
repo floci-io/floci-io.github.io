@@ -2,7 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import InstallTerminal from '../components/InstallTerminal.astro';
 import sponsorsData from '../data/sponsors.json';
+import { tierName } from '../lib/sponsors';
 import { SERVICE_COUNTS, OUTCOME_MESSAGES, CLOUD_LABELS, CLOUD_PORTS, CLOUD_SUMMARIES, CLOUD_PACKAGES, CLOUD_PAGES, CARD_CHIPS, moreLabel, servicesHref, type Cloud } from '../data/services';
 
 // Home-page cloud cards, in nav order. The class matches the --chip colour rules below.
@@ -12,9 +14,6 @@ const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
   { key: 'gcp', cls: 'cloud-gcp' },
   { key: 'oci', cls: 'cloud-oci' },
 ];
-
-// sponsors.json labels carry a medal emoji; the page shows the plain tier name.
-const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
 ---
 
 <Layout
@@ -42,26 +41,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
       </div>
 
       <div class="hero-term">
-        <div class="code-block hero-unix" data-lang="bash"><pre
-><span class="comment"># Install floci-cli</span>
-<span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span>
-
-<span class="comment"># Start the AWS emulator and load its endpoints</span>
-<span class="cmd">floci start &amp;&amp; eval <span class="str">$(</span>floci env<span class="str">)</span></span></pre></div>
-        <div class="code-block hero-win" data-lang="powershell" hidden><pre
-><span class="comment"># Install floci-cli</span>
-<span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span>
-
-<span class="comment"># Start the AWS emulator and load its endpoints</span>
-<span class="cmd">floci start; floci env | Invoke-Expression</span></pre></div>
-        <!-- Inline, so Windows visitors never see the macOS / Linux commands first. -->
-        <script is:inline>
-          if (navigator.platform.startsWith('Win') || /Windows/.test(navigator.userAgent)) {
-            document.documentElement.classList.add('windows');
-            document.querySelector('.hero-unix').hidden = true;
-            document.querySelector('.hero-win').hidden = false;
-          }
-        </script>
+        <InstallTerminal />
         <div class="install-outcome">
           <span class="outcome-dot"></span>
           <span set:html={OUTCOME_MESSAGES.aws}></span>
@@ -84,6 +64,23 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
       </div>
 
       <div class="agent-grid reveal reveal-delay">
+        <!-- A recorded session. It is an illustration, so it has no Copy button. -->
+        <figure class="agent-run">
+          <h3 class="agent-title">Agent session: a pagination bug</h3>
+          <div class="code-block" data-lang="terminal" data-copy-mode="none"><pre
+><span class="cmd">$ pytest -q</span>
+FAILED test_uploads.py::test_lists_every_upload
+AssertionError: assert 1000 == 1200
+1 failed in 1.46s
+
+<span class="comment">uploads.py</span>
+<del>- page = s3.list_objects_v2(Bucket=bucket)</del><del>- return [obj["Key"] for obj in page.get("Contents", [])]</del><ins>+ pages = s3.get_paginator("list_objects_v2").paginate(Bucket=bucket)</ins><ins>+ return [obj["Key"] for page in pages for obj in page.get("Contents", [])]</ins>
+<span class="cmd">$ pytest -q</span>
+1 passed in 1.47s</pre></div>
+          <figcaption class="agent-caption">The test uploads 1,200 files, and S3 returns 1,000 per page. The local run exposes the missing pagination before a real account does.</figcaption>
+        </figure>
+
+        <div class="agent-side">
         <div class="agent-loop">
           <h3 class="agent-title">The agent loop, on any cloud</h3>
           <div class="code-tabs" id="agentTabs" role="tablist" aria-label="Cloud">
@@ -126,7 +123,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <div class="code-block" data-lang="bash"><pre
 ><span class="comment"># Asks which agents to install it for</span>
 <span class="cmd">npx skills add <span class="acc">floci-io/floci-cli</span></span></pre></div>
-          <p class="agent-caption">The Floci skill teaches Claude Code, Codex, Cursor, Kiro and other coding agents to run the emulators with floci-cli.</p>
+          <p class="agent-caption">The Floci skill teaches coding agents to run the emulators with floci-cli. Floci itself works with anything that can run a shell command: Claude Code, Codex, Cursor, Kiro, GitHub Copilot, Aider and Gemini CLI.</p>
           <details class="agent-manual">
             <summary><span>No skill support? Paste these rules into <code>AGENTS.md</code> or <code>CLAUDE.md</code></span></summary>
           <div class="code-block" data-lang="AGENTS.md"><pre
@@ -137,9 +134,8 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
 - State is disposable: <span class="acc">`floci stop`</span> then <span class="acc">`floci start`</span> gives you a clean cloud.</pre></div>
           </details>
         </div>
+        </div>
       </div>
-
-      <p class="agent-works reveal">Works with <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>GitHub Copilot</strong>, <strong>OpenAI Codex</strong>, <strong>Aider</strong> and <strong>Gemini CLI</strong>: anything that can run a shell command.</p>
 
       <ul class="proof-list reveal">
         <li>
@@ -297,33 +293,46 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
         <p class="section-desc">Manage and explore every Floci emulator from a unified CLI or visual dashboard.</p>
       </div>
 
-      <div class="hairline reveal reveal-delay"><div class="hairline-grid cols-2">
+      <div class="tools reveal reveal-delay">
         <!-- floci-cli -->
-        <div class="tool-card">
-          <div class="tool-tag">CLI</div>
-          <div class="tool-name">floci-cli</div>
-          <p class="tool-desc">A unified command-line interface to start, stop, and inspect all Floci emulators. One install covers AWS, Azure, GCP, and OCI from a single tool.</p>
-          <p class="tool-hint">Something not starting? <code>floci doctor</code> checks Docker, ports and your environment.</p>
-          <div class="tool-actions">
-            <a href="https://github.com/floci-io/floci-cli" class="btn-ghost btn-sm" target="_blank">floci-cli on GitHub →</a>
+        <div class="tool">
+          <div class="tool-card">
+            <div class="tool-tag">CLI</div>
+            <div class="tool-name">floci-cli</div>
+            <p class="tool-desc">A unified command-line interface to start, stop, and inspect all Floci emulators. One install covers AWS, Azure, GCP, and OCI from a single tool.</p>
+            <p class="tool-hint">Something not starting? <code>floci doctor</code> checks Docker, ports and your environment.</p>
+            <div class="tool-actions">
+              <a href="https://github.com/floci-io/floci-cli" class="btn-ghost btn-sm" target="_blank">floci-cli on GitHub →</a>
+            </div>
           </div>
+          <div class="code-block" data-lang="bash"><pre
+><span class="cmd">floci start</span>       <span class="comment"># AWS</span>
+<span class="cmd">floci az start</span>    <span class="comment"># Azure</span>
+<span class="cmd">floci gcp start</span>   <span class="comment"># GCP</span>
+<span class="cmd">floci oci start</span>   <span class="comment"># OCI</span>
+
+<span class="cmd">floci stop</span>
+<span class="cmd">floci doctor</span></pre></div>
         </div>
 
         <!-- floci-ui -->
-        <div class="tool-card">
-          <div class="tool-tag">UI</div>
-          <div class="tool-name">floci-ui</div>
-          <p class="tool-desc">A visual dashboard for all Floci cloud emulators. Browse resources, inspect data, and manage services across AWS, Azure, GCP, and OCI from one place.</p>
-          <a class="ui-shot" href="/tools/floci-ui-console.png" target="_blank" rel="noopener" aria-label="Open the floci-ui console screenshot full size">
-            <span class="ui-shot-bar" aria-hidden="true"><span class="ui-shot-url">localhost:4500/console/aws</span></span>
-            <img src="/tools/floci-ui-console-800.webp" srcset="/tools/floci-ui-console-800.webp 800w, /tools/floci-ui-console-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 520px" width="1600" height="1000" loading="lazy" decoding="async"
-              alt="floci-ui Console Home for AWS: runtime reachable, 19 active services, and a grid of services such as Compute, Storage, SQS and EventBridge with their resource counts." />
-          </a>
-          <div class="tool-actions">
-            <a href="https://github.com/floci-io/floci-ui" class="btn-ghost btn-sm" target="_blank">floci-ui on GitHub →</a>
+        <div class="tool">
+          <div class="tool-card">
+            <div class="tool-tag">UI</div>
+            <div class="tool-name">floci-ui</div>
+            <p class="tool-desc">A visual dashboard for all Floci cloud emulators. Browse resources, inspect data, and manage services across AWS, Azure, GCP, and OCI from one place.</p>
+            <div class="tool-actions">
+              <a href="https://github.com/floci-io/floci-ui" class="btn-ghost btn-sm" target="_blank">floci-ui on GitHub →</a>
+            </div>
           </div>
+          <a class="ui-shot" href="/tools/floci-ui-console.png" target="_blank" rel="noopener">
+            <span class="ui-shot-bar"><span class="ui-shot-url">localhost:4500/console/aws</span></span>
+            <span class="ui-shot-view"><img src="/tools/floci-ui-console-800.webp" srcset="/tools/floci-ui-console-800.webp 800w, /tools/floci-ui-console-1600.webp 1600w" sizes="(max-width: 640px) 240vw, (max-width: 900px) 130vw, 860px" width="1600" height="1000" loading="lazy" decoding="async"
+              alt="floci-ui Console Home for AWS: runtime reachable, 42 of 48 services available, 70 resources, and a card for each service such as Compute, EKS, Storage and Aurora DSQL with its status and resource count." /></span>
+            <span class="sr-only">Open the full-size screenshot</span>
+          </a>
         </div>
-      </div></div>
+      </div>
     </div>
   </section>
 
@@ -378,62 +387,54 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   <!-- SPONSORS -->
   <section id="sponsors">
     <div class="container">
-      <div class="sponsor-panel reveal">
+      <div class="sponsor-band reveal">
         <div class="sponsor-intro">
           <h2>We're looking for sponsors</h2>
-          <p>Floci is free, MIT licensed, and built in the open. Sponsorships help us keep it that way, funding infrastructure, development time, and new cloud emulators.</p>
-          <div class="sponsor-actions">
-            <a href="https://github.com/sponsors/floci-io" target="_blank" class="btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.593c-.425-.439-8.801-9.101-8.801-13.108 0-4.063 3.318-7.36 7.4-7.36 1.748 0 3.345.606 4.601 1.608C16.456 1.73 18.053 1.125 19.801 1.125c4.082 0 7.4 3.297 7.4 7.36-.001 4.007-8.376 12.669-8.801 13.108l-3.2 3.282-3.2-3.282zm.8-17.718a5.578 5.578 0 0 0-4 1.686 5.578 5.578 0 0 0-4-1.686c-3.073 0-5.6 2.498-5.6 5.61 0 3.007 6.921 10.526 9.6 13.284 2.679-2.758 9.6-10.277 9.6-13.284 0-3.112-2.527-5.61-5.6-5.61z"/></svg>
-              GitHub Sponsors
-            </a>
-            <a href="/contact/?topic=sponsorship" class="btn-ghost">Contact us</a>
-          </div>
+          <p>Floci is free, MIT licensed, and built in the open. Sponsorships help us keep it that way.</p>
+          <a href="/contact/?topic=sponsorship#sponsor-tiers" class="btn-ghost">Sponsor Floci</a>
         </div>
 
-        {sponsorsData.tiers.some(t => t.sponsors.length > 0) && (
-          <div class="sponsors-current">
-            {sponsorsData.tiers.filter(t => t.sponsors.length > 0).map(tier => (
-              <div class="sponsors-group">
-                <div class="sponsors-group-label">{tierName(tier.label)}</div>
-                {tier.id === 'community'
-                  ? <p class="sponsors-names">
-                      {tier.sponsors.map((s, i) => (
-                        <>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank">{s.name}</a> : s.name}</>
-                      ))}
-                    </p>
-                  : <div class="sponsors-logos">
-                      {tier.sponsors.map(s => (
-                        <a href={s.url} target="_blank" class:list={['sponsor-logo', `${tier.id}-slot`, { person: s.person }]}>
-                          {s.logo
-                            ? <img src={s.logo} alt="" class:list={['sponsor-logo-img', { invert: s.invert }]} />
-                            : <span class="sponsor-logo-mark" aria-hidden="true">{s.name.slice(0,2).toUpperCase()}</span>}
-                          <span class="sponsor-logo-name">{s.name}</span>
-                        </a>
-                      ))}
-                    </div>}
-              </div>
-            ))}
-          </div>
-        )}
-
-        <dl class="sponsor-tiers">
-          {sponsorsData.tiers.map(tier => (
-            <div class="sponsor-tier">
-              <dt>{tierName(tier.label)}</dt>
-              <dd class="sponsor-tier-price">{tier.price}</dd>
-              <dd class="sponsor-tier-perks">{tier.perks.join(' · ')}</dd>
+        <div class="sponsors-current">
+          {sponsorsData.tiers.filter(t => t.sponsors.length > 0).map(tier => (
+            <div class="sponsors-group">
+              <div class="sponsors-group-label">{tierName(tier.label)}</div>
+              {tier.id === 'community'
+                ? <p class="sponsors-names">
+                    {tier.sponsors.map((s, i) => (
+                      <>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank">{s.name}</a> : s.name}</>
+                    ))}
+                  </p>
+                : <div class="sponsors-logos">
+                    {tier.sponsors.map(s => (
+                      <a href={s.url} target="_blank" class:list={['sponsor-logo', `${tier.id}-slot`, { person: s.person }]}>
+                        {s.logo
+                          ? <img src={s.logo} alt="" class:list={['sponsor-logo-img', { invert: s.invert }]} />
+                          : <span class="sponsor-logo-mark" aria-hidden="true">{s.name.slice(0,2).toUpperCase()}</span>}
+                        <span class="sponsor-logo-name">{s.name}</span>
+                      </a>
+                    ))}
+                  </div>}
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CLOSING: where to go next, instead of repeating the install a fourth time. -->
+  <!-- CLOSING: the install command again for readers who scrolled this far, then where to go next. -->
   <section id="start" class="closing">
     <div class="container reveal">
-      <h2>Where to next.</h2>
+      <div class="closing-run">
+        <div>
+          <h2>Run it locally.</h2>
+          <p class="hero-note">
+            Needs Docker or Podman running.
+            <a href="#install">Homebrew, Windows and other options</a>
+          </p>
+        </div>
+        <InstallTerminal />
+      </div>
+      <h2 class="closing-next">Where to next.</h2>
       <div class="hairline"><div class="hairline-grid cols-3">
         <div class="next-step">
           <h3>Learn by doing</h3>
@@ -485,7 +486,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
     max-width: 30em; margin-bottom: 36px;
   }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero-term .code-block { border-radius: 10px 10px 0 0; border-bottom: none; }
+  .hero-term :global(.code-block) { border-radius: 10px 10px 0 0; border-bottom: none; }
   /* Prerequisite and trust line under the hero terminal. */
   .hero-note {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 8px;
@@ -500,18 +501,22 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   #ghHeroStars { font-size: 12px; opacity: 0.7; display: inline-block; min-width: 4.5ch; }
 
   /* TOOLS */
-  /* Two tools on the shared hairline grid; no boxes. */
+  /* One row per tool, split by a hairline: what it is on the left, what it looks like on the right. */
+  .tools { margin-top: 56px; }
+  .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 56px; align-items: center; padding: 48px 0; border-top: 1px solid var(--border); }
+  .tool:last-child { padding-bottom: 0; }
+  @media (max-width: 900px) { .tools { margin-top: 32px; } .tool { grid-template-columns: minmax(0, 1fr); padding: 32px 0; } }
   .tool-card { display: flex; flex-direction: column; gap: 16px; }
   .tool-hint { font-size: 16px; color: var(--text-muted); }
   .tool-hint code, .install-help code { font-family: var(--mono); font-size: 14px; color: var(--text); }
-  .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn-sm { min-height: 44px; padding: 10px 18px; font-size: 14px; }
   .tool-tag { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
   .tool-name { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text); }
   .tool-desc { font-size: 16px; color: var(--text-muted); line-height: 1.65; }
   /* floci-ui screenshot in a browser frame that matches the terminal bars. */
   .ui-shot {
-    display: block; overflow: hidden; border-radius: 10px;
+    display: block; overflow: hidden; text-decoration: none; border-radius: 10px;
     border: 1px solid var(--term-border); background: var(--term-bg); box-shadow: var(--term-shadow);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
@@ -530,7 +535,11 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
     font-family: var(--mono); font-size: 11px; color: var(--term-dim);
     background: var(--term-bg); border: 1px solid var(--term-border); border-radius: 6px; padding: 2px 12px;
   }
-  .ui-shot img { display: block; width: 100%; height: auto; }
+  /* The frame shows the top-left part of the 1600px console, large enough to read; the link opens all of it. */
+  .ui-shot-view { display: block; overflow: hidden; aspect-ratio: 16 / 10; }
+  .ui-shot img { display: block; width: 130%; height: auto; }
+  /* Phones skip the console's sidebar (220 of its 1600px). */
+  @media (max-width: 640px) { .ui-shot img { width: 240%; margin-left: -33%; } }
 
   /* PROOF POINTS: a plain two-column list, not a card grid. */
   .proof-list {
@@ -575,8 +584,8 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   .emu-services { font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 44ch; }
   .emu-count { display: block; font-family: var(--mono); font-size: 13px; color: var(--text-dim); margin-bottom: 2px; }
   /* Sits above the card's stretched link; the inline padding makes the tap area 44px without moving the text. */
-  .emu-more { position: relative; z-index: 1; padding: 12px 0; white-space: nowrap; color: var(--accent); text-decoration: none; }
-  .emu-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .emu-more { position: relative; z-index: 1; padding: 12px 0; white-space: nowrap; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .emu-more:hover { text-decoration-thickness: 2px; }
 
   .emu-arrow {
     position: absolute; top: 38px; right: 0; font-size: 20px; color: var(--text-dim);
@@ -610,9 +619,15 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
 
   /* AI AGENTS */
   .agent-grid {
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px;
     margin-top: 48px; align-items: start;
   }
+  .agent-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  /* The session wraps instead of scrolling. +/- signs carry the diff; the tint only supports them. */
+  .agent-run pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .agent-run del, .agent-run ins { display: block; padding-left: 2ch; text-indent: -2ch; text-decoration: none; }
+  .agent-run del { background: color-mix(in srgb, var(--red) 14%, transparent); }
+  .agent-run ins { background: color-mix(in srgb, var(--green) 14%, transparent); }
   .agent-title { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 14px; }
   .agent-loop .code-tab.active { box-shadow: inset 0 -2px 0 var(--chip); }
   .tab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--chip); opacity: 0.55; transition: opacity 0.15s; }
@@ -637,8 +652,6 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   .agent-manual summary code { font-family: var(--mono); font-size: 13px; color: var(--text); }
   .agent-manual .code-block { margin-top: 12px; }
   @media (prefers-reduced-motion: reduce) { .agent-manual summary::before { transition: none; } }
-  .agent-works { margin: 32px auto 40px; max-width: 760px; text-align: center; font-size: 16px; color: var(--text-muted); line-height: 1.7; }
-  .agent-works strong { color: var(--text); font-weight: 600; }
   @media (max-width: 900px) { .agent-grid { grid-template-columns: minmax(0, 1fr); } }
 
   /* INSTALL */
@@ -670,6 +683,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
     background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.5);
     animation: pulse 2s ease-in-out infinite;
   }
+  @media (prefers-reduced-motion: reduce) { .outcome-dot { animation: none; } }
   .outcome-port { color: var(--accent); }
   .install-footer {
     margin-top: 8px; display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center;
@@ -681,15 +695,9 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   }
   .install-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  /* SPONSORS: a flat panel. Sponsors are listed once; tiers are a plain price list. */
-  .sponsor-panel {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px;
-    padding: 48px; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
-  }
-  .sponsor-intro h2 { margin-bottom: 14px; }
-  .sponsor-intro p { color: var(--text-muted); font-size: 17px; max-width: 34em; margin-bottom: 28px; }
-  .sponsor-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
+  /* SPONSORS: a short band. The tiers and their perks are on /contact/#sponsor-tiers. */
+  .sponsor-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; }
+  .sponsor-intro p { color: var(--text-muted); font-size: 18px; max-width: 30em; margin-bottom: 24px; }
   .sponsors-current { display: flex; flex-direction: column; gap: 24px; }
   .sponsors-group-label { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
   .sponsors-logos { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -713,29 +721,14 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   .sponsors-names a { color: var(--text); text-decoration: none; }
   .sponsors-names a:hover { color: var(--accent); }
 
-  .sponsor-tiers { grid-column: 1 / -1; border-top: 1px solid var(--border); }
-  .sponsor-tier {
-    display: grid; grid-template-columns: 9rem 8rem minmax(0, 1fr); gap: 4px 24px; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px solid var(--border);
-  }
-  .sponsor-tier:last-child { border-bottom: none; padding-bottom: 0; }
-  .sponsor-tier dt { font-weight: 700; }
-  .sponsor-tier-price { font-family: var(--mono); font-size: 14px; color: var(--text); }
-  .sponsor-tier-perks { font-size: 16px; color: var(--text-muted); }
-
-  @media (max-width: 900px) {
-    .sponsor-panel { grid-template-columns: minmax(0, 1fr); padding: 36px 28px; }
-  }
-  @media (max-width: 640px) {
-    .sponsor-panel { padding: 28px 20px; }
-    .sponsor-tier { grid-template-columns: minmax(0, 1fr) auto; }
-    .sponsor-tier-perks { grid-column: 1 / -1; }
-    .sponsor-actions { flex-direction: column; align-items: stretch; }
-    .sponsor-actions a { justify-content: center; }
-  }
+  @media (max-width: 900px) { .sponsor-band { grid-template-columns: minmax(0, 1fr); } }
 
   /* CLOSING */
   .closing { background: var(--bg); }
+  .closing-run { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px 56px; align-items: center; }
+  .closing-next { font-size: 26px; letter-spacing: -0.5px; margin: 72px 0 0; }
+  .closing .hairline { margin-top: 24px; }
+  @media (max-width: 900px) { .closing-run { grid-template-columns: minmax(0, 1fr); } .closing-next { margin-top: 48px; } }
   .next-step { display: flex; flex-direction: column; }
   .next-step p { flex: 1; }
   .next-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 12px; font-weight: 600; color: var(--accent); text-decoration: none; }

@@ -1,0 +1,28 @@
+---
+/**
+ * The install-and-start commands in one terminal, for the top and the end of the home page.
+ * macOS / Linux is the default; Windows visitors get PowerShell instead. The script is inline so
+ * they never see the other commands first; the `windows` class also picks the install tab.
+ */
+---
+
+<div class="install-term">
+  <div class="code-block" data-lang="bash"><pre
+><span class="comment"># Install floci-cli</span>
+<span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span>
+
+<span class="comment"># Start the AWS emulator and load its endpoints</span>
+<span class="cmd">floci start &amp;&amp; eval <span class="str">$(</span>floci env<span class="str">)</span></span></pre></div>
+  <div class="code-block" data-lang="powershell" hidden><pre
+><span class="comment"># Install floci-cli</span>
+<span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span>
+
+<span class="comment"># Start the AWS emulator and load its endpoints</span>
+<span class="cmd">floci start; floci env | Invoke-Expression</span></pre></div>
+  <script is:inline>
+    if (navigator.platform.startsWith('Win') || /Windows/.test(navigator.userAgent)) {
+      document.documentElement.classList.add('windows');
+      document.currentScript.parentElement.querySelectorAll('.code-block').forEach(function (b) { b.hidden = !b.hidden; });
+    }
+  </script>
+</div>

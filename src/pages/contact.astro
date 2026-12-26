@@ -8,6 +8,8 @@ import {
   CONTACT_TOPICS,
   TURNSTILE_SITE_KEY,
 } from '../data/contact';
+import sponsorsData from '../data/sponsors.json';
+import { tierName } from '../lib/sponsors';
 ---
 
 <Layout
@@ -114,6 +116,28 @@ import {
             <h2>Message sent</h2>
             <p>Thanks for reaching out. We sent a confirmation to your inbox and will reply within two business days.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Linked from the home page's sponsor band. -->
+    <section id="sponsor-tiers" class="tiers-section">
+      <div class="container">
+        <div class="section-label">Sponsorship</div>
+        <h2>Sponsor tiers</h2>
+        <p class="section-desc">Sponsorships fund infrastructure, development time, and new cloud emulators.</p>
+        <dl class="sponsor-tiers">
+          {sponsorsData.tiers.map((tier) => (
+            <div class="sponsor-tier">
+              <dt>{tierName(tier.label)}</dt>
+              <dd class="sponsor-tier-price">{tier.price}</dd>
+              <dd class="sponsor-tier-perks">{tier.perks.join(' · ')}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="tiers-actions">
+          <a href="https://github.com/sponsors/floci-io" target="_blank" class="btn-primary">GitHub Sponsors</a>
+          <a href="#contact-form" class="btn-ghost">Contact us</a>
         </div>
       </div>
     </section>
@@ -248,6 +272,23 @@ import {
     color: var(--text-muted);
     font-size: 18px;
     max-width: 560px;
+  }
+
+  /* SPONSOR TIERS: a plain price list. */
+  .tiers-section { background: var(--bg2); }
+  .sponsor-tiers { margin-top: 40px; }
+  .sponsor-tier {
+    display: grid; grid-template-columns: 9rem 8rem minmax(0, 1fr); gap: 4px 24px; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid var(--border);
+  }
+  .sponsor-tier dt { font-weight: 700; }
+  .sponsor-tier-price { font-family: var(--mono); font-size: 14px; }
+  .sponsor-tier-perks { font-size: 16px; color: var(--text-muted); }
+  .tiers-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  @media (max-width: 640px) {
+    .tiers-section { padding: 60px 1rem; }
+    .sponsor-tier { grid-template-columns: minmax(0, 1fr) auto; }
+    .sponsor-tier-perks { grid-column: 1 / -1; }
   }
 
   .contact-section { padding: 64px 2rem 120px; }

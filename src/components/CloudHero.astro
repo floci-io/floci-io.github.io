@@ -4,13 +4,20 @@
  * Left: a factual headline (the cloud on its localhost port), one sentence, one action.
  * Right: the commands that start the emulator, with the outcome they produce.
  * Figures come only from SERVICE_COUNTS, CLOUD_PORTS and the approved list in PRODUCT.md.
+ *
+ * The `eyebrow`, `title`, `lead` and `actions` slots replace the copy for pages that are not a
+ * cloud page (/aws/compare).
  */
 import { CLOUD_LABELS, CLOUD_PORTS, CLOUD_PACKAGES, OUTCOME_MESSAGES, type Cloud } from '../data/services';
 
 interface Props {
   cloud: Cloud;
+  /** Where the quick start is; other pages that reuse this hero point at the cloud page. */
+  quickstart?: string;
+  /** Replaces the mono spec line under the terminal. */
+  facts?: string[];
 }
-const { cloud } = Astro.props;
+const { cloud, quickstart = '#quickstart', facts } = Astro.props;
 
 /** Per-cloud copy. `lead` is the product sentence; `facts` is the mono spec line under the terminal. */
 const HERO: Record<Cloud, { lead: string; comment: string; commands: string[]; facts: string[]; repo: string }> = {
@@ -56,11 +63,14 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
 <section class={`cloud-hero ${hue}`}>
   <div class="cloud-hero-inner">
     <div class="cloud-hero-copy">
-      <h1 class:list={[{ 'is-long': label.length > 6 }]}><span class="cloud-hero-name">{label} on</span> <span class="cloud-hero-port">localhost:{port}</span></h1>
-      <p class="cloud-hero-lead">{hero.lead}</p>
+      <slot name="eyebrow" />
+      <h1 class:list={[{ 'is-long': label.length > 6 }]}><slot name="title"><span class="cloud-hero-name">{label} on</span> <span class="cloud-hero-port">localhost:{port}</span></slot></h1>
+      <p class="cloud-hero-lead"><slot name="lead">{hero.lead}</slot></p>
       <div class="cloud-hero-actions">
-        <a href="#quickstart" class="btn-primary">Get started</a>
-        <a href={hero.repo} class="cloud-hero-source" target="_blank">{pkg} on GitHub</a>
+        <slot name="actions">
+          <a href={quickstart} class="btn-primary">Get started</a>
+          <a href={hero.repo} class="cloud-hero-source" target="_blank">{pkg} on GitHub</a>
+        </slot>
       </div>
     </div>
 
@@ -70,8 +80,11 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
         <span class="cloud-hero-dot" aria-hidden="true"></span>
         <span set:html={OUTCOME_MESSAGES[cloud]}></span>
       </div>
-      <p class="cloud-hero-facts">{hero.facts.join(' · ')}</p>
-      <a href="#quickstart" class="cloud-hero-more">Homebrew, Windows and Docker options</a>
+      <p class="cloud-hero-facts">{(facts ?? hero.facts).join(' · ')}</p>
+      <p class="cloud-hero-needs">
+        Needs Docker or Podman running.
+        <a href={quickstart} class="cloud-hero-more">Homebrew, Windows and Docker options</a>
+      </p>
     </div>
   </div>
 </section>
@@ -115,6 +128,7 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
   .cloud-hero-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--green); }
   .cloud-hero-facts { margin-top: 14px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em; color: var(--text-dim); }
 
+  .cloud-hero-needs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 8px; font-size: 15px; color: var(--text-muted); }
   .cloud-hero-more { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--accent); text-decoration: none; }
   .cloud-hero-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
