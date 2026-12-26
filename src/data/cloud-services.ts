@@ -57,7 +57,7 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'Cognito', proto: 'JSON 1.1', category: 'identity', url: 'https://aws.amazon.com/cognito/', since: '1.0.0' },
   { name: 'KMS', proto: 'JSON 1.1', category: 'security', url: 'https://aws.amazon.com/kms/', since: '1.0.0' },
   { name: 'Kinesis', proto: 'JSON 1.1', category: 'messaging', url: 'https://aws.amazon.com/kinesis/data-streams/', since: '1.0.0' },
-  { name: 'Kinesis Video Streams', proto: 'REST JSON', category: 'messaging', url: 'https://aws.amazon.com/kinesis/video-streams/', since: 'main' },
+  { name: 'Kinesis Video Streams', proto: 'REST JSON', category: 'messaging', url: 'https://aws.amazon.com/kinesis/video-streams/', since: '2.7.0' },
   { name: 'Secrets Manager', proto: 'JSON 1.1', category: 'security', url: 'https://aws.amazon.com/secrets-manager/', since: '1.0.0' },
   { name: 'SSM Parameter Store', proto: 'JSON 1.1', category: 'devtools', url: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html', since: '1.0.0' },
   { name: 'CloudFormation', proto: 'Query', category: 'devtools', url: 'https://aws.amazon.com/cloudformation/', since: '1.0.0' },
@@ -65,6 +65,7 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'ElastiCache', proto: 'Redis + IAM', category: 'database', docker: 'default', url: 'https://aws.amazon.com/elasticache/', since: '1.0.0' },
   { name: 'RDS', proto: 'PG + MySQL + IAM', category: 'database', docker: 'default', url: 'https://aws.amazon.com/rds/', since: '1.0.0' },
   { name: 'EventBridge + Scheduler + Pipes', proto: 'JSON 1.1', category: 'messaging', url: 'https://aws.amazon.com/eventbridge/', since: '1.0.0' },
+  { name: 'EventBridge V2', proto: 'RPC v2 CBOR', category: 'messaging', url: 'https://docs.aws.amazon.com/eventbridgev2/latest/APIReference/', since: '2.5.0' },
   { name: 'CloudWatch Logs', proto: 'JSON 1.1', category: 'observability', url: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html', since: '1.0.0' },
   { name: 'CloudWatch Metrics', proto: 'Query', category: 'observability', url: 'https://aws.amazon.com/cloudwatch/', since: '1.0.0' },
   { name: 'CloudWatch RUM', proto: 'REST JSON', category: 'observability', url: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html', since: '1.6.0' },
@@ -143,6 +144,7 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'Fault Injection Service', proto: 'REST JSON', category: 'devtools', url: 'https://docs.aws.amazon.com/fis/', since: '2.0.0' },
   { name: 'CodeGuru Reviewer', proto: 'REST JSON', category: 'devtools', url: 'https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/', since: '2.0.0' },
   { name: 'IAM Access Analyzer', proto: 'REST JSON', category: 'identity', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html', since: '2.1.0' },
+  { name: 'IAM Roles Anywhere', proto: 'REST JSON', category: 'identity', url: 'https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html', since: 'main' },
   { name: 'AWS Account', proto: 'REST JSON', category: 'identity', url: 'https://docs.aws.amazon.com/accounts/latest/reference/', since: '2.1.0' },
   { name: 'AppIntegrations', proto: 'REST JSON', category: 'messaging', url: 'https://docs.aws.amazon.com/appintegrations/latest/APIReference/', since: '2.1.0' },
   { name: 'Security Hub', proto: 'REST JSON', category: 'security', url: 'https://docs.aws.amazon.com/securityhub/', since: '2.1.0' },
@@ -154,7 +156,7 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'DataSync', proto: 'JSON 1.1', category: 'storage', url: 'https://docs.aws.amazon.com/datasync/', since: '2.1.0' },
   { name: 'Global Accelerator', proto: 'JSON 1.1', category: 'networking', url: 'https://docs.aws.amazon.com/global-accelerator/', since: '2.1.0' },
   { name: 'CloudWatch OAM', proto: 'REST JSON', category: 'observability', url: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html', since: '2.1.0' },
-  { name: 'CloudWatch Observability Admin', proto: 'REST JSON', category: 'observability', url: 'https://docs.aws.amazon.com/cloudwatch/latest/observabilityadmin/Welcome.html', since: 'main' },
+  { name: 'CloudWatch Observability Admin', proto: 'REST JSON', category: 'observability', url: 'https://docs.aws.amazon.com/cloudwatch/latest/observabilityadmin/Welcome.html', since: '2.7.0' },
   { name: 'Redshift Data API', proto: 'JSON 1.1', category: 'analytics', url: 'https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html', since: '2.1.0' },
   { name: 'Translate', proto: 'JSON 1.1', category: 'ai', url: 'https://docs.aws.amazon.com/translate/', since: '2.1.0' },
   { name: 'AWS Budgets', proto: 'JSON 1.1', category: 'billing', url: 'https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html', since: '2.1.0' },
@@ -211,8 +213,9 @@ export const AZURE_SERVICES: CloudService[] = [
   { name: 'Management Groups', proto: 'ARM · REST JSON', category: 'identity', url: 'https://learn.microsoft.com/en-us/azure/governance/management-groups/', since: '0.16.0' },
   { name: 'IoT Hub', proto: 'ARM · access policies', category: 'messaging', url: 'https://learn.microsoft.com/en-us/azure/iot-hub/', since: '0.18.0' },
   { name: 'AI Search', proto: 'ARM · REST JSON · indexes', category: 'analytics', url: 'https://learn.microsoft.com/en-us/azure/search/', since: '0.18.0' },
-  { name: 'App Service', proto: 'ARM · HTTP sites · Kudu', category: 'compute', url: 'https://learn.microsoft.com/en-us/azure/app-service/', since: 'main' },
-  { name: 'AI Services (Cognitive)', proto: 'ARM · accounts / deployments', category: 'ai', url: 'https://learn.microsoft.com/en-us/azure/ai-services/', since: 'main' },
+  { name: 'App Service', proto: 'ARM · HTTP sites · Kudu', category: 'compute', url: 'https://learn.microsoft.com/en-us/azure/app-service/', since: '0.19.0' },
+  { name: 'AI Services (Cognitive)', proto: 'ARM · accounts / deployments', category: 'ai', url: 'https://learn.microsoft.com/en-us/azure/ai-services/', since: '0.19.0' },
+  { name: 'Bot Service', proto: 'ARM · Teams connector', category: 'messaging', url: 'https://learn.microsoft.com/en-us/azure/bot-service/', since: 'main' },
 ];
 
 export const GCP_SERVICES: CloudService[] = [
@@ -245,7 +248,9 @@ export const GCP_SERVICES: CloudService[] = [
   { name: 'Compute Engine', proto: 'REST JSON · LRO', category: 'compute', url: 'https://cloud.google.com/compute/docs', since: '0.10.0' },
   { name: 'Cloud Billing', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs', since: '0.12.0' },
   { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: '0.14.0' },
-  { name: 'Cloud DNS', proto: 'REST JSON · zones / record sets', category: 'networking', url: 'https://cloud.google.com/dns/docs', since: 'main' },
+  { name: 'Cloud DNS', proto: 'REST JSON · zones / record sets', category: 'networking', url: 'https://cloud.google.com/dns/docs', since: '0.15.0' },
+  { name: 'Bigtable', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/bigtable/docs', since: 'main' },
+  { name: 'Cloud FTP', proto: 'REST JSON · control plane', category: 'storage', url: 'https://docs.cloud.google.com/cloud-ftp/overview', since: 'main' },
 ];
 
 export const OCI_SERVICES: CloudService[] = [
@@ -256,7 +261,7 @@ export const OCI_SERVICES: CloudService[] = [
   { name: 'KMS', proto: 'REST JSON · real AES / RSA / ECDSA', category: 'security', url: 'https://docs.oracle.com/en-us/iaas/Content/KeyManagement/home.htm', since: '0.1.0' },
   { name: 'Vault Secrets', proto: 'REST JSON · secret bundles', category: 'security', url: 'https://docs.oracle.com/en-us/iaas/Content/KeyManagement/Tasks/managingsecrets.htm', since: '0.1.0' },
   { name: 'Functions', proto: 'REST JSON · Fn Project', category: 'compute', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/Functions/home.htm', since: '0.1.0' },
-  { name: 'Compute', proto: 'REST JSON · SSH / IMDS', category: 'compute', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm', since: 'main' },
+  { name: 'Compute', proto: 'REST JSON · SSH / IMDS', category: 'compute', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm', since: '0.9.0' },
   { name: 'OKE', proto: 'REST JSON · k3s', category: 'containers', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/ContEng/home.htm', since: '0.3.0' },
   { name: 'Organizations', proto: 'REST JSON', category: 'identity', url: 'https://docs.oracle.com/en-us/iaas/Content/General/organization/home.htm', since: '0.6.0' },
   { name: 'Governance Rules', proto: 'REST JSON', category: 'security', url: 'https://docs.oracle.com/en-us/iaas/Content/General/organization/add-governance.htm', since: '0.6.0' },
@@ -275,7 +280,7 @@ export const OCI_SERVICES: CloudService[] = [
   { name: 'Container Instances', proto: 'REST JSON', category: 'containers', docker: 'default', url: 'https://docs.oracle.com/en-us/iaas/Content/container-instances/home.htm', since: '0.8.0' },
   { name: 'API Gateway', proto: 'REST JSON · deployments', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/APIGateway/home.htm', since: '0.8.0' },
   { name: 'Load Balancer', proto: 'REST JSON · control plane', category: 'networking', url: 'https://docs.oracle.com/en-us/iaas/Content/Balance/home.htm', since: '0.8.0' },
-  { name: 'Recovery Service', proto: 'REST JSON · subnets', category: 'database', url: 'https://docs.oracle.com/en-us/iaas/recovery-service/index.html', since: 'main' },
+  { name: 'Recovery Service', proto: 'REST JSON · subnets', category: 'database', url: 'https://docs.oracle.com/en-us/iaas/recovery-service/index.html', since: '0.9.0' },
 ];
 
 for (const [label, list, expected] of [
