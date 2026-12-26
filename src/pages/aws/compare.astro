@@ -263,7 +263,7 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
                 <div class="img-bar-track"><div class="img-bar-fill" style="width:9%;background:var(--accent)"></div></div>
               </div>
               <div class="img-bar-row">
-                <div class="img-bar-label"><span style="color:var(--text-muted);font-size:13px">LocalStack</span><span style="font-family:var(--mono);font-size:12px;color:#ef4444">~1.0 GB</span></div>
+                <div class="img-bar-label"><span style="color:var(--text-muted);font-size:13px">LocalStack</span><span style="font-family:var(--mono);font-size:12px;color:var(--red-text)">~1.0 GB</span></div>
                 <div class="img-bar-track"><div class="img-bar-fill" style="width:100%;background:#ef4444"></div></div>
               </div>
             </div>
@@ -394,10 +394,4 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
 <script>
 const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold: 0.1});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-fetch('https://api.github.com/repos/floci-io/floci').then(r => r.json()).then(data => {
-  const count = data.stargazers_count;
-  if (!count) return;
-  const fmt = count >= 1000 ? (count / 1000).toFixed(1) + 'k' : count;
-}).catch(() => {});
 </script>

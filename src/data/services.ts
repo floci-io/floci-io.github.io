@@ -86,12 +86,21 @@ export function moreLabel(cloud: Cloud, listed: readonly string[]): string {
   return `+${SERVICE_COUNTS[cloud] - listed.length} more`;
 }
 
-/** The install-outcome line, e.g. `67 AWS services ready on :4566. S3 · … · +62 more`. */
+/** The service grid on a cloud's page. */
+export function servicesHref(cloud: Cloud): string {
+  return `${CLOUD_PAGES[cloud]}#services`;
+}
+
+/**
+ * The install-outcome line, e.g. `67 AWS services ready on :4566. S3 · … · +62 more`.
+ * Phones show only the first sentence (`.outcome-list` in Layout.astro), so it fits one line.
+ */
 export function outcomeMessage(cloud: Cloud): string {
   const port = `<span class="outcome-port">:${CLOUD_PORTS[cloud]}</span>`;
   const names = OUTCOME_PREVIEW[cloud];
-  return `${SERVICE_COUNTS[cloud]} ${CLOUD_LABELS[cloud]} services ready on ${port}. ` +
-    `${names.join(' · ')} · ${moreLabel(cloud, names)}`;
+  return `${SERVICE_COUNTS[cloud]} ${CLOUD_LABELS[cloud]} services ready on ${port}` +
+    `<span class="outcome-list">. ${names.join(' · ')} · <a class="outcome-more" href="${servicesHref(cloud)}" ` +
+    `aria-label="${moreLabel(cloud, names)} ${CLOUD_LABELS[cloud]} services">${moreLabel(cloud, names)}</a></span>`;
 }
 
 /** Keyed by install-tab id. `cli` and `win` both show the AWS outcome. */

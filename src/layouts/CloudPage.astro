@@ -94,19 +94,11 @@ const otherClouds = (Object.keys(CLOUD_PAGES) as Cloud[]).filter((k) => k !== cl
 </Layout>
 
 <script>
-// Quick Start method tabs (floci CLI / Docker), shared by the four cloud pages.
-document.querySelectorAll<HTMLElement>('#qsMethodTabs .qs-method-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#qsMethodTabs .qs-method-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll<HTMLElement>('.qs-panel').forEach(function(p) { p.style.display = 'none'; });
-    const panel = document.getElementById('qspanel-' + tab.dataset.qs);
-    if (panel) panel.style.display = 'block';
-  });
-});
+import { initTabs, selectTab } from '../lib/tabs';
+
+initTabs();
 
 // "?via=docker" opens the Docker tab. A query, since the scrollspy in Layout.astro rewrites the hash.
-if (new URLSearchParams(location.search).get('via') === 'docker') {
-  document.querySelector<HTMLElement>('#qsMethodTabs [data-qs="docker"]')?.click();
-}
+const dockerTab = document.querySelector<HTMLElement>('#qsMethodTabs [data-qs="docker"]');
+if (dockerTab && new URLSearchParams(location.search).get('via') === 'docker') selectTab(dockerTab);
 </script>

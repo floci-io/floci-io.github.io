@@ -42,26 +42,26 @@ const jsonLd = {
       </div>
 
       <!-- method tabs -->
-      <div class="qs-method-tabs reveal reveal-delay-sm" id="qsMethodTabs">
-        <button class="qs-method-tab active" data-qs="cli">floci CLI</button>
-        <button class="qs-method-tab" data-qs="docker">Docker</button>
+      <div class="qs-method-tabs reveal reveal-delay-sm" id="qsMethodTabs" role="tablist" aria-label="How to run it">
+        <button class="qs-method-tab active" data-qs="cli" id="btn-qspanel-cli" role="tab" aria-controls="qspanel-cli" aria-selected="true">floci CLI</button>
+        <button class="qs-method-tab" data-qs="docker" id="btn-qspanel-docker" role="tab" aria-controls="qspanel-docker" aria-selected="false">Docker</button>
       </div>
 
       <!-- floci CLI panel -->
-      <div id="qspanel-cli" class="qs-panel reveal reveal-delay">
+      <div id="qspanel-cli" class="qs-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-qspanel-cli">
         <div class="qs-grid">
           <div>
             <h3 class="qs-step">1 · Install floci CLI</h3>
-            <div class="code-tabs" id="installTabs">
-              <button class="code-tab active" data-tab="brew">Homebrew</button>
-              <button class="code-tab" data-tab="curl">curl</button>
-              <button class="code-tab" data-tab="ps">PowerShell</button>
+            <div class="code-tabs" id="installTabs" role="tablist" aria-label="Install method">
+              <button class="code-tab active" id="btn-itab-brew" role="tab" aria-controls="itab-brew" aria-selected="true">Homebrew</button>
+              <button class="code-tab" id="btn-itab-curl" role="tab" aria-controls="itab-curl" aria-selected="false">curl</button>
+              <button class="code-tab" id="btn-itab-ps" role="tab" aria-controls="itab-ps" aria-selected="false">PowerShell</button>
             </div>
-            <div id="itab-brew" class="code-block tabbed" data-lang="bash"><pre
+            <div id="itab-brew" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-brew"><pre
 ><span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span></pre></div>
-            <div id="itab-curl" class="code-block tabbed" style="display:none" data-lang="bash"><pre
+            <div id="itab-curl" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-curl" hidden><pre
 ><span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span></pre></div>
-            <div id="itab-ps" class="code-block tabbed" style="display:none" data-lang="bash"><pre
+            <div id="itab-ps" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
 ><span class="cmd">iwr <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
 
             <h3 class="qs-step">2 · Start the emulator</h3>
@@ -137,7 +137,7 @@ cat hello-back.txt</span></pre></div>
       </div>
 
       <!-- Docker panel -->
-      <div id="qspanel-docker" class="qs-panel reveal reveal-delay" style="display:none">
+      <div id="qspanel-docker" class="qs-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-qspanel-docker" hidden>
         <div class="qs-grid">
           <div>
             <h3 class="qs-step">Docker</h3>
@@ -213,13 +213,13 @@ cat hello-back.txt</span></pre></div>
         <p class="section-desc">Use the standard OCI SDK in any language and point it at localhost:4599.</p>
       </div>
       <div class="reveal reveal-delay examples-body">
-        <div class="code-tabs" id="sdkTabs">
-          <button class="code-tab active" data-tab="python">Python</button>
-          <button class="code-tab" data-tab="java">Java</button>
-          <button class="code-tab" data-tab="cli">OCI CLI</button>
+        <div class="code-tabs" id="sdkTabs" role="tablist" aria-label="SDK">
+          <button class="code-tab active" id="btn-stab-python" role="tab" aria-controls="stab-python" aria-selected="true">Python</button>
+          <button class="code-tab" id="btn-stab-java" role="tab" aria-controls="stab-java" aria-selected="false">Java</button>
+          <button class="code-tab" id="btn-stab-cli" role="tab" aria-controls="stab-cli" aria-selected="false">OCI CLI</button>
         </div>
 
-        <div id="stab-python" class="code-block tabbed" data-lang="python">
+        <div id="stab-python" class="code-block tabbed" data-lang="python" role="tabpanel" aria-labelledby="btn-stab-python">
           <span class="comment"># pip install oci</span><br>
           <span class="cmd">import oci<br><br>
 config = {"{"}<br>
@@ -241,7 +241,7 @@ except oci.exceptions.ServiceError as e:<br>
 client.put_object(namespace, <span class="str">"python-bucket"</span>, <span class="str">"hello.txt"</span>, <span class="str">b"Hello from floci-oci!"</span>)</span>
         </div>
 
-        <div id="stab-java" class="code-block tabbed" style="display:none" data-lang="java">
+        <div id="stab-java" class="code-block tabbed" data-lang="java" role="tabpanel" aria-labelledby="btn-stab-java" hidden>
           <span class="comment">// com.oracle.oci.sdk:oci-java-sdk</span><br>
           <span class="cmd">var auth = SimpleAuthenticationDetailsProvider.builder()<br>
 &nbsp;&nbsp;.tenantId(<span class="str">"ocid1.tenancy.oc1..flocilocaltenancy0000000000000000000000000000000000000000"</span>)<br>
@@ -265,7 +265,7 @@ client.createBucket(CreateBucketRequest.builder()<br>
 &#125;</span>
         </div>
 
-        <div id="stab-cli" class="code-block tabbed" style="display:none" data-lang="bash">
+        <div id="stab-cli" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-stab-cli" hidden>
           <span class="comment"># Every OCI CLI command works with --endpoint</span><br>
           <span class="cmd">oci os ns get --endpoint http://localhost:<span class="acc">4599</span><br><br>
 oci iam compartment list \<br>
@@ -339,26 +339,4 @@ oci os ns get</span>
 <script>
 const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold: 0.1});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-
-document.querySelectorAll('#installTabs .code-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#installTabs .code-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll('[id^="itab-"]').forEach(function(p) { p.style.display = 'none'; });
-    const target = document.getElementById('itab-' + tab.getAttribute('data-tab'));
-    if (target) target.style.display = 'block';
-  });
-});
-
-document.querySelectorAll('#sdkTabs .code-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#sdkTabs .code-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll('[id^="stab-"]').forEach(function(p) { p.style.display = 'none'; });
-    const target = document.getElementById('stab-' + tab.dataset.tab);
-    if (target) target.style.display = 'block';
-  });
-});
-
 </script>

@@ -38,26 +38,26 @@ const jsonLd = {
       </div>
 
       <!-- method tabs -->
-      <div class="qs-method-tabs reveal reveal-delay-sm" id="qsMethodTabs">
-        <button class="qs-method-tab active" data-qs="cli">floci CLI</button>
-        <button class="qs-method-tab" data-qs="docker">Docker</button>
+      <div class="qs-method-tabs reveal reveal-delay-sm" id="qsMethodTabs" role="tablist" aria-label="How to run it">
+        <button class="qs-method-tab active" data-qs="cli" id="btn-qspanel-cli" role="tab" aria-controls="qspanel-cli" aria-selected="true">floci CLI</button>
+        <button class="qs-method-tab" data-qs="docker" id="btn-qspanel-docker" role="tab" aria-controls="qspanel-docker" aria-selected="false">Docker</button>
       </div>
 
       <!-- floci CLI panel -->
-      <div id="qspanel-cli" class="qs-panel reveal reveal-delay">
+      <div id="qspanel-cli" class="qs-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-qspanel-cli">
         <div class="qs-grid">
           <div>
             <h3 class="qs-step">1 · Install floci CLI</h3>
-            <div class="code-tabs" id="installTabs">
-              <button class="code-tab active" data-tab="brew">Homebrew</button>
-              <button class="code-tab" data-tab="curl">curl</button>
-              <button class="code-tab" data-tab="ps">PowerShell</button>
+            <div class="code-tabs" id="installTabs" role="tablist" aria-label="Install method">
+              <button class="code-tab active" id="btn-itab-brew" role="tab" aria-controls="itab-brew" aria-selected="true">Homebrew</button>
+              <button class="code-tab" id="btn-itab-curl" role="tab" aria-controls="itab-curl" aria-selected="false">curl</button>
+              <button class="code-tab" id="btn-itab-ps" role="tab" aria-controls="itab-ps" aria-selected="false">PowerShell</button>
             </div>
-            <div id="itab-brew" class="code-block tabbed" data-lang="bash"><pre
+            <div id="itab-brew" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-brew"><pre
 ><span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span></pre></div>
-            <div id="itab-curl" class="code-block tabbed" style="display:none" data-lang="bash"><pre
+            <div id="itab-curl" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-curl" hidden><pre
 ><span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span></pre></div>
-            <div id="itab-ps" class="code-block tabbed" style="display:none" data-lang="bash"><pre
+            <div id="itab-ps" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
 ><span class="cmd">iwr <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
 
             <h3 class="qs-step">2 · Start the emulator</h3>
@@ -132,7 +132,7 @@ cat hello-back.txt</span></pre></div>
       </div>
 
       <!-- Docker panel -->
-      <div id="qspanel-docker" class="qs-panel reveal reveal-delay" style="display:none">
+      <div id="qspanel-docker" class="qs-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-qspanel-docker" hidden>
         <div class="qs-grid">
           <div>
             <h3 class="qs-step">docker run</h3>
@@ -207,15 +207,15 @@ blob.upload_from_string(
         <p class="section-desc">Point your existing GCP client libraries at localhost:4588. No code changes beyond the endpoint.</p>
       </div>
 
-      <div class="ex-tabs reveal reveal-delay-sm" id="exTabs">
-        <button class="ex-tab active" data-ex="storage">Cloud Storage</button>
-        <button class="ex-tab" data-ex="pubsub">Pub/Sub</button>
-        <button class="ex-tab" data-ex="firestore">Firestore</button>
-        <button class="ex-tab" data-ex="secrets">Secret Manager</button>
+      <div class="ex-tabs reveal reveal-delay-sm" id="exTabs" role="tablist" aria-label="Service">
+        <button class="ex-tab active" id="btn-expanel-storage" role="tab" aria-controls="expanel-storage" aria-selected="true">Cloud Storage</button>
+        <button class="ex-tab" id="btn-expanel-pubsub" role="tab" aria-controls="expanel-pubsub" aria-selected="false">Pub/Sub</button>
+        <button class="ex-tab" id="btn-expanel-firestore" role="tab" aria-controls="expanel-firestore" aria-selected="false">Firestore</button>
+        <button class="ex-tab" id="btn-expanel-secrets" role="tab" aria-controls="expanel-secrets" aria-selected="false">Secret Manager</button>
       </div>
 
       <!-- Cloud Storage -->
-      <div id="expanel-storage" class="ex-panel active reveal reveal-delay">
+      <div id="expanel-storage" class="ex-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-expanel-storage">
         <div>
           <div class="ex-label">Python · google-cloud-storage</div>
           <div class="code-block" data-lang="python"><pre
@@ -263,7 +263,7 @@ gcloud storage cp gs://<span class="str">demo-bucket</span>/hello.txt -</span></
       </div>
 
       <!-- Pub/Sub -->
-      <div id="expanel-pubsub" class="ex-panel reveal reveal-delay">
+      <div id="expanel-pubsub" class="ex-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-expanel-pubsub" hidden>
         <div>
           <div class="ex-label">Python · google-cloud-pubsub</div>
           <div class="code-block" data-lang="python"><pre
@@ -336,7 +336,7 @@ run();</span></pre></div>
       </div>
 
       <!-- Firestore -->
-      <div id="expanel-firestore" class="ex-panel reveal reveal-delay">
+      <div id="expanel-firestore" class="ex-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-expanel-firestore" hidden>
         <div>
           <div class="ex-label">Python · google-cloud-firestore</div>
           <div class="code-block" data-lang="python"><pre
@@ -392,7 +392,7 @@ run();</span></pre></div>
       </div>
 
       <!-- Secret Manager -->
-      <div id="expanel-secrets" class="ex-panel reveal reveal-delay">
+      <div id="expanel-secrets" class="ex-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-expanel-secrets" hidden>
         <div>
           <div class="ex-label">Python · google-cloud-secret-manager</div>
           <div class="code-block" data-lang="python"><pre
@@ -500,9 +500,8 @@ gcloud secrets versions access latest \
   .ex-tab { min-height:44px; padding:10px 22px; font-size:13px; font-family:var(--mono); color:var(--text-muted); background:transparent; border:none; border-bottom:2px solid transparent; cursor:pointer; transition:color 0.15s, border-color 0.15s; margin-bottom:-1px; }
   .ex-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
   .ex-tab:hover:not(.active) { color:var(--text); }
-  .ex-panel { display:none; margin-top:32px; }
-  .ex-panel.active { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }
-  @media (max-width:768px) { .ex-panel.active { grid-template-columns:minmax(0,1fr); } }
+  .ex-panel { display:grid; margin-top:32px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }
+  @media (max-width:768px) { .ex-panel { grid-template-columns:minmax(0,1fr); } }
   .ex-label { font-size:12px; color:var(--text-muted); font-weight:500; margin-bottom:10px; font-family:var(--mono); letter-spacing:.04em; }
 
   /* FOOTER */
@@ -514,27 +513,4 @@ gcloud secrets versions access latest \
 <script>
 const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold: 0.1});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-
-document.querySelectorAll('#installTabs .code-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#installTabs .code-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll('[id^="itab-"]').forEach(function(p) { p.style.display = 'none'; });
-    const target = document.getElementById('itab-' + tab.getAttribute('data-tab'));
-    if (target) target.style.display = 'block';
-  });
-});
-
-
-document.querySelectorAll('#exTabs .ex-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#exTabs .ex-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll('.ex-panel').forEach(function(p) { p.classList.remove('active'); });
-    const panel = document.getElementById('expanel-' + tab.dataset.ex);
-    if (panel) panel.classList.add('active');
-  });
-});
-
 </script>

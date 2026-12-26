@@ -39,26 +39,26 @@ const jsonLd = {
       </div>
 
       <!-- method tabs -->
-      <div class="qs-method-tabs reveal reveal-delay-sm" id="qsMethodTabs">
-        <button class="qs-method-tab active" data-qs="cli">floci CLI</button>
-        <button class="qs-method-tab" data-qs="docker">Docker</button>
+      <div class="qs-method-tabs reveal reveal-delay-sm" id="qsMethodTabs" role="tablist" aria-label="How to run it">
+        <button class="qs-method-tab active" data-qs="cli" id="btn-qspanel-cli" role="tab" aria-controls="qspanel-cli" aria-selected="true">floci CLI</button>
+        <button class="qs-method-tab" data-qs="docker" id="btn-qspanel-docker" role="tab" aria-controls="qspanel-docker" aria-selected="false">Docker</button>
       </div>
 
       <!-- floci CLI panel -->
-      <div id="qspanel-cli" class="qs-panel reveal reveal-delay">
+      <div id="qspanel-cli" class="qs-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-qspanel-cli">
         <div class="quickstart-grid">
           <div>
             <h3 class="qs-step">1 · Install floci CLI</h3>
-            <div class="code-tabs" id="installTabs">
-              <button class="code-tab active" data-tab="brew">Homebrew</button>
-              <button class="code-tab" data-tab="curl">curl</button>
-              <button class="code-tab" data-tab="ps">PowerShell</button>
+            <div class="code-tabs" id="installTabs" role="tablist" aria-label="Install method">
+              <button class="code-tab active" id="btn-itab-brew" role="tab" aria-controls="itab-brew" aria-selected="true">Homebrew</button>
+              <button class="code-tab" id="btn-itab-curl" role="tab" aria-controls="itab-curl" aria-selected="false">curl</button>
+              <button class="code-tab" id="btn-itab-ps" role="tab" aria-controls="itab-ps" aria-selected="false">PowerShell</button>
             </div>
-            <div id="itab-brew" class="code-block tabbed" data-lang="bash"><pre
+            <div id="itab-brew" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-brew"><pre
 ><span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span></pre></div>
-            <div id="itab-curl" class="code-block tabbed" style="display:none" data-lang="bash"><pre
+            <div id="itab-curl" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-curl" hidden><pre
 ><span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span></pre></div>
-            <div id="itab-ps" class="code-block tabbed" style="display:none" data-lang="bash"><pre
+            <div id="itab-ps" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
 ><span class="cmd">iwr <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
 
             <h3 class="qs-step">2 · Start the emulator</h3>
@@ -122,7 +122,7 @@ cat hello-back.txt</span></pre></div>
       </div>
 
       <!-- Docker panel -->
-      <div id="qspanel-docker" class="qs-panel reveal reveal-delay" style="display:none">
+      <div id="qspanel-docker" class="qs-panel reveal reveal-delay" role="tabpanel" aria-labelledby="btn-qspanel-docker" hidden>
         <div class="quickstart-grid">
           <div>
             <h3 class="qs-step">docker run</h3>
@@ -188,12 +188,12 @@ cat hello-back.txt</span></pre></div>
         <p class="section-desc">End-to-end recipes for complex services. No cloud account needed.</p>
       </div>
       <div class="reveal reveal-delay examples-body">
-        <div class="code-tabs" id="exampleTabs">
-          <button class="code-tab active" data-tab="eks">EKS + kubectl</button>
-          <button class="code-tab" data-tab="ecs">ECS Tasks</button>
-          <button class="code-tab" data-tab="athena">Athena + S3</button>
+        <div class="code-tabs" id="exampleTabs" role="tablist" aria-label="Example">
+          <button class="code-tab active" id="btn-tab-eks" role="tab" aria-controls="tab-eks" aria-selected="true">EKS + kubectl</button>
+          <button class="code-tab" id="btn-tab-ecs" role="tab" aria-controls="tab-ecs" aria-selected="false">ECS Tasks</button>
+          <button class="code-tab" id="btn-tab-athena" role="tab" aria-controls="tab-athena" aria-selected="false">Athena + S3</button>
         </div>
-        <div id="tab-eks" class="code-block tabbed" data-lang="bash">
+        <div id="tab-eks" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-tab-eks">
           <span class="comment"># Set up environment</span><br>
           <span class="cmd">export <span class="acc">AWS_ENDPOINT_URL</span>=<span class="str">http://localhost:4566</span><br>
 export <span class="acc">AWS_DEFAULT_REGION</span>=<span class="str">us-east-1</span><br>
@@ -215,7 +215,7 @@ aws eks update-kubeconfig --name <span class="str">dev-cluster</span><br>
 kubectl run nginx --image=<span class="str">nginx:alpine</span> --port=<span class="acc">80</span><br>
 kubectl get pods,svc</span>
         </div>
-        <div id="tab-ecs" class="code-block tabbed" style="display:none" data-lang="bash">
+        <div id="tab-ecs" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-tab-ecs" hidden>
           <span class="comment"># Set up environment</span><br>
           <span class="cmd">export <span class="acc">AWS_ENDPOINT_URL</span>=<span class="str">http://localhost:4566</span></span><br><br>
           <span class="comment"># Register task definition and create cluster</span><br>
@@ -229,7 +229,7 @@ aws ecs create-cluster --cluster-name <span class="str">dev-cluster</span></span
 &nbsp;&nbsp;&nbsp;&nbsp;--task-definition <span class="str">web-task</span> \<br>
 &nbsp;&nbsp;&nbsp;&nbsp;--count 1</span>
         </div>
-        <div id="tab-athena" class="code-block tabbed" style="display:none" data-lang="bash">
+        <div id="tab-athena" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-tab-athena" hidden>
           <span class="comment"># Point the AWS CLI at floci</span><br>
           <span class="cmd">export <span class="acc">AWS_ENDPOINT_URL</span>=<span class="str">http://localhost:4566</span><br>
 export <span class="acc">AWS_DEFAULT_REGION</span>=<span class="str">us-east-1</span><br>
@@ -358,27 +358,4 @@ aws athena get-query-results --query-execution-id <span class="acc">$QUERY_ID</s
 <script>
 const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), {threshold: 0.1});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-
-document.querySelectorAll('#installTabs .code-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#installTabs .code-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll('[id^="itab-"]').forEach(function(p) { p.style.display = 'none'; });
-    const target = document.getElementById('itab-' + tab.getAttribute('data-tab'));
-    if (target) target.style.display = 'block';
-  });
-});
-
-document.querySelectorAll('#exampleTabs .code-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#exampleTabs .code-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll('[id^="tab-"]').forEach(function(p) { p.style.display = 'none'; });
-    const tabKey = tab.getAttribute('data-tab');
-    const target = document.getElementById('tab-' + tabKey);
-    if (target) target.style.display = 'block';
-  });
-});
-
 </script>

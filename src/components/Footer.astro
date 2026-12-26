@@ -83,7 +83,7 @@ const { variant } = Astro.props;
     </a>
   </div>
   <slot />
-  <div class="footer-copy">MIT License · Built with Quarkus + GraalVM · <a href="/contact/" style="color:var(--text-dim)">Contact</a></div>
+  <div class="footer-copy">MIT License · Built with Quarkus + GraalVM · <a href="/contact/" class="footer-copy-link">Contact</a></div>
 </footer>
 )}
 
@@ -116,6 +116,7 @@ const { variant } = Astro.props;
   .footer-social { gap: 4px; }
   .footer-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--text-dim); transition: color 0.2s; }
   .footer-copy-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-dim); text-decoration: none; }
+  .footer-sub .footer-copy-link { text-decoration: underline; }
   .footer-copy-link:hover { color: var(--text-muted); }
   .footer-social a:hover { color: var(--text-muted); }
   .footer-copy { font-size: 12px; color: var(--text-dim); width: 100%; text-align: center; border-top: 1px solid var(--border); padding-top: 24px; margin-top: 8px; }

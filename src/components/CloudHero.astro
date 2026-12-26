@@ -122,6 +122,7 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
     .cloud-hero { padding: 120px 2rem 64px; }
     .cloud-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   }
+  @media (max-width: 640px) { .cloud-hero-outcome { font-size: 12px; } }
   @media (max-width: 600px) { .cloud-hero-name { white-space: normal; } }
   @media (max-width: 480px) {
     .cloud-hero h1 { font-size: 36px; letter-spacing: -1px; }

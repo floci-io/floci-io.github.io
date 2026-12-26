@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import sponsorsData from '../data/sponsors.json';
-import { SERVICE_COUNTS, OUTCOME_MESSAGES, CLOUD_LABELS, CLOUD_PORTS, CLOUD_SUMMARIES, CLOUD_PACKAGES, CLOUD_PAGES, CARD_CHIPS, moreLabel, type Cloud } from '../data/services';
+import { SERVICE_COUNTS, OUTCOME_MESSAGES, CLOUD_LABELS, CLOUD_PORTS, CLOUD_SUMMARIES, CLOUD_PACKAGES, CLOUD_PAGES, CARD_CHIPS, moreLabel, servicesHref, type Cloud } from '../data/services';
 
 // Home-page cloud cards, in nav order. The class matches the --chip colour rules below.
 const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
@@ -37,17 +37,31 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
         </p>
         <div class="hero-actions">
           <a href="#ai" class="btn-primary">Set up your agent</a>
-          <a href="https://github.com/floci-io" class="btn-ghost" target="_blank">GitHub<span id="ghHeroStars"></span></a>
+          <a href="https://github.com/floci-io/floci" class="btn-ghost" target="_blank">GitHub<span id="ghHeroStars"></span></a>
         </div>
       </div>
 
       <div class="hero-term">
-        <div class="code-block" data-lang="bash"><pre
+        <div class="code-block hero-unix" data-lang="bash"><pre
 ><span class="comment"># Install floci-cli</span>
 <span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span>
 
 <span class="comment"># Start the AWS emulator and load its endpoints</span>
 <span class="cmd">floci start &amp;&amp; eval <span class="str">$(</span>floci env<span class="str">)</span></span></pre></div>
+        <div class="code-block hero-win" data-lang="powershell" hidden><pre
+><span class="comment"># Install floci-cli</span>
+<span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span>
+
+<span class="comment"># Start the AWS emulator and load its endpoints</span>
+<span class="cmd">floci start; floci env | Invoke-Expression</span></pre></div>
+        <!-- Inline, so Windows visitors never see the macOS / Linux commands first. -->
+        <script is:inline>
+          if (navigator.platform.startsWith('Win') || /Windows/.test(navigator.userAgent)) {
+            document.documentElement.classList.add('windows');
+            document.querySelector('.hero-unix').hidden = true;
+            document.querySelector('.hero-win').hidden = false;
+          }
+        </script>
         <div class="install-outcome">
           <span class="outcome-dot"></span>
           <span set:html={OUTCOME_MESSAGES.aws}></span>
@@ -65,7 +79,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
     <div class="container">
       <div class="reveal">
         <div class="section-label">Built for AI coding agents</div>
-        <h2>Give your AI agents a cloud they can't break.</h2>
+        <h2>Let your agent test its own cloud code.</h2>
         <p class="section-desc">Coding agents write cloud code faster than ever, but they can't safely run it against a real account. Point them at Floci instead: a local cloud to build, run, and verify against. Instant, free, and credential-free.</p>
       </div>
 
@@ -73,10 +87,10 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
         <div class="agent-loop">
           <h3 class="agent-title">The agent loop, on any cloud</h3>
           <div class="code-tabs" id="agentTabs" role="tablist" aria-label="Cloud">
-            <button class="code-tab cloud-aws active" data-agent="aws" id="agent-btn-aws" role="tab" aria-controls="agent-aws" aria-selected="true"><span class="tab-dot" aria-hidden="true"></span>AWS</button>
-            <button class="code-tab cloud-az" data-agent="az" id="agent-btn-az" role="tab" aria-controls="agent-az" aria-selected="false"><span class="tab-dot" aria-hidden="true"></span>Azure</button>
-            <button class="code-tab cloud-gcp" data-agent="gcp" id="agent-btn-gcp" role="tab" aria-controls="agent-gcp" aria-selected="false"><span class="tab-dot" aria-hidden="true"></span>GCP</button>
-            <button class="code-tab cloud-oci" data-agent="oci" id="agent-btn-oci" role="tab" aria-controls="agent-oci" aria-selected="false"><span class="tab-dot" aria-hidden="true"></span>OCI</button>
+            <button class="code-tab cloud-aws active" id="agent-btn-aws" role="tab" aria-controls="agent-aws" aria-selected="true"><span class="tab-dot" aria-hidden="true"></span>AWS</button>
+            <button class="code-tab cloud-az" id="agent-btn-az" role="tab" aria-controls="agent-az" aria-selected="false"><span class="tab-dot" aria-hidden="true"></span>Azure</button>
+            <button class="code-tab cloud-gcp" id="agent-btn-gcp" role="tab" aria-controls="agent-gcp" aria-selected="false"><span class="tab-dot" aria-hidden="true"></span>GCP</button>
+            <button class="code-tab cloud-oci" id="agent-btn-oci" role="tab" aria-controls="agent-oci" aria-selected="false"><span class="tab-dot" aria-hidden="true"></span>OCI</button>
           </div>
           <div id="agent-aws" class="code-block tabbed" role="tabpanel" aria-labelledby="agent-btn-aws" data-lang="bash"><pre
 ><span class="comment"># agent task: add an upload endpoint backed by S3</span>
@@ -145,7 +159,6 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <p>No sign-up, no API key, no telemetry, no paid tier or feature flags. Every service is available to everyone.</p>
         </li>
       </ul>
-      </div>
     </div>
   </section>
 
@@ -171,7 +184,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
               <p class="emu-summary">{CLOUD_SUMMARIES[key]}</p>
               <p class="emu-services">
                 <span class="emu-count">{SERVICE_COUNTS[key]} services</span>
-                {listed.join(', ')} <span class="emu-more">{moreLabel(key, listed)}</span>
+                {listed.join(', ')} <a href={servicesHref(key)} class="emu-more" aria-label={`${moreLabel(key, listed)} ${CLOUD_LABELS[key]} services`}>{moreLabel(key, listed)}</a>
               </p>
               <span class="emu-arrow" aria-hidden="true">→</span>
             </li>
@@ -192,15 +205,15 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
 
       <div class="install-wrap reveal reveal-delay">
         <div class="install-tabs" id="installTabs" role="tablist" aria-label="Install method">
-          <button class="install-tab active" data-tab="cli" id="install-btn-cli" role="tab" aria-controls="itab-cli" aria-selected="true">
+          <button class="install-tab active" id="install-btn-cli" role="tab" aria-controls="itab-cli" aria-selected="true">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             macOS / Linux
           </button>
-          <button class="install-tab" data-tab="brew" id="install-btn-brew" role="tab" aria-controls="itab-brew" aria-selected="false">
+          <button class="install-tab" id="install-btn-brew" role="tab" aria-controls="itab-brew" aria-selected="false">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-3 3 3 0 0 1 5 0 3 3 0 0 1 3 3"/></svg>
             Homebrew
           </button>
-          <button class="install-tab" data-tab="win" id="install-btn-win" role="tab" aria-controls="itab-win" aria-selected="false">
+          <button class="install-tab" id="install-btn-win" role="tab" aria-controls="itab-win" aria-selected="false">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.5L9.9 2.3v9.4H0zm11 0l13-1.8v11.5H11zM0 12.8h9.9V22L0 20.8zm11 .1h13V22L11 20.6z"/></svg>
             Windows
           </button>
@@ -212,7 +225,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span><br><br>
           <span class="comment"># Start the AWS emulator and load its endpoints</span><br>
           <span class="cmd">floci start &amp;&amp; eval <span class="str">$(</span>floci env<span class="str">)</span></span><br><br>
-          <span class="comment"># Create a bucket</span><br>
+          <span class="comment"># Create a bucket (needs the AWS CLI)</span><br>
           <span class="cmd">aws s3 mb s3://my-bucket</span><br><br>
           <span class="comment"># Upload a file</span><br>
           <span class="cmd">echo <span class="str">"hello from floci"</span> &gt; hello-floci.txt</span><br>
@@ -229,7 +242,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span><br><br>
           <span class="comment"># Start the AWS emulator and load its endpoints</span><br>
           <span class="cmd">floci start &amp;&amp; eval <span class="str">$(</span>floci env<span class="str">)</span></span><br><br>
-          <span class="comment"># Create a bucket</span><br>
+          <span class="comment"># Create a bucket (needs the AWS CLI)</span><br>
           <span class="cmd">aws s3 mb s3://my-bucket</span><br><br>
           <span class="comment"># Upload a file</span><br>
           <span class="cmd">echo <span class="str">"hello from floci"</span> &gt; hello-floci.txt</span><br>
@@ -246,7 +259,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span><br><br>
           <span class="comment"># Start the AWS emulator and load its endpoints</span><br>
           <span class="cmd">floci start; floci env | Invoke-Expression</span><br><br>
-          <span class="comment"># Create a bucket</span><br>
+          <span class="comment"># Create a bucket (needs the AWS CLI)</span><br>
           <span class="cmd">aws s3 mb s3://my-bucket</span><br><br>
           <span class="comment"># Upload a file</span><br>
           <span class="cmd"><span class="str">"hello from floci"</span> | Out-File hello-floci.txt</span><br>
@@ -358,7 +371,6 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
     steps:
       - uses: actions/checkout@v4
       - run: pytest tests/</span></pre></div>
-      </div>
       </div>
     </div>
   </section>
@@ -562,7 +574,9 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   .emu-summary { font-size: 17px; color: var(--text); max-width: 34ch; }
   .emu-services { font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 44ch; }
   .emu-count { display: block; font-family: var(--mono); font-size: 13px; color: var(--text-dim); margin-bottom: 2px; }
-  .emu-more { white-space: nowrap; color: var(--text-dim); }
+  /* Sits above the card's stretched link; the inline padding makes the tap area 44px without moving the text. */
+  .emu-more { position: relative; z-index: 1; padding: 12px 0; white-space: nowrap; color: var(--accent); text-decoration: none; }
+  .emu-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .emu-arrow {
     position: absolute; top: 38px; right: 0; font-size: 20px; color: var(--text-dim);
@@ -603,8 +617,6 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   .agent-loop .code-tab.active { box-shadow: inset 0 -2px 0 var(--chip); }
   .tab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--chip); opacity: 0.55; transition: opacity 0.15s; }
   .code-tab.active .tab-dot, .code-tab:hover .tab-dot { opacity: 1; }
-  /* Room for the Copy button above the first line. */
-  .agent-loop .code-block.tabbed { padding-top: 46px; }
   /* AGENTS.md is prose, so let it wrap instead of scrolling sideways. */
   .agent-rules .code-block pre { white-space: pre-wrap; }
   .agent-caption { margin-top: 12px; font-size: 16px; color: var(--text-muted); }
@@ -660,11 +672,11 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   }
   .outcome-port { color: var(--accent); }
   .install-footer {
-    margin-top: 8px; display: flex; gap: 4px 20px; flex-wrap: wrap; align-items: center;
+    margin-top: 8px; display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center;
   }
   .install-footer-label { color: var(--text-muted); font-size: 15px; }
   .install-link {
-    display: inline-flex; align-items: center; min-height: 44px;
+    display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
     font-family: var(--mono); font-size: 14px; color: var(--chip); text-decoration: none;
   }
   .install-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -765,70 +777,15 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
 </style>
 
 <script>
+import { initTabs, selectTab } from '../lib/tabs';
 
 // Reveal
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-// Install tabs
-
-function activateTab(tabKey) {
-  document.querySelectorAll('#installTabs .install-tab').forEach(function(t) {
-    const on = t.dataset.tab === tabKey;
-    t.classList.toggle('active', on);
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-  });
-  document.querySelectorAll('.install-block[id^="itab-"]').forEach(function(p) { p.hidden = true; });
-  const panel = document.getElementById('itab-' + tabKey);
-  if (panel) panel.hidden = false;
-}
-
-// Auto-detect OS
-const isWindows = navigator.platform.startsWith('Win') || /Windows/.test(navigator.userAgent);
-activateTab(isWindows ? 'win' : 'cli');
-
-document.querySelectorAll('#installTabs .install-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() { activateTab(tab.dataset.tab); });
-});
-
-// Agent loop tabs
-function activateAgent(key) {
-  document.querySelectorAll('#agentTabs .code-tab').forEach(function(t) {
-    const on = t.dataset.agent === key;
-    t.classList.toggle('active', on);
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-    const panel = document.getElementById('agent-' + t.dataset.agent);
-    if (panel) panel.hidden = !on;
-  });
-}
-document.querySelectorAll('#agentTabs .code-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() { activateAgent(tab.dataset.agent); });
-});
-activateAgent('aws');
-
-// Arrow keys, Home and End move between tabs, as in the ARIA tabs pattern.
-function tabKeys(listId, activate) {
-  const list = document.getElementById(listId);
-  if (!list) return;
-  list.addEventListener('keydown', function(e) {
-    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
-    const i = tabs.indexOf(document.activeElement);
-    if (i < 0) return;
-    let next = -1;
-    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-    else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = tabs.length - 1;
-    if (next < 0) return;
-    e.preventDefault();
-    activate(tabs[next]);
-    tabs[next].focus();
-  });
-}
-tabKeys('installTabs', function(t) { activateTab(t.dataset.tab); });
-tabKeys('agentTabs', function(t) { activateAgent(t.dataset.agent); });
+// Tabs. The hero's inline script marks Windows visitors, who get the Windows install tab.
+initTabs();
+if (document.documentElement.classList.contains('windows')) selectTab(document.getElementById('install-btn-win')!);
 
 // Hero GitHub stars
 // GitHub stars: cached for the session, since the unauthenticated API allows 60 calls an hour.
