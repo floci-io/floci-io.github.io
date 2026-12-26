@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import { assertChronicleEntries, chronicleKind, chroniclePublicSlug } from '../../lib/chronicle';
 
@@ -136,6 +137,8 @@ const formatDate = (date: Date) => date.toLocaleDateString('en-US', {
       </aside>
     </div>
   </main>
+
+  <Footer variant="sub" />
 </Layout>
 
 <style>
@@ -237,7 +240,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('en-US', {
     .chronicle-shell { height: 100vh; overflow: hidden; }
     .chronicle-grid { height: calc(100vh - 60px); min-height: 0; }
     .left-rail, .news-section, .right-rail {
-      overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+      overflow-y: auto; scrollbar-width: none;
     }
     .left-rail { padding-bottom: 0; }
     .follow-section {

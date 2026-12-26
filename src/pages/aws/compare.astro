@@ -4,7 +4,7 @@ import Nav from '../../components/Nav.astro';
 import HeroEyebrow from '../../components/HeroEyebrow.astro';
 import SectionNav from '../../components/SectionNav.astro';
 import Footer from '../../components/Footer.astro';
-import { SERVICE_COUNTS } from '../../data/services';
+import { CLOUD_LABELS, CLOUD_PACKAGES, CLOUD_PAGES, SERVICE_COUNTS, type Cloud } from '../../data/services';
 
 const sectionLinks = [
   { href: '#at-a-glance', label: 'At a Glance' },
@@ -12,6 +12,8 @@ const sectionLinks = [
   { href: '#performance', label: 'Benchmarks' },
   { href: '#migration', label: 'Migration' },
 ];
+
+const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
 ---
 
 <Layout
@@ -36,8 +38,8 @@ const sectionLinks = [
     <p class="hero-sub">LocalStack's community edition required an auth token starting March 2026 and froze security updates. Floci is the MIT-licensed, no-auth, drop-in replacement.</p>
 
     <div class="hero-actions">
-      <a href="https://github.com/floci-io/floci" class="btn-primary" target="_blank">Get Floci Free →</a>
-      <a href="https://github.com/floci-io/floci" class="btn-ghost" target="_blank">Read the Docs →</a>
+      <a href="/aws/#quickstart" class="btn-primary">Get Floci Free →</a>
+      <a href="/floci/" class="btn-ghost">Read the Docs →</a>
     </div>
 
     <div class="hero-stats">
@@ -96,7 +98,7 @@ const sectionLinks = [
             <div class="vis-row"><span class="vis-row-label">Price</span><span class="vis-row-val" style="color:var(--accent)">Free forever</span></div>
             <div class="vis-row"><span class="vis-row-label">Auth token</span><span class="vis-row-val" style="color:var(--accent)">Never required</span></div>
             <div class="vis-row"><span class="vis-row-label">License</span><span class="vis-row-val" style="color:var(--accent)">MIT</span></div>
-            <div class="vis-row"><span class="vis-row-label">Security updates</span><span class="vis-row-val" style="color:var(--green)">Active</span></div>
+            <div class="vis-row"><span class="vis-row-label">Security updates</span><span class="vis-row-val" style="color:var(--green-text)">Active</span></div>
             <div class="vis-row"><span class="vis-row-label">Startup</span><span class="vis-row-val" style="color:var(--accent)">~24 ms</span></div>
             <div class="vis-row"><span class="vis-row-label">Image size</span><span class="vis-row-val" style="color:var(--accent)">~90 MB</span></div>
           </div>
@@ -108,10 +110,10 @@ const sectionLinks = [
             <span style="color:var(--text-muted)">LocalStack Community</span>
           </div>
           <div class="vis-body">
-            <div class="vis-row"><span class="vis-row-label">Price</span><span class="vis-row-val" style="color:var(--red)">Auth token required (March 2026)</span></div>
-            <div class="vis-row"><span class="vis-row-label">Auth token</span><span class="vis-row-val" style="color:var(--red)">Required for all use</span></div>
-            <div class="vis-row"><span class="vis-row-label">License</span><span class="vis-row-val" style="color:var(--red)">Restricted / BSL</span></div>
-            <div class="vis-row"><span class="vis-row-label">Security updates</span><span class="vis-row-val" style="color:var(--red)">Frozen (March 2026)</span></div>
+            <div class="vis-row"><span class="vis-row-label">Price</span><span class="vis-row-val" style="color:var(--red-text)">Auth token required (March 2026)</span></div>
+            <div class="vis-row"><span class="vis-row-label">Auth token</span><span class="vis-row-val" style="color:var(--red-text)">Required for all use</span></div>
+            <div class="vis-row"><span class="vis-row-label">License</span><span class="vis-row-val" style="color:var(--red-text)">Restricted / BSL</span></div>
+            <div class="vis-row"><span class="vis-row-label">Security updates</span><span class="vis-row-val" style="color:var(--red-text)">Frozen (March 2026)</span></div>
             <div class="vis-row"><span class="vis-row-label">Startup</span><span class="vis-row-val" style="color:var(--text-muted)">~3.3 s</span></div>
             <div class="vis-row"><span class="vis-row-label">Image size</span><span class="vis-row-val" style="color:var(--text-muted)">~1.0 GB</span></div>
           </div>
@@ -290,8 +292,8 @@ const sectionLinks = [
       - <span class="str">"4566:4566"</span>  <span class="comment"># same port, nothing else changes</span></span></pre></div>
         <p class="migration-note">Zero application code changes required. Same port. Same credentials. Same SDK endpoint.</p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:28px">
-          <a href="https://github.com/floci-io/floci" class="btn-primary" target="_blank">Get Floci Free →</a>
-          <a href="https://github.com/floci-io/floci" class="btn-ghost" target="_blank">Read the Docs →</a>
+          <a href="/aws/#quickstart" class="btn-primary">Get Floci Free →</a>
+          <a href="/floci/" class="btn-ghost">Read the Docs →</a>
         </div>
       </div>
     </div>
@@ -302,10 +304,8 @@ const sectionLinks = [
   <Footer variant="sub">
     <div class="footer-links">
       <a href="/">← All Products</a>
-      <a href="/aws/">floci (AWS)</a>
-      <a href="https://github.com/floci-io/floci" target="_blank">GitHub</a>
-      <a href="/az/">floci-az (Azure)</a>
-      <a href="/gcp/">floci-gcp (GCP)</a>
+      <a href="https://github.com/floci-io/floci" target="_blank">floci on GitHub</a>
+      {clouds.map((k) => <a href={CLOUD_PAGES[k]}>{CLOUD_PACKAGES[k]} ({CLOUD_LABELS[k]})</a>)}
     </div>
   </Footer>
 
@@ -354,9 +354,9 @@ const sectionLinks = [
   .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
   .compare-table tr:last-child td { border-bottom: none; }
   .check { color: var(--accent); font-weight: 700; }
-  .cross { color: var(--red); }
-  .warn { color: var(--accent-warm); }
-  .group-header td { background: var(--bg3); color: var(--indigo-light); font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 10px 20px; border-bottom: 1px solid var(--border); }
+  .cross { color: var(--red-text); }
+  .warn { color: var(--accent); }
+  .group-header td { background: var(--bg3); color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 10px 20px; border-bottom: 1px solid var(--border); }
   .group-header:hover td { background: var(--bg3) !important; }
 
   /* PERFORMANCE */

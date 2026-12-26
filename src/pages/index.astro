@@ -207,6 +207,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
         </div>
 
         <div id="itab-cli" class="install-block" data-copy-mode="commands" role="tabpanel" aria-labelledby="install-btn-cli">
+          <div class="install-scroll">
           <span class="comment"># Install floci-cli</span><br>
           <span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span><br><br>
           <span class="comment"># Start the AWS emulator and load its endpoints</span><br>
@@ -219,9 +220,11 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <span class="comment"># Download it back</span><br>
           <span class="cmd">aws s3 cp s3://my-bucket/hello-floci.txt hello-back.txt</span><br>
           <span class="cmd">cat hello-back.txt</span>
+          </div>
         </div>
 
         <div id="itab-brew" class="install-block" data-copy-mode="commands" role="tabpanel" aria-labelledby="install-btn-brew" hidden>
+          <div class="install-scroll">
           <span class="comment"># Install floci-cli</span><br>
           <span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span><br><br>
           <span class="comment"># Start the AWS emulator and load its endpoints</span><br>
@@ -234,9 +237,11 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <span class="comment"># Download it back</span><br>
           <span class="cmd">aws s3 cp s3://my-bucket/hello-floci.txt hello-back.txt</span><br>
           <span class="cmd">cat hello-back.txt</span>
+          </div>
         </div>
 
         <div id="itab-win" class="install-block" data-copy-mode="commands" role="tabpanel" aria-labelledby="install-btn-win" hidden>
+          <div class="install-scroll">
           <span class="comment"># Install floci-cli (PowerShell)</span><br>
           <span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span><br><br>
           <span class="comment"># Start the AWS emulator and load its endpoints</span><br>
@@ -248,6 +253,7 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
           <span class="cmd">aws s3 cp hello-floci.txt s3://my-bucket/</span><br><br>
           <span class="comment"># Download it back</span><br>
           <span class="cmd">aws s3 cp s3://my-bucket/hello-floci.txt hello-back.txt; Get-Content hello-back.txt</span>
+          </div>
         </div>
 
         <div class="install-outcome" id="installOutcome">
@@ -260,10 +266,10 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
 
         <p class="install-footer">
           <span class="install-footer-label">Prefer Docker?</span>
-          <a href="/aws/#quickstart" class="install-link cloud-aws">AWS</a>
-          <a href="/az/#quickstart" class="install-link cloud-az">Azure</a>
-          <a href="/gcp/#quickstart" class="install-link cloud-gcp">GCP</a>
-          <a href="/oci/#quickstart" class="install-link cloud-oci">OCI</a>
+          <a href="/aws/?via=docker#quickstart" class="install-link cloud-aws">AWS</a>
+          <a href="/az/?via=docker#quickstart" class="install-link cloud-az">Azure</a>
+          <a href="/gcp/?via=docker#quickstart" class="install-link cloud-gcp">GCP</a>
+          <a href="/oci/?via=docker#quickstart" class="install-link cloud-oci">OCI</a>
         </p>
       </div>
     </div>
@@ -597,6 +603,8 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
   .agent-loop .code-tab.active { box-shadow: inset 0 -2px 0 var(--chip); }
   .tab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--chip); opacity: 0.55; transition: opacity 0.15s; }
   .code-tab.active .tab-dot, .code-tab:hover .tab-dot { opacity: 1; }
+  /* Room for the Copy button above the first line. */
+  .agent-loop .code-block.tabbed { padding-top: 46px; }
   /* AGENTS.md is prose, so let it wrap instead of scrolling sideways. */
   .agent-rules .code-block pre { white-space: pre-wrap; }
   .agent-caption { margin-top: 12px; font-size: 16px; color: var(--text-muted); }
@@ -734,7 +742,9 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
     /* Tools */
 
     /* Install */
-    .install-wrap .install-block { padding: 16px; font-size: 12px; overflow-x: auto; white-space: nowrap; word-break: normal; }
+    .install-wrap .install-block { padding: 16px; font-size: 12px; white-space: nowrap; word-break: normal; }
+    /* The code scrolls inside the block, so the Copy button stays put. */
+    .install-scroll { overflow-x: auto; }
 
     /* Section desc */
     .section-desc { font-size: 16px; }
@@ -744,7 +754,11 @@ const tierName =(label: string) => label.replace(/^[^\p{L}]+/u, '');
 
   /* ── MOBILE: 480px ─────────────────────────────────── */
   @media (max-width: 480px) {
-    .hero { padding: 100px 1rem 50px; }
+    .hero { padding: 84px 1rem 50px; }
+    .hero-inner { gap: 24px; }
+    /* Both buttons share one row, which raises the install command. */
+    .hero-actions { flex-flow: row nowrap; gap: 8px; }
+    .hero-actions a { flex: 1 1 auto; padding-inline: 12px; white-space: nowrap; }
     .hero h1 { letter-spacing: -1px; }
     section { padding: 60px 1rem; }
   }

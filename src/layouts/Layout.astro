@@ -61,8 +61,8 @@ const schemas = [
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={ogImage}>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="dns-prefetch" href="https://api.github.com">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d4cade84-d61d-4384-82d5-59a8b7771ac4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,6 +115,7 @@ const schemas = [
   }
   h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin-bottom: 16px; }
   .section-desc { color: var(--text-muted); font-size: 18px; max-width: 540px; text-wrap: pretty; }
+  .section-desc code { overflow-wrap: anywhere; }
   .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
   .js .reveal.visible { opacity: 1; transform: none; }
   /* Hairline grid: content split by 1px rules instead of boxed cards. The wrapper clips the

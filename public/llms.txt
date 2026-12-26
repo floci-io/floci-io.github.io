@@ -90,7 +90,7 @@ docker run -p 4599:4599 floci/floci-oci
 - OCI product page: https://floci.io/oci/
 - Hands-on labs (no cloud account needed): https://floci.io/labs/
 - Engineering chronicle: https://floci.io/chronicle/
-- Compare floci vs LocalStack: https://floci.io/compare/
+- Compare floci vs LocalStack: https://floci.io/aws/compare/
 
 ## Contact
 

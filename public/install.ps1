@@ -40,7 +40,12 @@ function Main {
     $CurrentPath = [Environment]::GetEnvironmentVariable("Path", "User")
     if ($CurrentPath -notlike "*$InstallDir*") {
         [Environment]::SetEnvironmentVariable("Path", "$CurrentPath;$InstallDir", "User")
-        Write-Host "Added $InstallDir to user PATH (restart your terminal)"
+        Write-Host "Added $InstallDir to user PATH (restart any other open terminals to pick it up)"
+    }
+
+    # The saved PATH only reaches new terminals, so update this session too
+    if (($env:Path -split ";") -notcontains $InstallDir) {
+        $env:Path = "$env:Path;$InstallDir"
     }
 
     Write-Host ""

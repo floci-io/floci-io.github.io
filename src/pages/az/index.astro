@@ -329,16 +329,6 @@ const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 
-document.querySelectorAll('#qsMethodTabs .qs-method-tab').forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('#qsMethodTabs .qs-method-tab').forEach(function(t) { t.classList.remove('active'); });
-    tab.classList.add('active');
-    document.querySelectorAll('.qs-panel').forEach(function(p) { p.style.display = 'none'; });
-    const panel = document.getElementById('qspanel-' + tab.dataset.qs);
-    if (panel) panel.style.display = 'block';
-  });
-});
-
 document.querySelectorAll('#installTabs .code-tab').forEach(function(tab) {
   tab.addEventListener('click', function() {
     document.querySelectorAll('#installTabs .code-tab').forEach(function(t) { t.classList.remove('active'); });
