@@ -216,7 +216,7 @@ reserved for identity markers and the terminal palette held apart.
 ### Primary
 - **Flock Indigo** (`indigo`): the primary action colour. It fills primary buttons, is the logo dot
   in light mode, and is the accent in the light theme.
-- **Periwinkle Signal** (`indigo-light`): the accent on dark. It covers section labels, links, focus
+- **Periwinkle Signal** (`indigo-light`): the accent on dark. It covers links, focus
   rings, the logo dot, active tab underlines and hover text.
 - **Indigo Dusk** (`indigo-mid`) and **Indigo Ink** (`indigo-ink`): hover and pressed steps of
   the primary (dark and light themes respectively).
@@ -231,7 +231,7 @@ reserved for identity markers and the terminal palette held apart.
   their brand hue, while Azure and OCI use the lighter **Sky Signal** (`cloud-azure-text`) and
   **Ember Coral** (`cloud-oci-text`), because the brand hues fall below 4.5:1 on the night
   backgrounds. On light, all four use the darker `-day` variants. They mark identity only: nav
-  hover and active, section-nav dot and underline, hero eyebrows, install links, card top borders,
+  hover and active, section-nav dot and underline, install links, card top borders,
   status dots.
 
 ### Neutral
@@ -294,7 +294,7 @@ editorial counter-voice.
   below 16px for body text.
 - **Body small / UI / Small:** 16px for secondary paragraphs, card descriptions and form text;
   15px for buttons; 14px for nav links, inline code and dense UI copy.
-- **Label:** the uppercase mono eyebrow above every section heading, plus tags and meta.
+- **Label:** uppercase mono for tags, block captions and meta. Never above a section heading.
 - **Code:** terminal contents. 11–12px mono for tabs, copy buttons and the window-bar language
   label.
 - **Micro:** 11px mono for metadata: dates, tags, figure captions, protocol notes, sponsor names.
@@ -405,16 +405,12 @@ where the active tab gets a 2px indigo inset underline. The home install picker 
 rather than scrolling them. Every fenced code block in MDX is wrapped in this frame by
 `astro.config.mjs`.
 
-### Section Label
-The uppercase Space Mono eyebrow (12px, 3px tracking, Periwinkle Signal) that introduces every
-section heading. It is the site's most repeated typographic signature.
-
 ## Do's and Don'ts
 
 ### Do:
 - **Do** put commands in the Terminal Window. A command shown anywhere else is plain text without
   the copy affordance.
-- **Do** introduce each section with a mono Section Label followed by a Sora 800 headline.
+- **Do** open each section with its Sora 800 headline. No eyebrow label above it.
 - **Do** pick the cloud-hue tier by use: the brand hue for marks and large type, the text tier for
   small text (see The Two-Tier Hue Rule). Keep cloud hues to dots, 2px lines, icons and accent
   text.

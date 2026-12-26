@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
-import HeroEyebrow from '../../components/HeroEyebrow.astro';
 import CloudHero from '../../components/CloudHero.astro';
 import SectionNav from '../../components/SectionNav.astro';
 import Footer from '../../components/Footer.astro';
@@ -123,7 +122,6 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
   <main id="main-content" class="cloud-main" tabindex="-1">
 
   <CloudHero cloud="aws" quickstart="/aws/#quickstart" facts={['All free, all unlocked']}>
-    <HeroEyebrow slot="eyebrow" cloud="aws">LocalStack sunset March 2026 · Floci is the free alternative</HeroEyebrow>
     <Fragment slot="title"><span class="accent">Floci</span> vs <span class="vs-name">LocalStack</span></Fragment>
     <Fragment slot="lead">LocalStack's community edition required an auth token starting March 2026 and froze security updates. Floci is the MIT-licensed, no-auth, drop-in replacement.</Fragment>
     <Fragment slot="actions">
@@ -136,7 +134,6 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
   <section id="at-a-glance">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">At a Glance</div>
         <h2>The key differences, fast.</h2>
         <p class="section-desc">Everything you need to know before switching, summarized.</p>
       </div>
@@ -158,7 +155,6 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
   <section id="comparison">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Feature Comparison</div>
         <h2>Every detail, side by side.</h2>
         <p class="section-desc">All feature dimensions compared across pricing, performance, services, SDKs, and IaC.</p>
       </div>
@@ -194,7 +190,6 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
   <section id="performance">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Benchmarks</div>
         <h2>Performance that actually matters.</h2>
         <p class="section-desc">Real numbers from a 1,925-test AWS SDK compatibility suite. Floci Native vs LocalStack Community 4.14.0.</p>
       </div>
@@ -227,7 +222,6 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
   <section id="migration">
     <div class="container migration-grid reveal">
       <div>
-        <div class="section-label">Migration</div>
         <h2>Switch from LocalStack in seconds.</h2>
         <h3>Already using LocalStack? Switch in 30 seconds.</h3>
         <p class="migration-note">Zero application code changes required. Same port. Same credentials. Same SDK endpoint.</p>
@@ -261,9 +255,6 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
 <style>
   .accent { color: var(--accent); }
   .vs-name { display: block; }
-  /* Left-aligned hero: no centring rules around the eyebrow, and room for the dot's halo. */
-  :global(.cloud-hero-copy .hero-eyebrow-rule) { display: none; }
-  :global(.cloud-hero-copy .hero-eyebrow) { margin-left: 4px; }
 
   /* AT A GLANCE */
   .glance dl > div { display: flex; justify-content: space-between; gap: 4px 24px; padding: 10px 0; border-top: 1px solid var(--border); }

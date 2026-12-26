@@ -5,7 +5,7 @@
  * Right: the commands that start the emulator, with the outcome they produce.
  * Figures come only from SERVICE_COUNTS, CLOUD_PORTS and the approved list in PRODUCT.md.
  *
- * The `eyebrow`, `title`, `lead` and `actions` slots replace the copy for pages that are not a
+ * The `title`, `lead` and `actions` slots replace the copy for pages that are not a
  * cloud page (/aws/compare).
  */
 import { CLOUD_LABELS, CLOUD_PORTS, CLOUD_PACKAGES, OUTCOME_MESSAGES, type Cloud } from '../data/services';
@@ -63,7 +63,6 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
 <section class={`cloud-hero ${hue}`}>
   <div class="cloud-hero-inner">
     <div class="cloud-hero-copy">
-      <slot name="eyebrow" />
       <h1 class:list={[{ 'is-long': label.length > 6 }]}><slot name="title"><span class="cloud-hero-name">{label} on</span> <span class="cloud-hero-port">localhost:{port}</span></slot></h1>
       <p class="cloud-hero-lead"><slot name="lead">{hero.lead}</slot></p>
       <div class="cloud-hero-actions">

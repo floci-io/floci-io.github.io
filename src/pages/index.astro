@@ -58,7 +58,6 @@ const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
   <section id="ai">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Built for AI coding agents</div>
         <h2>Let your agent test its own cloud code.</h2>
         <p class="section-desc">Coding agents write cloud code faster than ever, but they can't safely run it against a real account. Point them at Floci instead: a local cloud to build, run, and verify against. Instant, free, and credential-free.</p>
       </div>
@@ -162,7 +161,6 @@ AssertionError: assert 1000 == 1200
   <section id="products">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Cloud Emulators</div>
         <h2>Four clouds. Four emulators.</h2>
         <p class="section-desc">Each one is standalone, runs on its own port, and needs no cloud account. Run one, or all four side&nbsp;by&nbsp;side.</p>
       </div>
@@ -194,7 +192,6 @@ AssertionError: assert 1000 == 1200
   <section id="install">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Quick Start</div>
         <h2>Install floci-cli and make your first bucket.</h2>
         <p class="section-desc">No account, no token. One CLI starts and manages all four emulators.</p>
       </div>
@@ -288,7 +285,6 @@ AssertionError: assert 1000 == 1200
   <section id="tools">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Developer Tools</div>
         <h2>One toolchain. All clouds.</h2>
         <p class="section-desc">Manage and explore every Floci emulator from a unified CLI or visual dashboard.</p>
       </div>
@@ -297,7 +293,6 @@ AssertionError: assert 1000 == 1200
         <!-- floci-cli -->
         <div class="tool">
           <div class="tool-card">
-            <div class="tool-tag">CLI</div>
             <div class="tool-name">floci-cli</div>
             <p class="tool-desc">A unified command-line interface to start, stop, and inspect all Floci emulators. One install covers AWS, Azure, GCP, and OCI from a single tool.</p>
             <p class="tool-hint">Something not starting? <code>floci doctor</code> checks Docker, ports and your environment.</p>
@@ -318,7 +313,6 @@ AssertionError: assert 1000 == 1200
         <!-- floci-ui -->
         <div class="tool">
           <div class="tool-card">
-            <div class="tool-tag">UI</div>
             <div class="tool-name">floci-ui</div>
             <p class="tool-desc">A visual dashboard for all Floci cloud emulators. Browse resources, inspect data, and manage services across AWS, Azure, GCP, and OCI from one place.</p>
             <div class="tool-actions">
@@ -340,7 +334,6 @@ AssertionError: assert 1000 == 1200
   <section id="use-cases">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Use Cases</div>
         <h2>On laptops, in CI and in workshops.</h2>
         <p class="section-desc">Anywhere a real cloud account is too slow, too risky, or too expensive.</p>
       </div>
@@ -511,7 +504,6 @@ AssertionError: assert 1000 == 1200
   .tool-hint code, .install-help code { font-family: var(--mono); font-size: 14px; color: var(--text); }
   .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn-sm { min-height: 44px; padding: 10px 18px; font-size: 14px; }
-  .tool-tag { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
   .tool-name { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text); }
   .tool-desc { font-size: 16px; color: var(--text-muted); line-height: 1.65; }
   /* floci-ui screenshot in a browser frame that matches the terminal bars. */
@@ -608,13 +600,6 @@ AssertionError: assert 1000 == 1200
     .emu-item:nth-child(odd) .emu-arrow, .emu-arrow { right: 0; top: 30px; }
     .emu-item:first-child .emu-arrow { top: 10px; }
     .emu-name { font-size: 22px; }
-  }
-
-  /* Four-colour bar before every section label on the home page. */
-  .section-label::before {
-    content: ''; display: inline-block; width: 24px; height: 3px; margin-right: 12px; vertical-align: middle;
-    background: linear-gradient(90deg, var(--c-aws) 0 25%, var(--c-az) 25% 50%, var(--c-gcp) 50% 75%, var(--c-oci) 75%);
-    border-radius: 2px;
   }
 
   /* AI AGENTS */

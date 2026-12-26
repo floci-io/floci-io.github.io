@@ -33,7 +33,6 @@ const jsonLd = {
   <section slot="quickstart" id="quickstart">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Quick Start</div>
         <h2>Every way to run it.</h2>
         <p class="section-desc">One CLI installs and runs all four emulators: use Homebrew, the install script or PowerShell. Or skip the CLI and run the Docker image.</p>
       </div>
@@ -191,7 +190,6 @@ cat hello-back.txt</span></pre></div>
   <section slot="examples" id="examples">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Examples</div>
         <h2>One blob upload, four SDKs.</h2>
         <p class="section-desc">Each sample reads <code>AZURE_STORAGE_CONNECTION_STRING</code>, which <code>eval $(floci az env)</code> sets. On the Docker path, export it from the Quick Start.</p>
       </div>
@@ -255,7 +253,6 @@ await blob.upload(<span class="str">"Hello from floci-az!"</span>, 20);</span>
   <section slot="why" id="why">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">Why floci-az</div>
         <h2>Azurite's connection string, and the rest of Azure.</h2>
         <p class="section-desc">Blob, Queue and Table answer the way Azurite does, next to Event Hubs, Service Bus, Cosmos DB, Key Vault and more on port 4577.</p>
       </div>
@@ -270,7 +267,6 @@ await blob.upload(<span class="str">"Hello from floci-az!"</span>, 20);</span>
   <section slot="migrate" id="migrate">
     <div class="container">
       <div class="reveal">
-        <div class="section-label">From Azurite</div>
         <h2>Switching from Azurite?</h2>
         <p class="section-desc">Keep the account name, the key and the connection string format. Point the endpoints at port 4577 instead of Azurite's 10000, 10001 and 10002, and Queue and Table move to their own paths on the same port.</p>
       </div>
