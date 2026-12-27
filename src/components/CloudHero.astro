@@ -75,10 +75,7 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
 
     <div class="cloud-hero-term">
       <div class="code-block" data-lang={`${pkg} · :${port}`} data-copy-mode="commands"><pre set:html={terminal}></pre></div>
-      <div class="cloud-hero-outcome">
-        <span class="cloud-hero-dot" aria-hidden="true"></span>
-        <span set:html={OUTCOME_MESSAGES[cloud]}></span>
-      </div>
+      <p class="term-outcome" set:html={OUTCOME_MESSAGES[cloud]} />
       <p class="cloud-hero-facts">{(facts ?? hero.facts).join(' · ')}</p>
       <p class="cloud-hero-needs">
         Needs Docker or Podman running.
@@ -115,17 +112,7 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
   }
   .cloud-hero-source:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  /* The terminal's 2px top edge carries the cloud hue (Thin Marker Rule). */
-  .cloud-hero-term .code-block { border-radius: 10px 10px 0 0; border-bottom: none; }
-  .cloud-hero-outcome {
-    display: flex; align-items: center; gap: 10px; padding: 10px 16px;
-    background: color-mix(in srgb, var(--green) 6%, transparent);
-    border: 1px solid color-mix(in srgb, var(--green) 22%, transparent); border-top: none; border-radius: 0 0 10px 10px;
-    font-family: var(--mono); font-size: 13px; color: var(--text-muted);
-  }
-  .cloud-hero-outcome :global(.outcome-port) { color: var(--text); }
-  .cloud-hero-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--green); }
-  .cloud-hero-facts { margin-top: 14px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em; color: var(--text-dim); }
+  .cloud-hero-facts { margin-top: 6px; font-size: 15px; color: var(--text-muted); }
 
   .cloud-hero-needs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 8px; font-size: 15px; color: var(--text-muted); }
   .cloud-hero-more { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--accent); text-decoration: none; }
@@ -135,7 +122,6 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
     .cloud-hero { padding: 120px 2rem 64px; }
     .cloud-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   }
-  @media (max-width: 640px) { .cloud-hero-outcome { font-size: 12px; } }
   @media (max-width: 600px) { .cloud-hero-name { white-space: normal; } }
   @media (max-width: 480px) {
     .cloud-hero h1 { font-size: 36px; letter-spacing: -1px; }
