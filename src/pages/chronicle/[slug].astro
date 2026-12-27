@@ -142,7 +142,7 @@ const jsonLd = {
   .prose :global(p) { margin-bottom: 22px; }
   .prose :global(a) { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 4px; }
   .prose :global(strong) { color: var(--text); }
-  .prose :global(:not(pre) > code) { font-family: var(--mono); font-size: .82em; color: var(--text); background: var(--accent-dim); padding: 2px 6px; }
+  .prose :global(:not(pre) > code) { font-family: var(--mono); font-size: 14px; color: var(--text); background: var(--accent-dim); padding: 2px 6px; }
   .prose :global(.code-block) { max-width: 100%; margin: 28px 0; }
   .prose :global(ul), .prose :global(ol) { padding-left: 24px; margin-bottom: 22px; }
   .prose :global(li) { margin-bottom: 9px; padding-left: 5px; }
@@ -168,9 +168,8 @@ const jsonLd = {
   .prose :global(video) { aspect-ratio: 16 / 9; object-fit: cover; }
   .prose :global(figcaption) { margin-top: 10px; color: var(--text-dim); font-family: var(--mono); font-size: 11px; line-height: 1.5; letter-spacing: .6px; }
   .prose :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; margin: 38px 0; border: 1px solid var(--border); background: var(--bg2); }
-  .prose :global(.metric-graphic), .prose :global(.mermaid) { margin: 38px 0; padding: 24px; border: 1px solid var(--border); background: var(--bg2); overflow-x: auto; }
-  .prose :global(.metric-graphic svg), .prose :global(.mermaid svg) { display: block; width: 100%; max-width: 100% !important; height: auto; margin: 0 auto; }
-  .prose :global(.metric-graphic text) { font-family: var(--mono); fill: var(--text-muted); }
+  .prose :global(.mermaid) { margin: 38px 0; padding: 24px; border: 1px solid var(--border); background: var(--bg2); overflow-x: auto; }
+  .prose :global(.mermaid svg) { display: block; width: 100%; max-width: 100% !important; height: auto; margin: 0 auto; }
   .prose :global(.mermaid-error) { color: var(--text-muted); font-family: var(--mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
   .related { position: absolute; left: calc(100% + 30px); top: 640px; width: 210px; padding: 24px; background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
   .related > span { color: var(--text-dim); font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
@@ -190,8 +189,8 @@ const jsonLd = {
     .article-header h1 { font-size: clamp(42px, 13vw, 68px); }
     .description { font-size: 16px; }
     .prose { font-size: 16px; }
-    .prose :global(.metric-graphic), .prose :global(.mermaid) { padding: 16px; }
-    .prose :global(.metric-graphic svg), .prose :global(.mermaid svg) { min-width: 520px; }
+    .prose :global(.mermaid) { padding: 16px; }
+    .prose :global(.mermaid svg) { min-width: 520px; }
     .prose :global(.table-scroll) { overflow-x: auto; overscroll-behavior-inline: contain; }
     .prose :global(.table-frame table) { min-width: 560px; overflow-wrap: normal; }
     .prose :global(.table-scroll-hint) { display: block; margin-top: 8px; color: var(--text-dim); font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-align: right; text-transform: uppercase; }
@@ -296,7 +295,7 @@ const jsonLd = {
           primaryBorderColor: '#94A3B8', lineColor: '#5559a7', secondaryColor: '#F8FAFC',
           tertiaryColor: '#CBD5E1', fontFamily: 'Sora, sans-serif'
         } : {
-          background: '#161E2E', primaryColor: '#1E2738', primaryTextColor: '#F8FAFC',
+          background: '#161E2E', primaryColor: '#2A3142', primaryTextColor: '#F8FAFC',
           primaryBorderColor: '#3D4559', lineColor: '#7A7FD6', secondaryColor: '#0F1520',
           tertiaryColor: '#2A3142', fontFamily: 'Sora, sans-serif'
         }

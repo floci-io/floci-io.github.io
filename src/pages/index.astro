@@ -116,7 +116,7 @@ AssertionError: assert 1000 == 1200
           <div class="code-block" data-lang="bash"><pre
 ><span class="comment"># Asks which agents to install it for</span>
 <span class="cmd">npx skills add <span class="acc">floci-io/floci-cli</span></span></pre></div>
-          <p class="agent-caption">The Floci skill teaches coding agents to run the emulators with floci-cli. Floci itself works with anything that can run a shell command: Claude Code, Codex, Cursor, Kiro, GitHub Copilot, Aider and Gemini CLI.</p>
+          <p class="agent-caption"><a href="#install">Install Floci</a> first; <code>npx</code> comes with Node.js. The skill teaches your agent to run the emulators. Floci works with anything that can run a shell command: Claude Code, Codex, Cursor, Kiro, GitHub Copilot, Aider and Gemini CLI.</p>
           <details class="agent-manual">
             <summary><span>No skill support? Paste these rules into <code>AGENTS.md</code> or <code>CLAUDE.md</code></span></summary>
           <div class="code-block" data-lang="AGENTS.md"><pre
@@ -141,7 +141,7 @@ AssertionError: assert 1000 == 1200
         </li>
         <li>
           <h3>Real engines, not mocks.</h3>
-          <p>Lambda runs in real Docker containers, RDS on real PostgreSQL and MySQL, ElastiCache on real Redis. Real wire protocols, so code an agent verifies locally behaves the same in production.</p>
+          <p>Lambda runs in real Docker containers, RDS on real PostgreSQL and MySQL, ElastiCache on real Redis. Your agent tests against the real engine.</p>
         </li>
         <li>
           <h3>MIT, free forever, no auth token.</h3>
@@ -311,8 +311,8 @@ AssertionError: assert 1000 == 1200
           {[["dark", "/tools/floci-ui-console"], ["light", "/tools/floci-ui-console-light"]].map(([theme, src]) => (
           <a class={`ui-shot ui-shot-${theme}`} href={`${src}.png`} target="_blank" rel="noopener">
             <span class="ui-shot-bar"><span class="ui-shot-url">localhost:4500/console/aws</span></span>
-            <span class="ui-shot-view"><img src={`${src}-800.webp`} srcset={`${src}-800.webp 800w, ${src}-1600.webp 1600w`} sizes="(max-width: 640px) 240vw, (max-width: 900px) 130vw, 860px" width="1600" height="1000" loading="lazy" decoding="async"
-              alt="floci-ui Console Home for AWS: runtime reachable, 42 of 48 services available, 70 resources, and a card for each service such as Compute, EKS, Storage and Aurora DSQL with its status and resource count." /></span>
+            <span class="ui-shot-view"><img src={`${src}-800.webp`} srcset={`${src}-800.webp 800w, ${src}-1600.webp 1600w`} sizes="(max-width: 640px) 240vw, (max-width: 900px) 130vw, 860px" width="1600" height="768" loading="lazy" decoding="async"
+              alt="floci-ui Console Home for AWS: a card for each service, such as Compute, EKS, Storage and Aurora DSQL, with its status and resource count." /></span>
             <span class="sr-only">Open the full-size screenshot</span>
           </a>
           ))}
@@ -342,7 +342,7 @@ AssertionError: assert 1000 == 1200
           </li>
           <li>
             <h3>Infrastructure-as-code dry runs.</h3>
-            <p>Apply Terraform, OpenTofu or CloudFormation against localhost first, and catch drift and bad refactors before a real account sees them.</p>
+            <p>Apply Terraform, OpenTofu or CloudFormation against localhost first, and find broken changes before they reach a real account.</p>
           </li>
           <li>
             <h3>Workshops and onboarding.</h3>
@@ -598,6 +598,8 @@ AssertionError: assert 1000 == 1200
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px;
     margin-top: 48px; align-items: start;
   }
+  /* "Set up your agent" jumps into this grid; a reveal that moves it would land the heading under the nav. */
+  :global(.js) .agent-grid.reveal { transform: none; }
   .agent-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   /* The session wraps instead of scrolling. +/- signs carry the diff; the tint only supports them. */
   .agent-run pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -611,6 +613,8 @@ AssertionError: assert 1000 == 1200
   /* AGENTS.md is prose, so let it wrap instead of scrolling sideways. */
   .agent-rules .code-block pre { white-space: pre-wrap; }
   .agent-caption { margin-top: 12px; font-size: 16px; color: var(--text-muted); }
+  .agent-caption a { color: var(--accent); text-underline-offset: 3px; }
+  .agent-caption code { font-family: var(--mono); font-size: 14px; color: var(--text); }
   .agent-manual { margin-top: 16px; border-top: 1px solid var(--border); }
   .agent-manual summary {
     display: flex; align-items: center; gap: 10px; min-height: 44px; padding-top: 10px;

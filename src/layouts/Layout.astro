@@ -66,7 +66,7 @@ const schemas = [
 <link rel="dns-prefetch" href="https://api.github.com">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d4cade84-d61d-4384-82d5-59a8b7771ac4"></script>
 <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#0f1117">
+<meta name="theme-color" content="#070B14">
 <script type="application/ld+json" set:html={JSON.stringify(schemas.length === 1 ? schemas[0] : schemas)} />
 <style is:global>
   /* Self-hosted fonts, split by script like Google Fonts serves them. Sora is one variable file per script. */
@@ -169,10 +169,6 @@ const schemas = [
   }
   .hairline-grid h3 { font-size: 18px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
   .hairline-grid p { font-size: 16px; line-height: 1.6; color: var(--text-muted); }
-  /* A figure inside a hairline grid: value, label, note (cloud-page performance strips). */
-  .fig-value { font-family: var(--mono); font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--accent); margin-bottom: 10px; }
-  .fig-label { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-  .fig-note { font-size: 15px; line-height: 1.5; color: var(--text-muted); }
   @media (max-width: 960px) { .hairline-grid.cols-3, .hairline-grid.cols-4 { --cols: 2; } }
   @media (max-width: 600px) {
     .hairline { margin-top: 32px; }
@@ -301,7 +297,7 @@ const schemas = [
 
   .code-block .cmd, .install-block .cmd { color: var(--term-text); }
   .code-block .comment, .install-block .comment { color: var(--term-dim); }
-  .code-block .acc, .install-block .acc, .code-block .val, .install-block .val { color: var(--term-acc); }
+  .code-block .acc, .install-block .acc { color: var(--term-acc); }
   .code-block .str, .install-block .str { color: var(--term-str); }
 
   .copy-btn {

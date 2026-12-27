@@ -317,6 +317,9 @@ editorial counter-voice.
   label.
 - **Micro:** 11px mono for metadata: dates, tags, figure captions, protocol notes, sponsor names.
   This is the floor; nothing on the site is set smaller.
+- **Fluid sizes:** the home intro runs 18–20px, cloud page `h1`s drop to 36px on phones, Chronicle
+  index titles run 20–30px, and the Chronicle article `h1` runs 42–68px on phones. The 404 numeral
+  (up to 140px) is the only size above Display.
 - **Editorial Display / Headline:** Chronicle article titles, subtitles, prose `h2`s, pull quotes
   and index feature headings, all at weight 400.
 

@@ -31,7 +31,7 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       // Dark is inline; Layout.astro switches to --shiki-light in the light theme.
-      themes: { dark: 'github-dark', light: 'github-light-default' },
+      themes: { dark: 'github-dark-default', light: 'github-light-default' },
       defaultColor: 'dark',
       transformers: [terminalFrame],
     },

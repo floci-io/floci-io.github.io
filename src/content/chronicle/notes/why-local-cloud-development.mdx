@@ -53,7 +53,7 @@ The worst part: mocks give you confidence. Green tests make you feel like the co
 
 Running your cloud stack locally changes the feedback loop entirely.
 
-With floci, `docker-compose up` gives you S3, Lambda, SQS, DynamoDB, Athena, and 40+ other AWS services on your laptop in under a second. Your existing SDK code (boto3, the AWS CLI, `@aws-sdk/client-s3`, Terraform) works without modification. Change the endpoint from `https://s3.amazonaws.com` to `http://localhost:4566` and you're done.
+With floci, `floci start` gives you S3, Lambda, SQS, DynamoDB, Athena and the rest of your AWS stack on your laptop. Your existing SDK code (boto3, the AWS CLI, `@aws-sdk/client-s3`, Terraform) works without modification. Change the endpoint from `https://s3.amazonaws.com` to `http://localhost:4566` and you're done.
 
 The gains compound across every part of the workflow:
 
@@ -61,7 +61,7 @@ The gains compound across every part of the workflow:
 
 floci starts in **24 milliseconds**. A cold Lambda invocation that takes 800ms on real AWS completes in the same 800ms locally, but you don't wait 3 minutes for CI to provision the infrastructure before it runs.
 
-For Athena specifically, there's no queue. `StartQueryExecution` goes straight to DuckDB. A query that takes 8 seconds on real Athena (because it's waiting in a fleet) takes 80ms locally.
+For Athena specifically, there's no queue. `StartQueryExecution` goes straight to DuckDB. A small test query comes back without waiting in line.
 
 ### Cost
 
@@ -99,8 +99,8 @@ Local cloud doesn't replace staging. It shifts what staging is for: staging beco
 
 ## Where to Start
 
-If your stack is AWS-heavy, drop `floci/floci:latest` into your `docker-compose.yml` and point your SDK at `localhost:4566`. For Azure, `floci/floci-az:latest` covers Blob, Queue, Functions, Key Vault, and more. For GCP, `floci/floci-gcp:latest` covers Cloud Storage, Pub/Sub, and Firestore.
+If your stack is AWS-heavy, drop `floci/floci:latest` into your `docker-compose.yml` and point your SDK at `localhost:4566`. For Azure, `floci/floci-az:latest` covers Blob, Queue, Functions, Key Vault, and more. For GCP, `floci/floci-gcp:latest` covers Cloud Storage, Pub/Sub, and Firestore. For Oracle Cloud, `floci/floci-oci:latest` covers Object Storage, Queue, Streaming, and Vault.
 
-All three are MIT licensed. No auth token. No usage limits. No account.
+All four are MIT licensed. No auth token. No usage limits. No account.
 
 The fastest feedback loop is the one on your own machine.

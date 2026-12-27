@@ -67,6 +67,7 @@ import { tierName } from '../lib/sponsors';
                   </label>
                 ))}
               </div>
+              <span class="field-error" id="err-topic"></span>
             </fieldset>
 
             <div class="field-row">
@@ -249,6 +250,8 @@ import { tierName } from '../lib/sponsors';
       if (button) {
         button.disabled = false;
         button.textContent = 'Send message';
+        // Disabling the button dropped the focus; give it back unless an invalid field took it.
+        if (!form.hidden && document.activeElement === document.body) button.focus();
       }
     }
   });
@@ -406,11 +409,11 @@ import { tierName } from '../lib/sponsors';
     width: 56px; height: 56px; margin: 0 auto 16px;
     border-radius: 50%;
     display: grid; place-items: center;
-    font-size: 28px; font-weight: 700;
-    color: var(--green);
-    border: 2px solid var(--green);
+    font-size: 26px; font-weight: 700;
+    color: var(--green-text);
+    border: 2px solid var(--green-text);
   }
-  .form-success h2 { font-size: 28px; margin-bottom: 8px; }
+  .form-success h2 { font-size: 26px; margin-bottom: 8px; }
   .form-success p { color: var(--text-muted); font-size: 16px; max-width: 420px; margin: 0 auto; }
 
   @media (max-width: 860px) {

@@ -42,7 +42,8 @@ No changes to application code beyond swapping the connection string.
 
 ## Prerequisites
 
-- [Docker](https://www.docker.com/) and Docker Compose
+- [Docker](https://www.docker.com/)
+- [floci CLI](/az/#quickstart)
 - Python 3.9+ with `azure-storage-blob` (`pip install azure-storage-blob`)
 - [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) (`az`)
 
@@ -50,7 +51,11 @@ No changes to application code beyond swapping the connection string.
 
 ## Step 1: Start floci-az
 
-Create a `docker-compose.yml`:
+```bash
+floci az start
+```
+
+It returns when the emulator is ready. Prefer Docker Compose? Use this `docker-compose.yml` instead:
 
 ```yaml
 services:
@@ -61,7 +66,7 @@ services:
 ```
 
 ```bash
-docker-compose up -d
+docker compose up -d
 
 # wait until it's healthy (the first start takes a few seconds)
 until curl -fs http://localhost:4577/_floci/health; do sleep 1; done

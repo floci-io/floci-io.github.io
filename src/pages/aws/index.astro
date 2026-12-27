@@ -27,7 +27,7 @@ const jsonLd = {
   jsonLd={jsonLd}
   docsHref="/floci/"
   services={AWS_SERVICES}
-  servicesDesc="Every service is fully unlocked. Related APIs share a chip, such as DynamoDB + Streams."
+  servicesDesc="Every service is free. Related APIs are listed together, such as DynamoDB + Streams."
   migrateLabel="From LocalStack"
 >
   <section slot="quickstart" class="quickstart-section" id="quickstart">
@@ -199,7 +199,7 @@ cat hello-back.txt</span></pre></div>
     <div class="container">
       <div class="reveal">
         <h2>Recipes that span several services.</h2>
-        <p class="section-desc">End-to-end recipes for complex services. No cloud account needed.</p>
+        <p class="section-desc">Copy one and run it: Kubernetes, containers or SQL over S3.</p>
       </div>
       <div class="reveal reveal-delay examples-body">
         <div class="code-tabs" id="exampleTabs" role="tablist" aria-label="Example">
@@ -220,7 +220,7 @@ export <span class="acc">AWS_SECRET_ACCESS_KEY</span>=<span class="str">test</sp
 &nbsp;&nbsp;&nbsp;&nbsp;--resources-vpc-config subnetIds=<span class="str">subnet-default-us-east-1-a</span></span><br><br>
           <span class="comment"># Pull kubeconfig and use kubectl</span><br>
           <span class="cmd">aws eks wait cluster-active --name <span class="str">dev-cluster</span></span><br><br>
-          <span class="comment"># kubectl needs a real IAM key: floci rejects test/test for cluster-admin</span><br>
+          <span class="comment"># kubectl needs an IAM key created in Floci: test/test is rejected for cluster-admin</span><br>
           <span class="cmd">aws iam create-user --user-name <span class="str">eks-admin</span><br>
 read <span class="acc">AWS_ACCESS_KEY_ID</span> <span class="acc">AWS_SECRET_ACCESS_KEY</span> &lt;&lt;&lt; "$(aws iam create-access-key \<br>
 &nbsp;&nbsp;&nbsp;&nbsp;--user-name <span class="str">eks-admin</span> --query <span class="str">'AccessKey.[AccessKeyId,SecretAccessKey]'</span> --output text)"<br>
@@ -295,8 +295,8 @@ aws athena get-query-results --query-execution-id <span class="acc">$QUERY_ID</s
         <div><h3>Lambda Runtimes</h3><p>Execution in isolated Docker containers using real AWS runtimes. Node.js, Python, Java, Go, and more with identical environment variables.</p></div>
         <div><h3>RDS Engines</h3><p>Real PostgreSQL, MySQL, or MariaDB instances. Full lifecycle, snapshot/restore, and JDBC traffic with IAM database authentication.</p></div>
         <div><h3>ElastiCache (Redis)</h3><p>Real Redis container. Floci acts as a SigV4 proxy for IAM authentication against your local Redis cluster.</p></div>
-        <div><h3>Amazon ECS</h3><p>Orchestrates real Docker containers for task definitions, providing a local control plane for task lifecycle management.</p></div>
-        <div><h3>OpenSearch</h3><p>Real OpenSearch clusters. Floci manages the underlying engine nodes, fully functional with the complete OpenSearch API suite.</p></div>
+        <div><h3>Amazon ECS</h3><p>Runs your task definitions as real Docker containers.</p></div>
+        <div><h3>OpenSearch</h3><p>Starts a real OpenSearch container, so your queries hit the real engine.</p></div>
         <div><h3>MSK (Kafka)</h3><p>Kafka-compatible broker, powered by Redpanda. Test producers, consumers and event-driven code with the Kafka clients you already use.</p></div>
         <div><h3>ECR Registry</h3><p>Real OCI-compatible registry (<code class="inline-code">registry:2</code>). Push and pull with the stock Docker client, including image-backed Lambdas.</p></div>
         <div><h3>Athena</h3><p>Query execution in a DuckDB sidecar container. Same execution model as AWS Athena, no mocking.</p></div>
@@ -338,7 +338,7 @@ aws athena get-query-results --query-execution-id <span class="acc">$QUERY_ID</s
             </tbody>
           </table>
         </div>
-        <p class="migrate-more"><a href="/aws/compare/">Feature table, benchmarks and the full migration guide</a></p>
+        <p class="migrate-more"><a href="/aws/compare/">Feature table and benchmarks</a></p>
       </div>
     </div>
   </section>

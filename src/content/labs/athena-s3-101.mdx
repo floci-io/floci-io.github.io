@@ -43,7 +43,8 @@ You never call floci-duck directly. It's managed by floci automatically.
 
 ## Prerequisites
 
-- [Docker](https://www.docker.com/) and Docker Compose
+- [Docker](https://www.docker.com/)
+- [floci CLI](/aws/#quickstart)
 - Python 3.9+ with `boto3` (`pip install boto3`)
 - [AWS CLI](https://aws.amazon.com/cli/) (for the CLI examples)
 
@@ -51,7 +52,11 @@ You never call floci-duck directly. It's managed by floci automatically.
 
 ## Step 1: Start floci
 
-Create a `docker-compose.yml`:
+```bash
+floci start
+```
+
+It returns when the emulator is ready. Prefer Docker Compose? Use this `docker-compose.yml` instead:
 
 ```yaml
 services:
@@ -66,7 +71,7 @@ services:
 The Docker socket mount lets floci start the floci-duck sidecar on first use.
 
 ```bash
-docker-compose up -d
+docker compose up -d
 
 # wait until it's healthy (the first start takes a few seconds)
 until curl -fs http://localhost:4566/_floci/health; do sleep 1; done
@@ -80,9 +85,15 @@ floci accepts any non-empty credentials. Set these once for the session:
 
 ```bash
 export AWS_ENDPOINT_URL=http://localhost:4566
-export AWS_ACCESS_KEY_ID=flociadmin
-export AWS_SECRET_ACCESS_KEY=flociadmin
+export AWS_ACCESS_KEY_ID=test
+export AWS_SECRET_ACCESS_KEY=test
 export AWS_DEFAULT_REGION=us-east-1
+```
+
+With the floci CLI, one command sets the same variables:
+
+```bash
+eval $(floci env)
 ```
 
 ---
@@ -152,8 +163,8 @@ import time
 boto_kwargs = dict(
     endpoint_url='http://localhost:4566',
     region_name='us-east-1',
-    aws_access_key_id='flociadmin',
-    aws_secret_access_key='flociadmin',
+    aws_access_key_id='test',
+    aws_secret_access_key='test',
 )
 
 athena = boto3.client('athena', **boto_kwargs)

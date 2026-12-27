@@ -145,7 +145,7 @@ const pages = [
       height: 48px; padding: 0 12px; font-size: 16px;
       border-bottom: 1px solid var(--border);
     }
-    .nav-page.nav-active { box-shadow: inset 3px 0 0 currentColor; }
+    .nav-page.nav-active { box-shadow: inset 2px 0 0 currentColor; }
     .nav-sep { display: none; }
     .nav-tools { flex-wrap: wrap; gap: 10px; padding-top: 16px; }
     .nav-github { flex: 1; height: 44px; }
@@ -182,6 +182,7 @@ function setTheme(light: boolean) {
   if (moon) moon.style.display = light ? 'none' : 'block';
   if (sun) sun.style.display = light ? 'block' : 'none';
   localStorage.setItem('theme', light ? 'light' : 'dark');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#F8FAFC' : '#070B14');
 }
 const saved = localStorage.getItem('theme');
 setTheme(saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches);

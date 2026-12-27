@@ -105,8 +105,8 @@ const BENCHMARKS = [
     <Fragment slot="title"><span class="accent">Floci</span> vs <span class="vs-name">LocalStack</span></Fragment>
     <Fragment slot="lead">LocalStack's community edition required an auth token starting March 2026 and froze security updates. Floci is the MIT-licensed, no-auth, drop-in replacement.</Fragment>
     <Fragment slot="actions">
-      <a href="/aws/#quickstart" class="btn-primary">Get Floci Free →</a>
-      <a href="/floci/" class="btn-ghost">Read the Docs →</a>
+      <a href="/aws/#quickstart" class="btn-primary">Get started</a>
+      <a href="/floci/" class="btn-ghost">Read the docs</a>
     </Fragment>
   </CloudHero>
 
@@ -181,10 +181,10 @@ const BENCHMARKS = [
     <div class="container migration-grid reveal">
       <div>
         <h2>Switch from LocalStack in seconds.</h2>
-        <p class="migration-note">Zero application code changes required. Same port. Same credentials. Same SDK endpoint.</p>
+        <p class="migration-note">Change the image name. Your code, port and credentials stay the same. If you set LocalStack variables, see <a href="/aws/#migrate">their Floci names</a>.</p>
         <div class="migration-actions">
-          <a href="/aws/#quickstart" class="btn-primary">Get Floci Free →</a>
-          <a href="/floci/" class="btn-ghost">Read the Docs →</a>
+          <a href="/aws/#quickstart" class="btn-primary">Get started</a>
+          <a href="/floci/" class="btn-ghost">Read the docs</a>
         </div>
       </div>
       <div class="code-block" data-lang="yaml"><pre
@@ -193,7 +193,9 @@ const BENCHMARKS = [
   localstack:          <span class="comment"># rename optional</span>
     image: <span class="acc">floci/floci:latest</span>   <span class="comment"># ← was: localstack/localstack</span>
     ports:
-      - <span class="str">"4566:4566"</span>  <span class="comment"># same port, nothing else changes</span></span></pre></div>
+      - <span class="str">"4566:4566"</span>  <span class="comment"># same port</span>
+    volumes:             <span class="comment"># for Lambda, RDS and ECS containers</span>
+      - /var/run/docker.sock:/var/run/docker.sock</span></pre></div>
     </div>
   </section>
 
@@ -252,6 +254,7 @@ const BENCHMARKS = [
   /* MIGRATION */
   .migration-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
   .migration-note { color: var(--text-muted); font-size: 16px; }
+  .migration-note a { color: var(--accent); text-underline-offset: 3px; }
   .migration-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   @media (max-width: 900px) { .migration-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 </style>
