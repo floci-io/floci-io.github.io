@@ -33,8 +33,8 @@ const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
         <h1><span class="accent">Any cloud.</span><br>Locally.</h1>
         <p class="hero-sub">Run AWS, Azure, GCP and OCI on your laptop. Free, with no account needed.</p>
         <div class="hero-actions">
-          <a href="#ai" class="btn-primary">Set up your agent</a>
-          <a href="https://github.com/floci-io/floci" class="btn-ghost" target="_blank">GitHub<span id="ghHeroStars"></span></a>
+          <a href="#agent-skill" class="btn-primary">Set up your agent</a>
+          <a href="https://github.com/floci-io/floci" class="btn-ghost" target="_blank" rel="noopener">GitHub<span id="ghHeroStars"></span></a>
         </div>
       </div>
 
@@ -53,7 +53,7 @@ const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
     <div class="container">
       <div class="reveal">
         <h2>Let your agent test its own cloud code.</h2>
-        <p class="section-desc">Coding agents write cloud code faster than ever, but they can't safely run it against a real account. Point them at Floci instead: a local cloud to build, run, and verify against. Instant, free, and credential-free.</p>
+        <p class="section-desc">Point your agent at Floci. It can build, run and test without touching a real account.</p>
       </div>
 
       <div class="agent-grid reveal reveal-delay">
@@ -111,7 +111,7 @@ AssertionError: assert 1000 == 1200
 <span class="cmd">oci os ns get</span>
 <span class="cmd">pytest tests/</span>           <span class="comment"># ✓ no OCI tenancy used</span></pre></div>
         </div>
-        <div class="agent-rules">
+        <div class="agent-rules" id="agent-skill">
           <h3 class="agent-title">Teach your agent once</h3>
           <div class="code-block" data-lang="bash"><pre
 ><span class="comment"># Asks which agents to install it for</span>
@@ -155,7 +155,7 @@ AssertionError: assert 1000 == 1200
   <section id="products">
     <div class="container">
       <div class="reveal">
-        <h2>Four clouds. Four emulators.</h2>
+        <h2>Pick your cloud.</h2>
         <p class="section-desc">Each one is standalone, runs on its own port, and needs no cloud account. Run one, or all four side&nbsp;by&nbsp;side.</p>
       </div>
 
@@ -187,7 +187,7 @@ AssertionError: assert 1000 == 1200
     <div class="container">
       <div class="reveal">
         <h2>Install floci-cli and make your first bucket.</h2>
-        <p class="section-desc">No account, no token. One CLI starts and manages all four emulators.</p>
+        <p class="section-desc">One CLI starts and manages all four emulators.</p>
       </div>
 
       <div class="install-wrap reveal reveal-delay">
@@ -245,7 +245,7 @@ AssertionError: assert 1000 == 1200
           <span class="comment"># Install floci-cli (PowerShell)</span><br>
           <span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span><br><br>
           <span class="comment"># Start the AWS emulator and load its endpoints</span><br>
-          <span class="cmd">floci start; floci env | Invoke-Expression</span><br><br>
+          <span class="cmd">floci start; floci env --shell powershell | Out-String | iex</span><br><br>
           <span class="comment"># Create a bucket (needs the AWS CLI)</span><br>
           <span class="cmd">aws s3 mb s3://my-bucket</span><br><br>
           <span class="comment"># Upload a file</span><br>
@@ -274,8 +274,7 @@ AssertionError: assert 1000 == 1200
   <section id="tools">
     <div class="container">
       <div class="reveal">
-        <h2>One toolchain. All clouds.</h2>
-        <p class="section-desc">Manage and explore every Floci emulator from a unified CLI or visual dashboard.</p>
+        <h2>A CLI and a dashboard.</h2>
       </div>
 
       <div class="tools reveal reveal-delay">
@@ -283,10 +282,9 @@ AssertionError: assert 1000 == 1200
         <div class="tool">
           <div class="tool-card">
             <div class="tool-name">floci-cli</div>
-            <p class="tool-desc">A unified command-line interface to start, stop, and inspect all Floci emulators. One install covers AWS, Azure, GCP, and OCI from a single tool.</p>
-            <p class="tool-hint">Something not starting? <code>floci doctor</code> checks Docker, ports and your environment.</p>
+            <p class="tool-desc">Start, stop and inspect all four emulators.</p>
             <div class="tool-actions">
-              <a href="https://github.com/floci-io/floci-cli" class="btn-ghost btn-sm" target="_blank">floci-cli on GitHub →</a>
+              <a href="https://github.com/floci-io/floci-cli" class="btn-ghost btn-sm" target="_blank" rel="noopener">floci-cli on GitHub →</a>
             </div>
           </div>
           <div class="code-block" data-lang="bash"><pre
@@ -303,9 +301,9 @@ AssertionError: assert 1000 == 1200
         <div class="tool">
           <div class="tool-card">
             <div class="tool-name">floci-ui</div>
-            <p class="tool-desc">A visual dashboard for all Floci cloud emulators. Browse resources, inspect data, and manage services across AWS, Azure, GCP, and OCI from one place.</p>
+            <p class="tool-desc">Browse your local resources in the browser.</p>
             <div class="tool-actions">
-              <a href="https://github.com/floci-io/floci-ui" class="btn-ghost btn-sm" target="_blank">floci-ui on GitHub →</a>
+              <a href="https://github.com/floci-io/floci-ui" class="btn-ghost btn-sm" target="_blank" rel="noopener">floci-ui on GitHub →</a>
             </div>
           </div>
           <!-- One screenshot per theme; the hidden one is lazy, so it is not downloaded. -->
@@ -388,12 +386,12 @@ AssertionError: assert 1000 == 1200
               {tier.id === 'community'
                 ? <p class="sponsors-names">
                     {tier.sponsors.map((s, i) => (
-                      <>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank">{s.name}</a> : s.name}</>
+                      <>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</>
                     ))}
                   </p>
                 : <div class="sponsors-logos">
                     {tier.sponsors.map(s => (
-                      <a href={s.url} target="_blank" class:list={['sponsor-logo', `${tier.id}-slot`, { person: s.person }]}>
+                      <a href={s.url} target="_blank" rel="noopener" class:list={['sponsor-logo', `${tier.id}-slot`, { person: s.person }]}>
                         {s.logo
                           ? <img src={s.logo} alt="" class:list={['sponsor-logo-img', { invert: s.invert }]} />
                           : <span class="sponsor-logo-mark" aria-hidden="true">{s.name.slice(0,2).toUpperCase()}</span>}
@@ -469,7 +467,7 @@ AssertionError: assert 1000 == 1200
   }
   .hero h1 .accent { color: var(--accent); }
   .hero-sub {
-    font-size: clamp(17px, 1.6vw, 20px); color: var(--text-muted);
+    font-size: clamp(18px, 1.6vw, 20px); color: var(--text-muted);
     max-width: 30em; margin-bottom: 36px;
   }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -493,8 +491,7 @@ AssertionError: assert 1000 == 1200
   .tool:last-child { padding-bottom: 0; }
   @media (max-width: 900px) { .tools { margin-top: 32px; } .tool { grid-template-columns: minmax(0, 1fr); padding: 32px 0; } }
   .tool-card { display: flex; flex-direction: column; gap: 16px; }
-  .tool-hint { font-size: 16px; color: var(--text-muted); }
-  .tool-hint code, .install-help code { font-family: var(--mono); font-size: 14px; color: var(--text); }
+  .install-help code { font-family: var(--mono); font-size: 14px; color: var(--text); }
   .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn-sm { min-height: 44px; padding: 10px 18px; font-size: 14px; }
   .tool-name { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text); }
@@ -566,7 +563,7 @@ AssertionError: assert 1000 == 1200
   .emu-item:has(.emu-name:focus-visible) { outline: 2px solid var(--chip); outline-offset: -2px; border-radius: 8px; }
   .emu-meta { font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
 
-  .emu-summary { font-size: 17px; color: var(--text); max-width: 34ch; }
+  .emu-summary { font-size: 18px; color: var(--text); max-width: 34ch; }
   .emu-services { font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: 44ch; }
   .emu-count { display: block; font-family: var(--mono); font-size: 13px; color: var(--text-dim); margin-bottom: 2px; }
   /* Sits above the card's stretched link; the inline padding makes the tap area 44px without moving the text. */
@@ -739,7 +736,7 @@ import { initTabs, selectTab } from '../lib/tabs';
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-// Tabs. The hero's inline script marks Windows visitors, who get the Windows install tab.
+// Tabs. Layout.astro marks Windows visitors, who get the Windows install tab.
 initTabs();
 if (document.documentElement.classList.contains('windows')) selectTab(document.getElementById('install-btn-win')!);
 

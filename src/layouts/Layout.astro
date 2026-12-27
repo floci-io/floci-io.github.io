@@ -41,8 +41,8 @@ const schemas = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Marks that scripts run, so content hidden for the scroll reveal stays visible without JS. -->
-<script is:inline>(function(d){d.classList.add('js');var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t?t==='light':matchMedia('(prefers-color-scheme: light)').matches)d.classList.add('light');})(document.documentElement);</script>
+<!-- Marks that scripts run, so content hidden for the scroll reveal stays visible without JS, and marks Windows visitors. -->
+<script is:inline>(function(d){d.classList.add('js');if(/Windows/.test(navigator.userAgent))d.classList.add('windows');var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t?t==='light':matchMedia('(prefers-color-scheme: light)').matches)d.classList.add('light');})(document.documentElement);</script>
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
@@ -224,7 +224,6 @@ const schemas = [
   }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
   /* ---- Terminal code blocks: one look everywhere, following the theme ---- */
   :root {
@@ -309,7 +308,7 @@ const schemas = [
     position: absolute; top: 6px; right: 8px; z-index: 1;
     background: transparent; border: 1px solid var(--term-border);
     color: var(--term-dim); font-family: var(--mono); font-size: 11px;
-    padding: 3px 10px; border-radius: 5px; cursor: pointer;
+    padding: 3px 10px; border-radius: 6px; cursor: pointer;
     transition: color 0.15s, border-color 0.15s;
   }
   .code-block.tabbed .copy-btn, .install-block .copy-btn { top: 10px; background: var(--term-bg); }
@@ -328,9 +327,10 @@ const schemas = [
     text-decoration: none; font-weight: 600; z-index: 9999;
   }
   main:focus { outline: none; }
+  /* Command variants. The head script marks Windows visitors; on the cloud pages the install tabs switch it too. */
+  html:not(.windows) .win-only, html.windows .unix-only { display: none !important; }
   /* The hidden attribute wins over component display rules (tab panels). */
   [hidden] { display: none !important; }
-  /* Marks a service that only Floci emulates among free emulators (service grids on the cloud pages). */
   /* Visible to screen readers only. */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .skip-link:focus { left: 50%; transform: translateX(-50%); width: auto; height: auto; }

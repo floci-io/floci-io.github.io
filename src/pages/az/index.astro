@@ -57,20 +57,24 @@ const jsonLd = {
 ><span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span></pre></div>
             <div id="itab-curl" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-curl" hidden><pre
 ><span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span></pre></div>
-            <div id="itab-ps" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
-><span class="cmd">iwr <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
+            <div id="itab-ps" class="code-block tabbed" data-lang="powershell" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
+><span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
 
             <h3 class="qs-step">2 · Start the emulator</h3>
             <div class="code-block" data-lang="bash"><pre
-><span class="cmd">floci az start</span></pre></div>
+><span class="cmd">floci az start</span>
+<span class="comment"># Floci Azure is ready (http://localhost:4577)</span></pre></div>
 
             <h3 class="qs-step">3 · Export env vars</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="cmd">eval $(floci az env)</span>
+<span class="comment"># exports AZURE_STORAGE_CONNECTION_STRING</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="cmd">floci az env --shell powershell | Out-String | iex</span>
 <span class="comment"># exports AZURE_STORAGE_CONNECTION_STRING</span></pre></div>
 
             <h3 class="qs-step">4 · Upload a file</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># Create a container</span>
 <span class="cmd">az storage container create \
   --name <span class="str">my-container</span> \
@@ -92,6 +96,17 @@ az storage blob upload \
   --file hello-back.txt \
   --connection-string <span class="acc">$AZURE_STORAGE_CONNECTION_STRING</span>
 cat hello-back.txt</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># Create a container</span>
+<span class="cmd">az storage container create --name <span class="str">my-container</span> --connection-string <span class="acc">$env:AZURE_STORAGE_CONNECTION_STRING</span></span>
+
+<span class="comment"># Write a file and upload it</span>
+<span class="cmd"><span class="str">"Azure locally: no bill, no drama."</span> | Out-File hello-floci.txt</span>
+<span class="cmd">az storage blob upload --container-name <span class="str">my-container</span> --name <span class="str">hello-floci.txt</span> --file hello-floci.txt --connection-string <span class="acc">$env:AZURE_STORAGE_CONNECTION_STRING</span></span>
+
+<span class="comment"># Download it back and read it</span>
+<span class="cmd">az storage blob download --container-name <span class="str">my-container</span> --name <span class="str">hello-floci.txt</span> --file hello-back.txt --connection-string <span class="acc">$env:AZURE_STORAGE_CONNECTION_STRING</span></span>
+<span class="cmd">Get-Content hello-back.txt</span></pre></div>
           </div>
           <div>
             <h3 class="qs-step">Teach your coding agent</h3>
@@ -112,7 +127,7 @@ cat hello-back.txt</span></pre></div>
 <span class="cmd">floci az stop</span>
 
 <span class="comment"># Print individual SDK endpoint vars</span>
-<span class="cmd">eval $(floci az env --format sdk-vars)</span>
+<span class="cmd unix-only">eval $(floci az env --format sdk-vars)</span><span class="cmd win-only">floci az env --format sdk-vars --shell powershell | Out-String | iex</span>
 <span class="comment"># exports AZURE_STORAGE_BLOB_ENDPOINT,</span>
 <span class="comment"># AZURE_APP_CONFIGURATION_ENDPOINT,</span>
 <span class="comment"># AZURE_KEY_VAULT_ENDPOINT, ...</span></pre></div>

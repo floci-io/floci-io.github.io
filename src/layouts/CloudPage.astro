@@ -86,6 +86,14 @@ import { initTabs, selectTab } from '../lib/tabs';
 
 initTabs();
 
+// The steps after the install follow the install tab: PowerShell commands or bash ones.
+const psTab = document.getElementById('btn-itab-ps');
+if (psTab) {
+  const root = document.documentElement;
+  if (root.classList.contains('windows')) selectTab(psTab);
+  document.getElementById('installTabs')?.addEventListener('tabselect', (e) => root.classList.toggle('windows', e.target === psTab));
+}
+
 // "?via=docker" opens the Docker tab. A query, since the scrollspy in Layout.astro rewrites the hash.
 const dockerTab = document.querySelector<HTMLElement>('#qsMethodTabs [data-qs="docker"]');
 if (dockerTab && new URLSearchParams(location.search).get('via') === 'docker') selectTab(dockerTab);

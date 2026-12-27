@@ -83,7 +83,7 @@ const homeCard = (sub: string) => ({
       justifyContent: 'center',
       background: '#F8FAFC',
       backgroundImage:
-        'linear-gradient(rgba(57,73,171,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(57,73,171,0.07) 1px, transparent 1px)',
+        'linear-gradient(rgba(85,89,167,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(85,89,167,0.07) 1px, transparent 1px)',
       backgroundSize: '60px 60px',
       fontFamily: 'Sora',
     },

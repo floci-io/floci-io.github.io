@@ -12,6 +12,7 @@ export function selectTab(tab: HTMLElement) {
     const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
     if (panel) panel.hidden = !on;
   });
+  tab.dispatchEvent(new CustomEvent('tabselect', { bubbles: true }));
 }
 
 /** Clicks select a tab; arrow keys, Home and End move between them, as in the ARIA tabs pattern. */

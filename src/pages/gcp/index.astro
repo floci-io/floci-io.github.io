@@ -27,7 +27,7 @@ const jsonLd = {
   jsonLd={jsonLd}
   docsHref="/floci-gcp/"
   services={GCP_SERVICES}
-  servicesDesc="No project ID, no service account, no billing account. Every service fully unlocked."
+  servicesDesc="Every service is free and runs without a Google Cloud project."
 >
   <section slot="quickstart" id="quickstart">
     <div class="container">
@@ -56,15 +56,16 @@ const jsonLd = {
 ><span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span></pre></div>
             <div id="itab-curl" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-curl" hidden><pre
 ><span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span></pre></div>
-            <div id="itab-ps" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
-><span class="cmd">iwr <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
+            <div id="itab-ps" class="code-block tabbed" data-lang="powershell" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
+><span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
 
             <h3 class="qs-step">2 · Start the emulator</h3>
             <div class="code-block" data-lang="bash"><pre
-><span class="cmd">floci gcp start</span></pre></div>
+><span class="cmd">floci gcp start</span>
+<span class="comment"># Floci GCP is ready (http://localhost:4588)</span></pre></div>
 
             <h3 class="qs-step">3 · Export env vars</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="cmd">eval $(floci gcp env)</span>
 <span class="comment"># exports STORAGE_EMULATOR_HOST,</span>
 <span class="comment"># PUBSUB_EMULATOR_HOST, FIRESTORE_EMULATOR_HOST,</span>
@@ -75,9 +76,20 @@ const jsonLd = {
 <span class="cmd">export <span class="acc">CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE</span>=http://localhost:4588/
 export <span class="acc">CLOUDSDK_CORE_PROJECT</span>=floci-local
 export <span class="acc">CLOUDSDK_AUTH_ACCESS_TOKEN</span>=floci</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="cmd">floci gcp env --shell powershell | Out-String | iex</span>
+<span class="comment"># exports STORAGE_EMULATOR_HOST,</span>
+<span class="comment"># PUBSUB_EMULATOR_HOST, FIRESTORE_EMULATOR_HOST,</span>
+<span class="comment"># DATASTORE_EMULATOR_HOST, SECRET_MANAGER_EMULATOR_HOST</span>
+
+<span class="comment"># gcloud ignores those; point it at floci-gcp too</span>
+<span class="comment"># (any token works locally)</span>
+<span class="cmd"><span class="acc">$env:CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE</span> = 'http://localhost:4588/'
+<span class="acc">$env:CLOUDSDK_CORE_PROJECT</span> = 'floci-local'
+<span class="acc">$env:CLOUDSDK_AUTH_ACCESS_TOKEN</span> = 'floci'</span></pre></div>
 
             <h3 class="qs-step">4 · Upload a file</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># Create a bucket</span>
 <span class="cmd">gcloud storage buckets create gs://<span class="str">my-bucket</span></span>
 
@@ -92,6 +104,17 @@ gcloud storage cp hello-floci.txt \
   gs://<span class="str">my-bucket</span>/hello-floci.txt \
   hello-back.txt
 cat hello-back.txt</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># Create a bucket</span>
+<span class="cmd">gcloud storage buckets create gs://<span class="str">my-bucket</span></span>
+
+<span class="comment"># Write a file and upload it</span>
+<span class="cmd"><span class="str">"No billing alert? Must be floci."</span> | Out-File hello-floci.txt</span>
+<span class="cmd">gcloud storage cp hello-floci.txt gs://<span class="str">my-bucket</span>/hello-floci.txt</span>
+
+<span class="comment"># Download it back and read it</span>
+<span class="cmd">gcloud storage cp gs://<span class="str">my-bucket</span>/hello-floci.txt hello-back.txt</span>
+<span class="cmd">Get-Content hello-back.txt</span></pre></div>
           </div>
           <div>
             <h3 class="qs-step">Teach your coding agent</h3>
@@ -115,7 +138,7 @@ cat hello-back.txt</span></pre></div>
 <span class="cmd">floci gcp stop</span>
 
 <span class="comment"># Export env for selected services only</span>
-<span class="cmd">eval $(floci gcp env --service <span class="str">gcs,pubsub</span>)</span></pre></div>
+<span class="cmd unix-only">eval $(floci gcp env --service <span class="str">gcs,pubsub</span>)</span><span class="cmd win-only">floci gcp env --service <span class="str">gcs,pubsub</span> --shell powershell | Out-String | iex</span></pre></div>
 
             <h3 class="qs-step">Start with persistence</h3>
             <div class="code-block" data-lang="bash"><pre
@@ -455,7 +478,7 @@ gcloud secrets versions access latest \
     <div class="container">
       <div class="reveal">
         <h2>The client libraries you already use.</h2>
-        <p class="section-desc">Point the official Google Cloud client libraries and gcloud at localhost:4588. No project, no service account key.</p>
+        <p class="section-desc">Point the official Google Cloud client libraries and gcloud at localhost:4588 and keep your code.</p>
       </div>
       <div class="hairline reveal reveal-delay"><div class="hairline-grid cols-4">
         <div><h3>Emulator variables, set for you</h3><p><code>floci gcp env</code> exports STORAGE, PUBSUB, FIRESTORE, DATASTORE and SECRET_MANAGER <code>*_EMULATOR_HOST</code> variables for the libraries that read them.</p></div>

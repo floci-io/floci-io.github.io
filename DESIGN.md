@@ -21,6 +21,8 @@ colors:
   day-border: "#CBD5E1"
   signal-green: "#22c55e"
   signal-red: "#ef4444"
+  signal-red-text: "#f87171"
+  signal-red-text-day: "#B91C1C"
   signal-green-text: "#22c55e"
   signal-green-text-day: "#1E7E34"
   cloud-aws: "#FF9900"
@@ -52,10 +54,22 @@ colors:
 typography:
   display:
     fontFamily: "Sora, sans-serif"
-    fontSize: "clamp(48px, 7.5vw, 96px)"
+    fontSize: "clamp(48px, 6.5vw, 88px)"
     fontWeight: 800
     lineHeight: 1.02
     letterSpacing: "-3px"
+  display-cloud:
+    fontFamily: "Sora, sans-serif"
+    fontSize: "clamp(40px, 5.2vw, 68px)"
+    fontWeight: 800
+  display-cloud-long:
+    fontFamily: "Sora, sans-serif"
+    fontSize: "clamp(36px, 4.1vw, 56px)"
+    fontWeight: 800
+  display-page:
+    fontFamily: "Sora, sans-serif"
+    fontSize: "clamp(40px, 6vw, 72px)"
+    fontWeight: 800
   headline:
     fontFamily: "Sora, sans-serif"
     fontSize: "clamp(28px, 4vw, 44px)"
@@ -111,6 +125,10 @@ typography:
     fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.055em"
+  editorial-title:
+    fontFamily: "Georgia, 'Times New Roman', serif"
+    fontSize: "clamp(22px, 2.6vw, 30px)"
+    fontWeight: 400
   editorial-headline:
     fontFamily: "Georgia, 'Times New Roman', serif"
     fontSize: "32px"
@@ -284,9 +302,10 @@ techy. Space Mono makes labels read like terminal output, and Georgia gives the 
 editorial counter-voice.
 
 ### Hierarchy
-- **Display:** the hero `h1` on landing and cloud pages. Tight negative tracking that relaxes on
+- **Display:** the hero `h1`. 88px at most on the home page, 68px on cloud pages (56px for
+  the long "Oracle Cloud" name), 72px on Labs and Contact. Tight negative tracking that relaxes on
   mobile (-1.5px at ≤768px, -1px at ≤480px).
-- **Headline:** section `h2`s, always preceded by a mono Label.
+- **Headline:** section `h2`s. The heading opens the section; nothing sits above it.
 - **Title (lg / default / sm):** 26 / 22 / 20px card and panel titles, sponsor prices, feature
   headings.
 - **Body:** 18px running text. Section descriptions are capped at about 540px. The site never goes
@@ -351,7 +370,7 @@ Gently rounded and consistent per role: 4px for tags and small chips, 6px for in
 (heading anchors, small icon buttons), 8px for buttons, nav tools and inputs, 10px for terminal
 windows (tabs take the top 10px corners, the block the bottom ones), 12px for cards (the dominant
 radius), 14px for larger panels, 16px for feature banners, pills at 100px, and dots at 50%. Values
-outside this scale (2px, 3px, 5px, 20px) are drift. Borders are always
+outside this scale (2px, 3px, 5px, 20px) are drift, except 2px on hairline marks such as bars and dots. Borders are always
 1px solid. The only heavier stroke is the 2px inset underline for active states.
 
 ## Components

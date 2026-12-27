@@ -3,7 +3,6 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
-import { getAuthor } from '../../data/authors';
 import { LAB_CLOUD_COLOR, LAB_CLOUD_LABEL } from '../../data/labs';
 
 const labs = (await getCollection('labs', ({ data }) => !data.draft || import.meta.env.DEV))
@@ -44,7 +43,6 @@ const labs = (await getCollection('labs', ({ data }) => !data.draft || import.me
                   {lab.data.difficulty}
                 </span>
                 <span class="dur-badge">⏱ {lab.data.duration}</span>
-                <span class="author-badge">by {getAuthor(lab.data.author).name}</span>
               </div>
               <h2>{lab.data.title}</h2>
               <p>{lab.data.description}</p>
@@ -112,7 +110,7 @@ const labs = (await getCollection('labs', ({ data }) => !data.draft || import.me
     gap: 8px;
     flex-wrap: wrap;
   }
-  .cloud-badge, .diff-badge, .dur-badge, .author-badge {
+  .cloud-badge, .diff-badge, .dur-badge {
     font-family: var(--mono);
     font-size: 12px;
     padding: 3px 8px;
@@ -127,7 +125,7 @@ const labs = (await getCollection('labs', ({ data }) => !data.draft || import.me
     background: transparent;
     text-transform: capitalize;
   }
-  .dur-badge, .author-badge {
+  .dur-badge {
     color: var(--text-dim);
   }
   .lab-card h2 {

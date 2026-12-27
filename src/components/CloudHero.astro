@@ -20,25 +20,25 @@ const { cloud, quickstart = '#quickstart' } = Astro.props;
 /** Per-cloud copy. `lead` is the product sentence. */
 const HERO: Record<Cloud, { lead: string; comment: string; commands: string[]; repo: string }> = {
   aws: {
-    lead: 'A free, MIT-licensed AWS emulator and drop-in replacement for LocalStack. Give your coding agents a real AWS to build and test against: no auth token, no account, no bill.',
+    lead: 'A free AWS emulator for you and your coding agents. A drop-in replacement for LocalStack that never asks for an account or auth token.',
     comment: '# Install floci-cli, then start floci',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci start', 'eval $(floci env)'],
     repo: 'https://github.com/floci-io/floci',
   },
   azure: {
-    lead: 'A free, MIT-licensed Azure emulator with Azurite-compatible connection strings. Give your coding agents a real Azure to build and test against: no account, no subscription, no bill.',
+    lead: 'A free Azure emulator for you and your coding agents. It takes your Azurite connection strings and never asks for an Azure account.',
     comment: '# Install floci-cli, then start floci-az',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci az start', 'eval $(floci az env)'],
     repo: 'https://github.com/floci-io/floci-az',
   },
   gcp: {
-    lead: 'A free, MIT-licensed Google Cloud emulator. Give your coding agents a real GCP to build and test against: no project, no billing account, no auth token.',
+    lead: 'A free Google Cloud emulator for you and your coding agents. It works with the official client libraries and never asks for a project or billing account.',
     comment: '# Install floci-cli, then start floci-gcp',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci gcp start', 'eval $(floci gcp env)'],
     repo: 'https://github.com/floci-io/floci-gcp',
   },
   oci: {
-    lead: 'A free, MIT-licensed Oracle Cloud Infrastructure emulator. Give your coding agents a real OCI to build and test against: no Oracle Cloud account, no uploaded API keys, no bill.',
+    lead: 'A free Oracle Cloud emulator for you and your coding agents. It works with the official SDKs and CLI and never asks for an Oracle Cloud account.',
     comment: '# Install floci-cli, then start floci-oci',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci oci start', 'floci oci setup', 'eval $(floci oci env)'],
     repo: 'https://github.com/floci-io/floci-oci',
@@ -51,7 +51,14 @@ const port = CLOUD_PORTS[cloud];
 const pkg = CLOUD_PACKAGES[cloud];
 const hue = { aws: 'cloud-aws', azure: 'cloud-az', gcp: 'cloud-gcp', oci: 'cloud-oci' }[cloud];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.commands.map((c) => `<span class="cmd">${esc(c)}</span>`)].join('\n');
+const lines = (commands: string[]) =>
+  [`<span class="comment">${esc(hero.comment)}</span>`, ...commands.map((c) => `<span class="cmd">${esc(c)}</span>`)].join('\n');
+/** The same commands for PowerShell: another install script, and `floci env` piped instead of eval'd. */
+const powershell = hero.commands.map((c) =>
+  c.startsWith('curl ')
+    ? 'irm https://floci.io/install.ps1 | iex'
+    : c.replace(/^eval \$\((.+)\)$/, '$1 --shell powershell | Out-String | iex'),
+);
 ---
 
 <section class={`cloud-hero ${hue}`}>
@@ -62,13 +69,14 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
       <div class="cloud-hero-actions">
         <slot name="actions">
           <a href={quickstart} class="btn-primary">Get started</a>
-          <a href={hero.repo} class="cloud-hero-source" target="_blank">{pkg} on GitHub</a>
+          <a href={hero.repo} class="cloud-hero-source" target="_blank" rel="noopener">{pkg} on GitHub</a>
         </slot>
       </div>
     </div>
 
     <div class="cloud-hero-term">
-      <div class="code-block" data-lang={`${pkg} · :${port}`} data-copy-mode="commands"><pre set:html={terminal}></pre></div>
+      <div class="code-block unix-only" data-lang={`${pkg} · :${port}`} data-copy-mode="commands"><pre set:html={lines(hero.commands)}></pre></div>
+      <div class="code-block win-only" data-lang={`${pkg} · :${port}`} data-copy-mode="commands"><pre set:html={lines(powershell)}></pre></div>
       <p class="cloud-hero-needs">
         Needs Docker or Podman running.
         <a href={quickstart} class="cloud-hero-more">Other ways to install</a>

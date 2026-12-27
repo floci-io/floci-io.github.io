@@ -57,9 +57,9 @@ import { tierName } from '../lib/sponsors';
             <fieldset class="topics">
               <legend>What's this about?</legend>
               <div class="topic-grid">
-                {CONTACT_TOPICS.map((t, i) => (
+                {CONTACT_TOPICS.map((t) => (
                   <label class="topic">
-                    <input type="radio" name="topic" value={t.id} required checked={i === 0} />
+                    <input type="radio" name="topic" value={t.id} required />
                     <span class="topic-body">
                       <span class="topic-label">{t.label}</span>
                       <span class="topic-hint">{t.hint}</span>
@@ -134,7 +134,7 @@ import { tierName } from '../lib/sponsors';
           ))}
         </dl>
         <div class="tiers-actions">
-          <a href="https://github.com/sponsors/floci-io" target="_blank" class="btn-primary">GitHub Sponsors</a>
+          <a href="https://github.com/sponsors/floci-io" target="_blank" rel="noopener" class="btn-primary">GitHub Sponsors</a>
           <a href="#contact-form" class="btn-ghost">Contact us</a>
         </div>
       </div>

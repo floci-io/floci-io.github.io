@@ -60,22 +60,28 @@ const jsonLd = {
 ><span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span></pre></div>
             <div id="itab-curl" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-curl" hidden><pre
 ><span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span></pre></div>
-            <div id="itab-ps" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
-><span class="cmd">iwr <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
+            <div id="itab-ps" class="code-block tabbed" data-lang="powershell" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
+><span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
 
             <h3 class="qs-step">2 · Start the emulator</h3>
             <div class="code-block" data-lang="bash"><pre
-><span class="cmd">floci oci start</span></pre></div>
+><span class="cmd">floci oci start</span>
+<span class="comment"># Floci OCI is ready (http://localhost:4599)</span></pre></div>
 
             <h3 class="qs-step">3 · One-time setup &amp; env vars</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># creates a throwaway API key + ~/.oci/config profile</span>
 <span class="cmd">floci oci setup</span>
 <span class="cmd">eval $(floci oci env)</span>
 <span class="cmd">export <span class="acc">TENANCY_OCID</span>=ocid1.tenancy.oc1..flocilocaltenancy0000000000000000000000000000000000000000</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># creates a throwaway API key + ~/.oci/config profile</span>
+<span class="cmd">floci oci setup</span>
+<span class="cmd">floci oci env --shell powershell | Out-String | iex</span>
+<span class="cmd"><span class="acc">$env:TENANCY_OCID</span> = 'ocid1.tenancy.oc1..flocilocaltenancy0000000000000000000000000000000000000000'</span></pre></div>
 
             <h3 class="qs-step">4 · Upload a file</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># Create a bucket</span>
 <span class="cmd">oci os bucket create \
   --namespace-name <span class="str">floci-local</span> \
@@ -97,6 +103,17 @@ oci os object put \
   --name <span class="str">hello-floci.txt</span> \
   --file hello-back.txt
 cat hello-back.txt</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># Create a bucket</span>
+<span class="cmd">oci os bucket create --namespace-name <span class="str">floci-local</span> --name <span class="str">my-bucket</span> --compartment-id <span class="acc">$env:TENANCY_OCID</span></span>
+
+<span class="comment"># Write a file and upload it</span>
+<span class="cmd"><span class="str">"Oracle Cloud locally: no bill, no drama."</span> | Out-File hello-floci.txt</span>
+<span class="cmd">oci os object put --namespace-name <span class="str">floci-local</span> --bucket-name <span class="str">my-bucket</span> --file hello-floci.txt</span>
+
+<span class="comment"># Download it back and read it</span>
+<span class="cmd">oci os object get --namespace-name <span class="str">floci-local</span> --bucket-name <span class="str">my-bucket</span> --name <span class="str">hello-floci.txt</span> --file hello-back.txt</span>
+<span class="cmd">Get-Content hello-back.txt</span></pre></div>
           </div>
           <div>
             <h3 class="qs-step">Teach your coding agent</h3>

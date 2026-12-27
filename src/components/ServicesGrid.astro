@@ -46,7 +46,7 @@ const DOCKER_PATH = 'M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2Z';
             <ServiceIcon category={s.category} class="svc-icon" />
             <span class="svc-name">{s.name}</span>
             <span class="svc-proto">{s.proto}{s.docker && (
-              <svg class:list={['svc-docker', s.docker]} viewBox="0 0 24 24" aria-hidden="true"><path d={DOCKER_PATH} /></svg>
+              <><svg class:list={['svc-docker', s.docker]} viewBox="0 0 24 24" aria-hidden="true"><path d={DOCKER_PATH} /></svg><span class="sr-only"> Runs a Docker container</span></>
             )}</span>
             <span class:list={['svc-since', { next: s.since === 'main' }]}>{sinceLabel(s.since)}</span>
           </a>
@@ -89,7 +89,7 @@ const DOCKER_PATH = 'M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2Z';
   /* Each chip draws its own 1px edge, so a short last row leaves empty space, not filled cells. */
   .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; padding: 1px; }
   .svc-item {
-    display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; row-gap: 3px;
+    display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: 10px; row-gap: 3px;
     padding: 16px 18px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); color: var(--text); text-decoration: none;
     transition: background-color 0.15s;
   }

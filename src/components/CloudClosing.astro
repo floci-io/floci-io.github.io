@@ -4,7 +4,7 @@
  * emulator costs and needs, one line written for the cloud, one action, and the other three
  * emulators, so no cloud is presented as the default.
  */
-import { CLOUD_LABELS, CLOUD_PAGES, CLOUD_PACKAGES, type Cloud } from '../data/services';
+import { CLOUD_LABELS, CLOUD_PAGES, CLOUD_PACKAGES, CLOUD_PORTS, type Cloud } from '../data/services';
 
 interface Props {
   cloud: Cloud;
@@ -19,17 +19,17 @@ const CLOSING: Record<Cloud, { title: string; body: string; repo: string }> = {
   },
   azure: {
     title: 'Azure, without the subscription.',
-    body: 'MIT licensed and built for developer workflows. No Azure account, no subscription, no credit card. Just floci-cli and localhost.',
+    body: `Install floci-cli, start the emulator, and point your code at localhost:${CLOUD_PORTS.azure}.`,
     repo: 'https://github.com/floci-io/floci-az',
   },
   gcp: {
     title: 'Google Cloud, without the project.',
-    body: 'MIT licensed and built for developer workflows. No GCP project, no billing account, no auth token. Just floci-cli and localhost.',
+    body: `Install floci-cli, start the emulator, and point your code at localhost:${CLOUD_PORTS.gcp}.`,
     repo: 'https://github.com/floci-io/floci-gcp',
   },
   oci: {
-    title: 'No key ceremony. No bill.',
-    body: 'MIT licensed and built for developer workflows. No Oracle Cloud account, no uploaded API keys, no credit card. Just floci-cli and localhost.',
+    title: 'Oracle Cloud, without the tenancy.',
+    body: `Install floci-cli, start the emulator, and point your code at localhost:${CLOUD_PORTS.oci}.`,
     repo: 'https://github.com/floci-io/floci-oci',
   },
 };
@@ -52,7 +52,7 @@ const receipt = [
       <h2>{c.title}</h2>
       <p set:html={c.body}></p>
       <div class="cloud-closing-actions">
-        <a href={c.repo} class="btn-primary" target="_blank">{pkg} on GitHub</a>
+        <a href={c.repo} class="btn-primary" target="_blank" rel="noopener">{pkg} on GitHub</a>
       </div>
       <p class="cloud-closing-others">
         <span>Other emulators:</span>
@@ -70,8 +70,7 @@ const receipt = [
   .cloud-closing-inner {
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center;
   }
-  .cloud-closing h2 { font-size: clamp(30px, 3.6vw, 44px); margin-bottom: 16px; }
-  .cloud-closing-copy > p { font-size: 18px; line-height: 1.6; color: var(--text-muted); max-width: 32em; margin-bottom: 28px; }
+    .cloud-closing-copy > p { font-size: 18px; line-height: 1.6; color: var(--text-muted); max-width: 32em; margin-bottom: 28px; }
   .cloud-closing-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .cloud-closing-others { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 16px; font-size: 16px; color: var(--text-muted); }
   .cloud-closing-others a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 4px; font-weight: 600; color: var(--accent); text-decoration: none; }

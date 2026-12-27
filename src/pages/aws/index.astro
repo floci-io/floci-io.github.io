@@ -57,21 +57,26 @@ const jsonLd = {
 ><span class="cmd">brew install <span class="acc">floci-io/floci/floci</span></span></pre></div>
             <div id="itab-curl" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-curl" hidden><pre
 ><span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span></pre></div>
-            <div id="itab-ps" class="code-block tabbed" data-lang="bash" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
-><span class="cmd">iwr <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
+            <div id="itab-ps" class="code-block tabbed" data-lang="powershell" role="tabpanel" aria-labelledby="btn-itab-ps" hidden><pre
+><span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span></pre></div>
 
             <h3 class="qs-step">2 · Start the emulator</h3>
             <div class="code-block" data-lang="bash"><pre
-><span class="cmd">floci start</span></pre></div>
+><span class="cmd">floci start</span>
+<span class="comment"># Floci AWS is ready (http://localhost:4566)</span></pre></div>
 
             <h3 class="qs-step">3 · Export env vars</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="cmd">eval $(floci env)</span>
+<span class="comment"># exports AWS_ENDPOINT_URL, AWS_ACCESS_KEY_ID,</span>
+<span class="comment"># AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="cmd">floci env --shell powershell | Out-String | iex</span>
 <span class="comment"># exports AWS_ENDPOINT_URL, AWS_ACCESS_KEY_ID,</span>
 <span class="comment"># AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION</span></pre></div>
 
             <h3 class="qs-step">4 · Upload a file</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># Create a bucket</span>
 <span class="cmd">aws s3 mb s3://<span class="str">my-bucket</span></span>
 
@@ -84,6 +89,17 @@ aws s3 cp hello-floci.txt \
 <span class="cmd">aws s3 cp s3://<span class="str">my-bucket</span>/hello-floci.txt \
   hello-back.txt
 cat hello-back.txt</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># Create a bucket</span>
+<span class="cmd">aws s3 mb s3://<span class="str">my-bucket</span></span>
+
+<span class="comment"># Write a file and upload it</span>
+<span class="cmd"><span class="str">"Why pay for S3 when floci is free?"</span> | Out-File hello-floci.txt</span>
+<span class="cmd">aws s3 cp hello-floci.txt s3://<span class="str">my-bucket</span>/hello-floci.txt</span>
+
+<span class="comment"># Download it back and read it</span>
+<span class="cmd">aws s3 cp s3://<span class="str">my-bucket</span>/hello-floci.txt hello-back.txt</span>
+<span class="cmd">Get-Content hello-back.txt</span></pre></div>
           </div>
 
           <div>
@@ -265,7 +281,7 @@ aws athena get-query-results --query-execution-id <span class="acc">$QUERY_ID</s
         <p class="section-desc">Point the AWS SDK at port 4566 and keep your code. Everything below is in the free, MIT-licensed build.</p>
       </div>
       <div class="hairline reveal reveal-delay"><div class="hairline-grid cols-4">
-        <div><h3>Truly MIT licensed</h3><p>Fork it, embed it, extend it. No "community edition" sunset. No "enterprise" feature flags. Every service available to every developer, always.</p></div>
+        <div><h3>MIT licensed</h3><p>Every service is free. Fork it, embed it, extend it.</p></div>
         <div><h3>Drop-in compatible</h3><p>Same port 4566, same wire protocols, same AWS SDK calls. Point the endpoint at Floci and your application code stays as it is.</p></div>
         <div><h3>Optional TLS / HTTPS</h3><p>Enable HTTPS with one env var. Floci auto-generates a self-signed certificate at startup so you can test TLS-sensitive code paths locally.</p></div>
         <div><h3>Per-account isolation</h3><p>Full multi-tenancy: each AWS account ID gets its own isolated storage. Run dev, staging, and test on a single Floci instance.</p></div>
@@ -273,7 +289,7 @@ aws athena get-query-results --query-execution-id <span class="acc">$QUERY_ID</s
       <div class="why-engines">
       <div class="reveal">
         <h2>Real engines, real IAM, on your laptop.</h2>
-        <p class="section-desc">Floci doesn't mock responses. For complex data services it runs the real engine in Docker and speaks its wire protocol, and Lambda, ElastiCache, RDS, ECS, EC2, MSK, EKS, OpenSearch, ECR and CodeBuild all authenticate with real IAM and SigV4.</p>
+        <p class="section-desc">Databases, Lambda and Kafka run in real containers, with IAM.</p>
       </div>
       <div class="hairline reveal reveal-delay"><div class="hairline-grid cols-3">
         <div><h3>Lambda Runtimes</h3><p>Execution in isolated Docker containers using real AWS runtimes. Node.js, Python, Java, Go, and more with identical environment variables.</p></div>
@@ -281,7 +297,7 @@ aws athena get-query-results --query-execution-id <span class="acc">$QUERY_ID</s
         <div><h3>ElastiCache (Redis)</h3><p>Real Redis container. Floci acts as a SigV4 proxy for IAM authentication against your local Redis cluster.</p></div>
         <div><h3>Amazon ECS</h3><p>Orchestrates real Docker containers for task definitions, providing a local control plane for task lifecycle management.</p></div>
         <div><h3>OpenSearch</h3><p>Real OpenSearch clusters. Floci manages the underlying engine nodes, fully functional with the complete OpenSearch API suite.</p></div>
-        <div><h3>MSK (Kafka)</h3><p>Real Apache Kafka via Redpanda. Perfect for testing event-driven architectures with the same performance and semantics as Amazon MSK.</p></div>
+        <div><h3>MSK (Kafka)</h3><p>Kafka-compatible broker, powered by Redpanda. Test producers, consumers and event-driven code with the Kafka clients you already use.</p></div>
         <div><h3>ECR Registry</h3><p>Real OCI-compatible registry (<code class="inline-code">registry:2</code>). Push and pull with the stock Docker client, including image-backed Lambdas.</p></div>
         <div><h3>Athena</h3><p>Query execution in a DuckDB sidecar container. Same execution model as AWS Athena, no mocking.</p></div>
         <div><h3>EC2 Instances</h3><p>RunInstances launches real Docker containers. SSH key injection, UserData execution, and IMDS (IMDSv1 + IMDSv2) with IAM credential serving.</p></div>

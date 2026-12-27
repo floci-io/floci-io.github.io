@@ -6,7 +6,6 @@ import SectionNav from '../../components/SectionNav.astro';
 import Footer from '../../components/Footer.astro';
 
 const sectionLinks = [
-  { href: '#at-a-glance', label: 'At a Glance' },
   { href: '#comparison', label: 'Comparison' },
   { href: '#performance', label: 'Benchmarks' },
   { href: '#migration', label: 'Migration' },
@@ -17,7 +16,7 @@ const COMPARISON: { group: string; rows: [string, string, string, ('cross' | 'wa
   {
     group: 'Pricing & Licensing',
     rows: [
-      ['Price', 'Free forever', 'Auth token required (since March 2026)', 'cross'],
+      ['Price and access', 'Free forever, no auth token', 'Auth token required (since March 2026)', 'cross'],
       ['CI/CD usage', 'Unlimited', 'Auth token required / restricted', 'cross'],
       ['License', 'MIT', 'Restricted / BSL', 'cross'],
       ['Security updates', '✓ Active', '✗ Frozen (March 2026)', 'cross'],
@@ -34,7 +33,7 @@ const COMPARISON: { group: string; rows: [string, string, string, ('cross' | 'wa
   {
     group: 'Compute Services',
     rows: [
-      ['Lambda (Docker runtimes)', '✓ Full: real containers', '✓ Partial', 'warn'],
+      ['Lambda (Docker runtimes)', '✓ Full: real containers', '⚠ Partial', 'warn'],
       ['ECS (clusters, services, tasks)', '✓ Real Docker tasks', '✗ Not available', 'cross'],
       ['EKS (clusters + real k3s)', '✓ Live k8s API', '✗ Not available', 'cross'],
       ['EC2 (Docker + IMDS + SSH + UserData)', '✓ Real containers', '✗ Not available', 'cross'],
@@ -45,11 +44,11 @@ const COMPARISON: { group: string; rows: [string, string, string, ('cross' | 'wa
   {
     group: 'Data & Storage',
     rows: [
-      ['S3 (versioning, Object Lock, events)', '✓ Full', '✓ Partial', 'warn'],
-      ['DynamoDB + Streams', '✓ Full', '✓ Partial', 'warn'],
+      ['S3 (versioning, Object Lock, events)', '✓ Full', '⚠ Partial', 'warn'],
+      ['DynamoDB + Streams', '✓ Full', '⚠ Partial', 'warn'],
       ['RDS (PG + MySQL + MariaDB + IAM auth)', '✓ Real Docker engines', '✗ Not available', 'cross'],
       ['ElastiCache (Redis/Valkey + IAM auth)', '✓ Real Docker engine', '✗ Not available', 'cross'],
-      ['MSK (Kafka via Redpanda)', '✓ Real Kafka', '✗ Not available', 'cross'],
+      ['MSK (Kafka via Redpanda)', '✓ Kafka-compatible broker', '✗ Not available', 'cross'],
       ['Athena (real SQL via DuckDB sidecar)', '✓ Real queries', '✗ Not available', 'cross'],
       ['Glue Data Catalog', '✓ Full', '✗ Not available', 'cross'],
       ['Data Firehose (NDJSON delivery)', '✓ Full', '✗ Not available', 'cross'],
@@ -77,23 +76,6 @@ const COMPARISON: { group: string; rows: [string, string, string, ('cross' | 'wa
       ['Rust SDK', '✓ 86/86', '⚠ Partial', 'warn'],
       ['Terraform / OpenTofu', '✓ 28/28', '⚠ Partial', 'warn'],
       ['AWS CDK v2', '✓ 17/17', '⚠ Partial', 'warn'],
-    ],
-  },
-];
-
-// Licensing in short; the figures live in the table and the benchmarks.
-const GLANCE = [
-  {
-    name: 'Floci',
-    rows: [['Price', 'Free forever'], ['Auth token', 'Never required'], ['License', 'MIT'], ['Security updates', 'Active']],
-  },
-  {
-    name: 'LocalStack Community',
-    rows: [
-      ['Price', 'Auth token required (March 2026)'],
-      ['Auth token', 'Required for all use'],
-      ['License', 'Restricted / BSL'],
-      ['Security updates', 'Frozen (March 2026)'],
     ],
   },
 ];
@@ -128,33 +110,11 @@ const BENCHMARKS = [
     </Fragment>
   </CloudHero>
 
-  <!-- AT A GLANCE -->
-  <section id="at-a-glance">
-    <div class="container">
-      <div class="reveal">
-        <h2>The key differences, fast.</h2>
-        <p class="section-desc">Everything you need to know before switching, summarized.</p>
-      </div>
-
-      <div class="hairline reveal reveal-delay"><div class="hairline-grid cols-2 glance">
-        {GLANCE.map(({ name, rows }) => (
-          <div>
-            <h3>{name}</h3>
-            <dl>
-              {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-            </dl>
-          </div>
-        ))}
-      </div></div>
-    </div>
-  </section>
-
   <!-- FULL COMPARISON TABLE -->
   <section id="comparison">
     <div class="container">
       <div class="reveal">
         <h2>Every detail, side by side.</h2>
-        <p class="section-desc">All feature dimensions compared across pricing, performance, services, SDKs, and IaC.</p>
       </div>
 
       <!-- Phones lay each row out as a small grid, which drops table semantics in some browsers, so the roles are explicit. -->
@@ -188,7 +148,7 @@ const BENCHMARKS = [
   <section id="performance">
     <div class="container">
       <div class="reveal">
-        <h2>Performance that actually matters.</h2>
+        <h2>Benchmarks</h2>
         <p class="section-desc">Real numbers from a 1,925-test AWS SDK compatibility suite. Floci Native vs LocalStack Community 4.14.0.</p>
       </div>
 
@@ -221,7 +181,6 @@ const BENCHMARKS = [
     <div class="container migration-grid reveal">
       <div>
         <h2>Switch from LocalStack in seconds.</h2>
-        <h3>Already using LocalStack? Switch in 30 seconds.</h3>
         <p class="migration-note">Zero application code changes required. Same port. Same credentials. Same SDK endpoint.</p>
         <div class="migration-actions">
           <a href="/aws/#quickstart" class="btn-primary">Get Floci Free →</a>
@@ -247,13 +206,6 @@ const BENCHMARKS = [
 <style>
   .accent { color: var(--accent); }
   .vs-name { display: block; }
-
-  /* AT A GLANCE */
-  .glance dl > div { display: flex; justify-content: space-between; gap: 4px 24px; padding: 10px 0; border-top: 1px solid var(--border); }
-  .glance dl > div:first-child { border-top: none; }
-  .glance dt { font-size: 16px; color: var(--text-muted); }
-  .glance dd { font-size: 16px; font-weight: 600; text-align: right; }
-  .glance > :first-child dd { color: var(--accent); }
 
   /* COMPARISON TABLE */
   .compare-wrap { margin-top: 48px; }
@@ -299,7 +251,6 @@ const BENCHMARKS = [
 
   /* MIGRATION */
   .migration-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
-  .migration-grid h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
   .migration-note { color: var(--text-muted); font-size: 16px; }
   .migration-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   @media (max-width: 900px) { .migration-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
