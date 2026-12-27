@@ -69,18 +69,6 @@ export const CARD_CHIPS: Record<Cloud, string[]> = {
   oci: ['Object Storage', 'Queue', 'Streaming', 'KMS', 'Vault', 'Functions'],
 };
 
-/**
- * Names shown in the install-outcome line before the "+N more" tail.
- * Keep these short and equal-length across clouds — the outcome line is a
- * single row under the install block and must not wrap.
- */
-const OUTCOME_PREVIEW: Record<Cloud, string[]> = {
-  aws: ['S3', 'SQS', 'DynamoDB', 'Lambda', 'RDS'],
-  azure: ['Blob', 'Queue', 'Table', 'Functions', 'Key Vault'],
-  gcp: ['GCS', 'Pub/Sub', 'Firestore', 'Datastore', 'IAM'],
-  oci: ['Object Storage', 'Queue', 'Streaming', 'KMS', 'Vault'],
-};
-
 /** "+61 more" — the remainder once `listed` names are shown. */
 export function moreLabel(cloud: Cloud, listed: readonly string[]): string {
   return `+${SERVICE_COUNTS[cloud] - listed.length} more`;
@@ -90,24 +78,3 @@ export function moreLabel(cloud: Cloud, listed: readonly string[]): string {
 export function servicesHref(cloud: Cloud): string {
   return `${CLOUD_PAGES[cloud]}#services`;
 }
-
-/**
- * The install-outcome line, e.g. `67 AWS services ready on :4566. S3, … and 62 more`.
- * Phones show only the first sentence (`.outcome-list` in Layout.astro), so it fits one line.
- */
-export function outcomeMessage(cloud: Cloud): string {
-  const port = `<span class="outcome-port">:${CLOUD_PORTS[cloud]}</span>`;
-  const names = OUTCOME_PREVIEW[cloud];
-  const more = moreLabel(cloud, names).slice(1); // "134 more", without the plus
-  return `${SERVICE_COUNTS[cloud]} ${CLOUD_LABELS[cloud]} services ready on ${port}` +
-    `<span class="outcome-list">. ${names.join(', ')} and <a class="outcome-more" href="${servicesHref(cloud)}" ` +
-    `aria-label="${more} ${CLOUD_LABELS[cloud]} services">${more}</a></span>`;
-}
-
-/** Shown under the install terminal on each cloud page and on /aws/compare. */
-export const OUTCOME_MESSAGES: Record<Cloud, string> = {
-  aws: outcomeMessage('aws'),
-  azure: outcomeMessage('azure'),
-  gcp: outcomeMessage('gcp'),
-  oci: outcomeMessage('oci'),
-};

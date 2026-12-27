@@ -2,51 +2,45 @@
 /**
  * Terminal-first hero shared by the four cloud pages (/aws, /az, /gcp, /oci).
  * Left: a factual headline (the cloud on its localhost port), one sentence, one action.
- * Right: the commands that start the emulator, with the outcome they produce.
+ * Right: the commands that start the emulator, with the one requirement under them.
  * Figures come only from SERVICE_COUNTS, CLOUD_PORTS and the approved list in PRODUCT.md.
  *
  * The `title`, `lead` and `actions` slots replace the copy for pages that are not a
  * cloud page (/aws/compare).
  */
-import { CLOUD_LABELS, CLOUD_PORTS, CLOUD_PACKAGES, OUTCOME_MESSAGES, type Cloud } from '../data/services';
+import { CLOUD_LABELS, CLOUD_PORTS, CLOUD_PACKAGES, type Cloud } from '../data/services';
 
 interface Props {
   cloud: Cloud;
   /** Where the quick start is; other pages that reuse this hero point at the cloud page. */
   quickstart?: string;
-  /** Replaces the mono spec line under the terminal. */
-  facts?: string[];
 }
-const { cloud, quickstart = '#quickstart', facts } = Astro.props;
+const { cloud, quickstart = '#quickstart' } = Astro.props;
 
-/** Per-cloud copy. `lead` is the product sentence; `facts` is the mono spec line under the terminal. */
-const HERO: Record<Cloud, { lead: string; comment: string; commands: string[]; facts: string[]; repo: string }> = {
+/** Per-cloud copy. `lead` is the product sentence. */
+const HERO: Record<Cloud, { lead: string; comment: string; commands: string[]; repo: string }> = {
   aws: {
     lead: 'A free, MIT-licensed AWS emulator and drop-in replacement for LocalStack. Give your coding agents a real AWS to build and test against: no auth token, no account, no bill.',
     comment: '# Install floci-cli, then start floci',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci start', 'eval $(floci env)'],
-    facts: ['24 ms startup', '~13 MiB idle', 'MIT licensed', 'no auth token'],
     repo: 'https://github.com/floci-io/floci',
   },
   azure: {
     lead: 'A free, MIT-licensed Azure emulator with Azurite-compatible connection strings. Give your coding agents a real Azure to build and test against: no account, no subscription, no bill.',
     comment: '# Install floci-cli, then start floci-az',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci az start', 'eval $(floci az env)'],
-    facts: ['24 ms startup', '~13 MiB idle', 'MIT licensed', 'no Azure account'],
     repo: 'https://github.com/floci-io/floci-az',
   },
   gcp: {
     lead: 'A free, MIT-licensed Google Cloud emulator. Give your coding agents a real GCP to build and test against: no project, no billing account, no auth token.',
     comment: '# Install floci-cli, then start floci-gcp',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci gcp start', 'eval $(floci gcp env)'],
-    facts: ['24 ms startup', '~13 MiB idle', 'MIT licensed', 'no GCP project'],
     repo: 'https://github.com/floci-io/floci-gcp',
   },
   oci: {
     lead: 'A free, MIT-licensed Oracle Cloud Infrastructure emulator. Give your coding agents a real OCI to build and test against: no Oracle Cloud account, no uploaded API keys, no bill.',
     comment: '# Install floci-cli, then start floci-oci',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci oci start', 'floci oci setup', 'eval $(floci oci env)'],
-    facts: ['24 ms startup', '~13 MiB idle', 'MIT licensed', 'no Oracle Cloud account'],
     repo: 'https://github.com/floci-io/floci-oci',
   },
 };
@@ -75,11 +69,9 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
 
     <div class="cloud-hero-term">
       <div class="code-block" data-lang={`${pkg} · :${port}`} data-copy-mode="commands"><pre set:html={terminal}></pre></div>
-      <p class="term-outcome" set:html={OUTCOME_MESSAGES[cloud]} />
-      <p class="cloud-hero-facts">{(facts ?? hero.facts).join(' · ')}</p>
       <p class="cloud-hero-needs">
         Needs Docker or Podman running.
-        <a href={quickstart} class="cloud-hero-more">Homebrew, Windows and Docker options</a>
+        <a href={quickstart} class="cloud-hero-more">Other ways to install</a>
       </p>
     </div>
   </div>
@@ -112,7 +104,6 @@ const terminal = [`<span class="comment">${esc(hero.comment)}</span>`, ...hero.c
   }
   .cloud-hero-source:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  .cloud-hero-facts { margin-top: 6px; font-size: 15px; color: var(--text-muted); }
 
   .cloud-hero-needs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 8px; font-size: 15px; color: var(--text-muted); }
   .cloud-hero-more { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--accent); text-decoration: none; }
