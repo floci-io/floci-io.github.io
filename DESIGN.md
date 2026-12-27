@@ -294,7 +294,7 @@ editorial counter-voice.
   below 16px for body text.
 - **Body small / UI / Small:** 16px for secondary paragraphs, card descriptions and form text;
   15px for buttons; 14px for nav links, inline code and dense UI copy.
-- **Label:** uppercase mono for tags, block captions and meta. Never above a section heading.
+- **Label:** uppercase mono for tags, table group rows and meta. Never above a section heading or as a block title.
 - **Code:** terminal contents. 11–12px mono for tabs, copy buttons and the window-bar language
   label.
 - **Micro:** 11px mono for metadata: dates, tags, figure captions, protocol notes, sponsor names.
