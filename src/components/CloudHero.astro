@@ -32,39 +32,39 @@ const HERO: Record<Cloud, { lead: string; comment: string; commands: string[]; r
     repo: 'https://github.com/floci-io/floci-az',
   },
   gcp: {
-    lead: 'A free Google Cloud emulator for you and your coding agents. It works with the official client libraries and never asks for a project or billing account.',
+    lead: 'A free Google Cloud emulator for you and your coding agents. It works with the official client libraries and never asks for a project.',
     comment: '# Install floci-cli, then start floci-gcp',
     commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci gcp start', 'eval $(floci gcp env)'],
     repo: 'https://github.com/floci-io/floci-gcp',
   },
   oci: {
-    lead: 'A free Oracle Cloud emulator for you and your coding agents. It works with the official SDKs and CLI and never asks for an Oracle Cloud account.',
+    lead: 'A free Oracle Cloud emulator for you and your coding agents. It works with the official SDKs and CLI and never asks for an account.',
     comment: '# Install floci-cli, then start floci-oci',
-    commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci oci start', 'floci oci setup', 'eval $(floci oci env)'],
+    commands: ['curl -fsSL https://floci.io/install.sh | sh', 'floci oci start && floci oci setup', 'eval $(floci oci env)'],
     repo: 'https://github.com/floci-io/floci-oci',
   },
 };
 
 const hero = HERO[cloud];
-const label = cloud === 'oci' ? 'Oracle Cloud' : CLOUD_LABELS[cloud];
+const label = CLOUD_LABELS[cloud];
 const port = CLOUD_PORTS[cloud];
 const pkg = CLOUD_PACKAGES[cloud];
 const hue = { aws: 'cloud-aws', azure: 'cloud-az', gcp: 'cloud-gcp', oci: 'cloud-oci' }[cloud];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const lines = (commands: string[]) =>
   [`<span class="comment">${esc(hero.comment)}</span>`, ...commands.map((c) => `<span class="cmd">${esc(c)}</span>`)].join('\n');
-/** The same commands for PowerShell: another install script, and `floci env` piped instead of eval'd. */
+/** The same commands for PowerShell: another install script, `;` for `&&` (5.1 has none), and `floci env` piped instead of eval'd. */
 const powershell = hero.commands.map((c) =>
   c.startsWith('curl ')
     ? 'irm https://floci.io/install.ps1 | iex'
-    : c.replace(/^eval \$\((.+)\)$/, '$1 --shell powershell | Out-String | iex'),
+    : c.replace(/^eval \$\((.+)\)$/, '$1 --shell powershell | Out-String | iex').replace(' && ', '; '),
 );
 ---
 
 <section class={`cloud-hero ${hue}`}>
   <div class="cloud-hero-inner">
     <div class="cloud-hero-copy">
-      <h1 class:list={[{ 'is-long': label.length > 6 }]}><slot name="title"><span class="cloud-hero-name">{label} on</span> <span class="cloud-hero-port">localhost:{port}</span></slot></h1>
+      <h1><slot name="title"><span class="cloud-hero-name">{label} on</span> <span class="cloud-hero-port">localhost:{port}</span></slot></h1>
       <p class="cloud-hero-lead"><slot name="lead">{hero.lead}</slot></p>
       <div class="cloud-hero-actions">
         <slot name="actions">
@@ -99,9 +99,8 @@ const powershell = hero.commands.map((c) =>
     font-size: clamp(40px, 5.2vw, 68px); font-weight: 800;
     line-height: 1.05; letter-spacing: -2px; margin-bottom: 24px;
   }
-  /* "<Cloud> on" stays on one line; a long label (Oracle Cloud) is set a little smaller to fit. */
+  /* The four heroes share one layout, so nothing moves when switching clouds: same line counts, same sizes. */
   .cloud-hero-name { white-space: nowrap; }
-  .cloud-hero h1.is-long { font-size: clamp(36px, 4.1vw, 56px); }
   /* The port is the product's address, set in the cloud's hue (large text, brand tier). */
   .cloud-hero-port { display: block; font-family: var(--mono); font-weight: 700; letter-spacing: -0.04em; color: var(--chip); }
   .cloud-hero-lead { font-size: 18px; line-height: 1.6; color: var(--text-muted); max-width: 32em; margin-bottom: 32px; }
@@ -125,6 +124,11 @@ const powershell = hero.commands.map((c) =>
   @media (max-width: 480px) {
     .cloud-hero h1 { font-size: 36px; letter-spacing: -1px; }
     .cloud-hero-port { font-size: 0.82em; }
+    .cloud-hero-lead { min-height: 8em; } /* five lines */
+    /* Button and GitHub link share one row on every cloud. */
+    .cloud-hero-actions { gap: 12px; }
+    .cloud-hero-actions :global(.btn-primary) { padding-inline: 20px; }
+    .cloud-hero-source { font-size: 15px; }
     /* Wrap the commands, so none is cut off. */
     .cloud-hero-term pre { white-space: pre-wrap; }
   }

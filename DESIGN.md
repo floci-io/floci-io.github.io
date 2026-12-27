@@ -62,10 +62,6 @@ typography:
     fontFamily: "Sora, sans-serif"
     fontSize: "clamp(40px, 5.2vw, 68px)"
     fontWeight: 800
-  display-cloud-long:
-    fontFamily: "Sora, sans-serif"
-    fontSize: "clamp(36px, 4.1vw, 56px)"
-    fontWeight: 800
   display-page:
     fontFamily: "Sora, sans-serif"
     fontSize: "clamp(40px, 6vw, 72px)"
@@ -302,8 +298,8 @@ techy. Space Mono makes labels read like terminal output, and Georgia gives the 
 editorial counter-voice.
 
 ### Hierarchy
-- **Display:** the hero `h1`. 88px at most on the home page, 68px on cloud pages (56px for
-  the long "Oracle Cloud" name), 72px on Labs and Contact. Tight negative tracking that relaxes on
+- **Display:** the hero `h1`. 88px at most on the home page, 68px on cloud pages,
+  72px on Labs and Contact. The four cloud heroes keep the same line counts, so switching doesn't shift. Tight negative tracking that relaxes on
   mobile (-1.5px at ≤768px, -1px at ≤480px).
 - **Headline:** section `h2`s. The heading opens the section; nothing sits above it.
 - **Title (lg / default / sm):** 26 / 22 / 20px card and panel titles, sponsor prices, feature

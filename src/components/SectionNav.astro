@@ -46,6 +46,7 @@ const { cloud, label, links, docsHref } = Astro.props;
   .section-nav-label {
     display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
     font-family: var(--mono); font-size: 12px; letter-spacing: 0.5px; color: var(--text);
+    min-width: 55px; /* fits "Azure", so the links start at the same place on every cloud */
   }
   .section-nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--section-accent); }
   .section-nav-links {
