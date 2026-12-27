@@ -188,8 +188,8 @@ components:
 floci.io reads like a developer's console late in the evening: a deep night-indigo field, quiet
 chrome, and a lit terminal window at the centre of attention. The product is a set of commands you
 run, so the terminal is the main visual object. Install blocks, CLI snippets and agent transcripts
-sit in real window frames with traffic-light dots and a copy button, and they stay dark in both
-themes. Everything around them steps back: thin 1px borders, slate secondary text, one indigo accent,
+sit in real window frames with traffic-light dots and a copy button, dark on the dark theme and
+white on the light one. Everything around them steps back: thin 1px borders, slate secondary text, one indigo accent,
 and Space Mono labels that read like a status line.
 
 Density is generous on marketing surfaces (100px section rhythm, 1100px container, 96px display
@@ -203,7 +203,7 @@ Components are quiet and precise: flat at rest, colour only on state, and moveme
 
 **Key Characteristics:**
 - Night-indigo field (dark default) with a full light theme.
-- The terminal window is the signature object, dark in both themes.
+- The terminal window is the signature object, and it follows the theme.
 - One indigo accent; four cloud hues used as thin markers only.
 - Sora for interface and headlines, Space Mono for labels and code, Georgia for Chronicle editorial.
 - Flat, bordered surfaces; depth comes from tone and 1px lines, not shadows.
@@ -249,8 +249,8 @@ reserved for identity markers and the terminal palette held apart.
   the light theme. On dark the logo uses Starlight. `white` is text on Flock Indigo fills only.
 - **Sponsor Gold** (`sponsor-gold`, `sponsor-gold-day` on light): the gold sponsor tier only.
 - **GCP Yellow** (`gcp-yellow`): "coming soon" badges and the yellow status dot on the GCP page.
-- **Terminal palette** (`term-*`): a GitHub-dark style window that never changes with the theme,
-  including the three window-bar dots (`term-dot-*`).
+- **Terminal palette** (`term-*`): a GitHub-dark style window on the dark theme and a white one on
+  the light theme. Only the three window-bar dots (`term-dot-*`) are the same in both.
   Accent and string colours are tuned to it and are not used outside code.
 
 ### Named Rules
@@ -333,8 +333,8 @@ light-theme correction:
 
 - **Card hover glow** (`box-shadow: 0 12px 32px color-mix(in srgb, var(--chip) 14%, transparent)`):
   a faint cloud-tinted lift on cloud cards, paired with `translateY(-2px)`.
-- **Terminal on light** (`--term-shadow: 0 8px 24px rgba(15, 23, 42, 0.12)`): lets the dark terminal
-  sit on the pale light-theme page. It is `none` on dark.
+- **Terminal on light** (`--term-shadow: 0 4px 16px rgba(15, 23, 42, 0.06)`): lifts the white
+  terminal off the pale light-theme page. It is `none` on dark.
 - **Inset underlines** (`box-shadow: inset 0 -2px 0 <accent>`): active nav, tab and section-nav
   states, drawn as an inset shadow so the box never moves.
 
@@ -393,7 +393,7 @@ outside this scale (2px, 3px, 5px, 20px) are drift. Borders are always
 - **Mobile:** at 960px and below the links collapse behind a 44px burger that animates into an X.
 
 ### Terminal Window (signature component)
-The site's hero object. It is a dark frame in both themes with a 36px window bar holding three
+The site's hero object. It is a frame that follows the theme, with a 36px window bar holding three
 traffic-light dots and a centred mono language label from `data-lang`. Contents are 13px Space
 Mono with a 1.75 line height, using classes for the command, comment, accent and string colours. A
 Copy button sits top right: faint until hover or focus, and green "copied" on success. Tabbed
@@ -411,8 +411,8 @@ rather than scrolling them. Every fenced code block in MDX is wrapped in this fr
 - **Do** pick the cloud-hue tier by use: the brand hue for marks and large type, the text tier for
   small text (see The Two-Tier Hue Rule). Keep cloud hues to dots, 2px lines, icons and accent
   text.
-- **Do** check every change in both themes. The terminal stays dark; everything else follows the
-  theme tokens.
+- **Do** check every change in both themes. Terminals and product screenshots
+  follow the theme like everything else.
 - **Do** keep hover motion to a 1–2px lift and transitions to about 0.15–0.25s, and honour
   `prefers-reduced-motion`.
 - **Do** use neutral `ServiceIcon` glyphs for service grids.

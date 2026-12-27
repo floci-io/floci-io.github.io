@@ -310,12 +310,17 @@ AssertionError: assert 1000 == 1200
               <a href="https://github.com/floci-io/floci-ui" class="btn-ghost btn-sm" target="_blank">floci-ui on GitHub →</a>
             </div>
           </div>
-          <a class="ui-shot" href="/tools/floci-ui-console.png" target="_blank" rel="noopener">
+          <!-- One screenshot per theme; the hidden one is lazy, so it is not downloaded. -->
+          <div>
+          {[["dark", "/tools/floci-ui-console"], ["light", "/tools/floci-ui-console-light"]].map(([theme, src]) => (
+          <a class={`ui-shot ui-shot-${theme}`} href={`${src}.png`} target="_blank" rel="noopener">
             <span class="ui-shot-bar"><span class="ui-shot-url">localhost:4500/console/aws</span></span>
-            <span class="ui-shot-view"><img src="/tools/floci-ui-console-800.webp" srcset="/tools/floci-ui-console-800.webp 800w, /tools/floci-ui-console-1600.webp 1600w" sizes="(max-width: 640px) 240vw, (max-width: 900px) 130vw, 860px" width="1600" height="1000" loading="lazy" decoding="async"
+            <span class="ui-shot-view"><img src={`${src}-800.webp`} srcset={`${src}-800.webp 800w, ${src}-1600.webp 1600w`} sizes="(max-width: 640px) 240vw, (max-width: 900px) 130vw, 860px" width="1600" height="1000" loading="lazy" decoding="async"
               alt="floci-ui Console Home for AWS: runtime reachable, 42 of 48 services available, 70 resources, and a card for each service such as Compute, EKS, Storage and Aurora DSQL with its status and resource count." /></span>
             <span class="sr-only">Open the full-size screenshot</span>
           </a>
+          ))}
+          </div>
         </div>
       </div>
     </div>
@@ -502,6 +507,7 @@ AssertionError: assert 1000 == 1200
     border: 1px solid var(--term-border); background: var(--term-bg); box-shadow: var(--term-shadow);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
+  :global(html.light) .ui-shot-dark, :global(html:not(.light)) .ui-shot-light { display: none; }
   .ui-shot:hover { transform: translateY(-2px); border-color: var(--accent); }
   .ui-shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ui-shot-bar {

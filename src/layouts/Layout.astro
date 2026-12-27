@@ -226,13 +226,19 @@ const schemas = [
 
   @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
-  /* ---- Terminal code blocks: one look everywhere, dark in both themes ---- */
+  /* ---- Terminal code blocks: one look everywhere, following the theme ---- */
   :root {
     --term-bg: #0d1117; --term-bar: #161b22; --term-border: #30363d;
     --term-text: #e6edf3; --term-dim: #8b949e; --term-acc: #a5a9f0; --term-str: #a5d6a7;
     --term-shadow: none;
   }
-  html.light { --term-border: #1f2937; --term-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  html.light {
+    --term-bg: #ffffff; --term-bar: #f1f5f9; --term-border: #cbd5e1;
+    --term-text: #0f172a; --term-dim: #57606a; --term-acc: #5559a7; --term-str: #116329;
+    --term-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  /* Markdown code carries both Shiki themes; the dark one is inline. */
+  html.light .code-block .astro-code, html.light .code-block .astro-code span { color: var(--shiki-light) !important; }
 
   .code-block, .install-block {
     position: relative; overflow: hidden;
@@ -286,11 +292,10 @@ const schemas = [
   .code-tab:hover, .install-tab:hover { color: var(--term-text); }
   .code-tab.active, .install-tab.active { color: var(--term-text); box-shadow: inset 0 -2px 0 var(--term-acc); }
   .code-tab:focus-visible, .install-tab:focus-visible { outline: 2px solid var(--term-acc); outline-offset: -2px; }
-  /* Terminals stay dark in both themes, so cloud markers inside them keep the dark-theme hues. */
-  .code-tabs .cloud-aws { --chip: #FF9900; }
-  .code-tabs .cloud-az  { --chip: #3A9BEF; }
-  .code-tabs .cloud-gcp { --chip: #34A853; }
-  .code-tabs .cloud-oci { --chip: #F0604D; }
+  .code-tabs .cloud-aws { --chip: var(--c-aws); }
+  .code-tabs .cloud-az  { --chip: var(--c-az); }
+  .code-tabs .cloud-gcp { --chip: var(--c-gcp); }
+  .code-tabs .cloud-oci { --chip: var(--c-oci); }
   .code-block.tabbed, .code-tabs + .code-block, .install-tabs ~ .install-block {
     margin-top: 0; border-top: none; border-radius: 0 0 10px 10px;
   }
@@ -316,7 +321,7 @@ const schemas = [
   /* Code blocks built from <br> lines (no <pre>) can't scroll, so long tokens such as keys and OCIDs wrap instead. */
   .code-block:not(:has(pre)) { overflow-wrap: anywhere; }
   .copy-btn:focus-visible { outline: 2px solid var(--term-acc); outline-offset: 2px; }
-  .copy-btn.copied { color: var(--green); border-color: var(--green); pointer-events: none; }
+  .copy-btn.copied { color: var(--green-text); border-color: var(--green-text); pointer-events: none; }
   .skip-link {
     position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
     font-size: 14px; color: var(--bg); background: var(--accent); padding: 8px 16px; border-radius: 0 0 8px 8px;

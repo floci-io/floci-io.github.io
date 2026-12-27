@@ -30,7 +30,9 @@ export default defineConfig({
   integrations: [sitemap(), mdx()],
   markdown: {
     shikiConfig: {
-      theme: 'github-dark',
+      // Dark is inline; Layout.astro switches to --shiki-light in the light theme.
+      themes: { dark: 'github-dark', light: 'github-light-default' },
+      defaultColor: 'dark',
       transformers: [terminalFrame],
     },
   },
