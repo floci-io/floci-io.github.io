@@ -15,7 +15,7 @@ import Footer from '../components/Footer.astro';
 import CloudHero from '../components/CloudHero.astro';
 import CloudClosing from '../components/CloudClosing.astro';
 import ServicesGrid from '../components/ServicesGrid.astro';
-import { CLOUD_LABELS, CLOUD_PACKAGES, CLOUD_PAGES, SERVICE_COUNTS, type Cloud } from '../data/services';
+import { CLOUD_LABELS, SERVICE_COUNTS, type Cloud } from '../data/services';
 import type { CloudService } from '../data/cloud-services';
 
 interface Props {
@@ -39,8 +39,6 @@ const { cloud, title, description, canonical, ogImage, jsonLd, docsHref, service
 // Short keys used by Nav and SectionNav ('az' for Azure).
 const short = ({ aws: 'aws', azure: 'az', gcp: 'gcp', oci: 'oci' } as const)[cloud];
 const label = CLOUD_LABELS[cloud];
-const pkg = CLOUD_PACKAGES[cloud];
-const repo = `https://github.com/floci-io/${pkg}`;
 
 const hasExamples = Astro.slots.has('examples');
 const hasMigrate = Astro.slots.has('migrate');
@@ -52,7 +50,6 @@ const sectionLinks = [
   ...(hasMigrate ? [{ href: '#migrate', label: migrateLabel ?? 'Migrate' }] : []),
 ];
 
-const otherClouds = (Object.keys(CLOUD_PAGES) as Cloud[]).filter((k) => k !== cloud);
 ---
 
 <Layout title={title} description={description} canonical={canonical} ogImage={ogImage} jsonLd={jsonLd}>
@@ -81,15 +78,7 @@ const otherClouds = (Object.keys(CLOUD_PAGES) as Cloud[]).filter((k) => k !== cl
     <CloudClosing cloud={cloud} />
   </main>
 
-  <Footer variant="sub">
-    <div class="footer-links">
-      <a href="/">← All Products</a>
-      <a href={repo} target="_blank">{pkg} on GitHub</a>
-      {otherClouds.map((k) => <a href={CLOUD_PAGES[k]}>{CLOUD_PACKAGES[k]} ({CLOUD_LABELS[k]})</a>)}
-      <a href="https://github.com/floci-io/floci-cli" target="_blank">floci-cli</a>
-      <a href="https://github.com/floci-io/floci-ui" target="_blank">floci-ui</a>
-    </div>
-  </Footer>
+  <Footer />
 </Layout>
 
 <script>

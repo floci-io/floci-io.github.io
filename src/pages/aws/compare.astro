@@ -4,7 +4,6 @@ import Nav from '../../components/Nav.astro';
 import CloudHero from '../../components/CloudHero.astro';
 import SectionNav from '../../components/SectionNav.astro';
 import Footer from '../../components/Footer.astro';
-import { CLOUD_LABELS, CLOUD_PACKAGES, CLOUD_PAGES, type Cloud } from '../../data/services';
 
 const sectionLinks = [
   { href: '#at-a-glance', label: 'At a Glance' },
@@ -107,7 +106,6 @@ const BENCHMARKS = [
   { title: 'Docker Image Size', floci: { value: '~90 MB', bar: 9 }, localstack: { value: '~1.0 GB', bar: 100 } },
 ];
 
-const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
 ---
 
 <Layout
@@ -242,13 +240,7 @@ const clouds = Object.keys(CLOUD_PAGES) as Cloud[];
 
   </main>
 
-  <Footer variant="sub">
-    <div class="footer-links">
-      <a href="/">← All Products</a>
-      <a href="https://github.com/floci-io/floci" target="_blank">floci on GitHub</a>
-      {clouds.map((k) => <a href={CLOUD_PAGES[k]}>{CLOUD_PACKAGES[k]} ({CLOUD_LABELS[k]})</a>)}
-    </div>
-  </Footer>
+  <Footer />
 
 </Layout>
 
