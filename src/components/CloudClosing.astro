@@ -67,10 +67,6 @@ const receipt = [
 </section>
 
 <style>
-  .cloud-aws { --chip: var(--c-aws); }
-  .cloud-az  { --chip: var(--c-az); }
-  .cloud-gcp { --chip: var(--c-gcp); }
-  .cloud-oci { --chip: var(--c-oci); }
   .cloud-closing-inner {
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center;
   }
@@ -84,7 +80,7 @@ const receipt = [
   /* Terminal-palette receipt; dark in both themes like every terminal on the site. */
   .cloud-closing-receipt {
     margin: 0; padding: 22px 24px;
-    background: var(--term-bg); border: 1px solid var(--term-border); border-top: 2px solid var(--chip); border-radius: 10px;
+    background: var(--term-bg); border: 1px solid var(--term-border); border-radius: 10px;
     box-shadow: var(--term-shadow);
     font-family: var(--mono); font-size: 15px;
   }

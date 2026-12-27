@@ -196,7 +196,7 @@ Density is generous on marketing surfaces (100px section rhythm, 1100px containe
 headlines) and calmer in reading surfaces. The Chronicle switches to a Georgia serif voice for
 headlines, pull quotes and subtitles, so engineering writing reads as editorial rather than as a
 product page. The four clouds share one shell and are told apart only by a single accent hue each
-(orange, blue, green, coral), applied to dots, underlines and top borders, never to whole surfaces.
+(orange, blue, green, coral), applied to dots and underlines, never to whole surfaces.
 
 Components are quiet and precise: flat at rest, colour only on state, and movement no larger than a
 1–2px lift. Dark is the default theme; `html.light` is a full peer, not an afterthought.
@@ -231,8 +231,7 @@ reserved for identity markers and the terminal palette held apart.
   their brand hue, while Azure and OCI use the lighter **Sky Signal** (`cloud-azure-text`) and
   **Ember Coral** (`cloud-oci-text`), because the brand hues fall below 4.5:1 on the night
   backgrounds. On light, all four use the darker `-day` variants. They mark identity only: nav
-  hover and active, section-nav dot and underline, install links, card top borders,
-  status dots.
+  hover and active, section-nav dot and underline, install links, status dots.
 
 ### Neutral
 - **Night** (`night`): page background on dark. **Night Raised** (`night-raised`) and **Night
@@ -266,8 +265,8 @@ those variables; they never repeat the hex values.
 text tier: `cloud-azure-text` / `cloud-oci-text` on dark and `-day` on light. Marks, icons, borders
 and large headlines use the brand hue.
 
-**The Thin Marker Rule.** A cloud hue appears as a dot, a 2px underline, a 2px top border or hover
-text, never as a filled surface or a large block of text.
+**The Thin Marker Rule.** A cloud hue appears as a dot, a 2px underline or hover text, never
+as a filled surface, a large block of text, or a coloured line along the top of a card or terminal.
 
 **The Token Rule.** Colours come from the `Layout.astro` custom properties (`--bg*`, `--text*`,
 `--accent*`, `--border*`, `--term-*`). Don't introduce new hardcoded colours. Cloud hues are the one
@@ -353,8 +352,7 @@ Gently rounded and consistent per role: 4px for tags and small chips, 6px for in
 windows (tabs take the top 10px corners, the block the bottom ones), 12px for cards (the dominant
 radius), 14px for larger panels, 16px for feature banners, pills at 100px, and dots at 50%. Values
 outside this scale (2px, 3px, 5px, 20px) are drift. Borders are always
-1px solid. The only heavier stroke is the 2px cloud-hue top border on cloud cards and the 2px inset
-underline for active states.
+1px solid. The only heavier stroke is the 2px inset underline for active states.
 
 ## Components
 
@@ -376,8 +374,7 @@ underline for active states.
 - **Corner Style:** 12px.
 - **Background:** page background (`--bg`) on a raised band, or `--bg2` on a base band.
 - **Shadow Strategy:** none at rest; see Elevation & Depth.
-- **Border:** 1px `--border`. Cloud cards add a 2px cloud-hue top border, and on hover the side
-  borders tint toward the hue.
+- **Border:** 1px `--border`. On hover, cloud card borders tint toward the hue.
 - **Internal Padding:** about 20–22px.
 
 ### Inputs / Fields
