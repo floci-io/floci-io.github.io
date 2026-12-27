@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import InstallTerminal from '../components/InstallTerminal.astro';
 import sponsorsData from '../data/sponsors.json';
 import { tierName } from '../lib/sponsors';
-import { SERVICE_COUNTS, OUTCOME_MESSAGES, CLOUD_LABELS, CLOUD_PORTS, CLOUD_SUMMARIES, CLOUD_PACKAGES, CLOUD_PAGES, CARD_CHIPS, moreLabel, servicesHref, type Cloud } from '../data/services';
+import { SERVICE_COUNTS, CLOUD_LABELS, CLOUD_PORTS, CLOUD_SUMMARIES, CLOUD_PACKAGES, CLOUD_PAGES, CARD_CHIPS, moreLabel, servicesHref, type Cloud } from '../data/services';
 
 // Home-page cloud cards, in nav order. The class matches the --chip colour rules below.
 const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
@@ -42,7 +42,6 @@ const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
 
       <div class="hero-term">
         <InstallTerminal />
-        <p class="term-outcome" set:html={OUTCOME_MESSAGES.aws} />
         <p class="hero-note">
           Needs Docker or Podman running.
           <a href="#install">Homebrew, Windows and other options</a>
@@ -259,7 +258,6 @@ AssertionError: assert 1000 == 1200
           </div>
         </div>
 
-        <p class="term-outcome" set:html={OUTCOME_MESSAGES.aws} />
 
         <p class="install-help">Something not starting? Run <code>floci doctor</code>.</p>
 

@@ -104,11 +104,8 @@ export function outcomeMessage(cloud: Cloud): string {
     `aria-label="${more} ${CLOUD_LABELS[cloud]} services">${more}</a></span>`;
 }
 
-/** Keyed by install-tab id. `cli` and `win` both show the AWS outcome. */
-export const OUTCOME_MESSAGES: Record<string, string> = {
-  cli: outcomeMessage('aws'),
-  brew: outcomeMessage('aws'),
-  win: outcomeMessage('aws'),
+/** Shown under the install terminal on each cloud page and on /aws/compare. */
+export const OUTCOME_MESSAGES: Record<Cloud, string> = {
   aws: outcomeMessage('aws'),
   azure: outcomeMessage('azure'),
   gcp: outcomeMessage('gcp'),
