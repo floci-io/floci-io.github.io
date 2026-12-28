@@ -6,7 +6,6 @@ colors:
   indigo: "#5559A7"
   indigo-mid: "#6368C2"
   indigo-ink: "#44488C"
-  indigo-cream: "#E8E9F8"
   night: "#070B14"
   night-raised: "#161E2E"
   night-sunken: "#0F1520"
@@ -48,9 +47,6 @@ colors:
   logo-ink: "#262425"
   logo-cloud-ink: "#151515"
   white: "#FFFFFF"
-  sponsor-gold: "#E8C574"
-  sponsor-gold-day: "#A67C2E"
-  gcp-yellow: "#fbbc04"
 typography:
   display:
     fontFamily: "Sora, sans-serif"
@@ -138,8 +134,6 @@ rounded:
   terminal: "10px"
   card: "12px"
   panel: "14px"
-  feature: "16px"
-  pill: "100px"
 spacing:
   section-y: "100px"
   section-y-mobile: "60px"
@@ -176,11 +170,6 @@ components:
     typography: "{typography.code}"
     rounded: "{rounded.terminal}"
     padding: "54px 20px 18px"
-  cloud-card:
-    backgroundColor: "{colors.night}"
-    textColor: "{colors.starlight}"
-    rounded: "{rounded.card}"
-    padding: "20px 22px 18px"
   tag:
     backgroundColor: "rgba(85,89,167,0.12)"
     textColor: "{colors.indigo-light}"
@@ -206,7 +195,7 @@ sit in real window frames with traffic-light dots and a copy button, dark on the
 white on the light one. Everything around them steps back: thin 1px borders, slate secondary text, one indigo accent,
 and Space Mono labels that read like a status line.
 
-Density is generous on marketing surfaces (100px section rhythm, 1100px container, 96px display
+Density is generous on marketing surfaces (100px section rhythm, 1100px container, 88px display
 headlines) and calmer in reading surfaces. The Chronicle switches to a Georgia serif voice for
 headlines, pull quotes and subtitles, so engineering writing reads as editorial rather than as a
 product page. The four clouds share one shell and are told apart only by a single accent hue each
@@ -234,8 +223,6 @@ reserved for identity markers and the terminal palette held apart.
   rings, the logo dot, active tab underlines and hover text.
 - **Indigo Dusk** (`indigo-mid`) and **Indigo Ink** (`indigo-ink`): hover and pressed steps of
   the primary (dark and light themes respectively).
-- **Indigo Cream** (`indigo-cream`): the pale tint of the accent, used for soft fills and as text
-  on indigo.
 
 ### Secondary
 - **Cloud hues**, one per emulator, in two tiers. The brand tier is **Cargo Orange**
@@ -261,10 +248,9 @@ reserved for identity markers and the terminal palette held apart.
   Signal Green fails contrast on the light theme.
 - **Logo inks** (`logo-ink`, `logo-cloud-ink`): the wordmark and cloud fills of the floci logo on
   the light theme. On dark the logo uses Starlight. `white` is text on Flock Indigo fills only.
-- **Sponsor Gold** (`sponsor-gold`, `sponsor-gold-day` on light): the gold sponsor tier only.
-- **GCP Yellow** (`gcp-yellow`): "coming soon" badges and the yellow status dot on the GCP page.
 - **Terminal palette** (`term-*`): a GitHub-dark style window on the dark theme and a white one on
   the light theme. Only the three window-bar dots (`term-dot-*`) are the same in both.
+  The `term-*` values above are the dark ones; the light ones live in `Layout.astro`.
   Accent and string colours are tuned to it and are not used outside code.
 
 ### Named Rules
@@ -304,8 +290,8 @@ editorial counter-voice.
 - **Headline:** section `h2`s. The heading opens the section; nothing sits above it.
 - **Title (lg / default / sm):** 26 / 22 / 20px card and panel titles, sponsor prices, feature
   headings.
-- **Body:** 18px running text. Section descriptions are capped at about 540px. The site never goes
-  below 16px for body text.
+- **Body:** 18px running text. Section descriptions are capped at about 540px. Running text
+  never goes below 16px; short notes under terminals and cards may use 15px.
 - **Body small / UI / Small:** 16px for secondary paragraphs, card descriptions and form text;
   15px for buttons; 14px for nav links, inline code and dense UI copy.
 - **Label:** uppercase mono for tags, table group rows and meta. Never above a section heading or as a block title.
@@ -349,8 +335,6 @@ The system is flat. Depth comes from tonal steps (night, then night-sunken, then
 1px borders, not from shadows. The few shadows that exist are responses to state or a
 light-theme correction:
 
-- **Card hover glow** (`box-shadow: 0 12px 32px color-mix(in srgb, var(--chip) 14%, transparent)`):
-  a faint cloud-tinted lift on cloud cards, paired with `translateY(-2px)`.
 - **Terminal on light** (`--term-shadow: 0 4px 16px rgba(15, 23, 42, 0.06)`): lifts the white
   terminal off the pale light-theme page. It is `none` on dark.
 - **Inset underlines** (`box-shadow: inset 0 -2px 0 <accent>`): active nav, tab and section-nav
@@ -368,7 +352,7 @@ position, except a hover lift of 1–2px. Underlines are inset shadows, not bord
 Gently rounded and consistent per role: 4px for tags and small chips, 6px for inline elements
 (heading anchors, small icon buttons), 8px for buttons, nav tools and inputs, 10px for terminal
 windows (tabs take the top 10px corners, the block the bottom ones), 12px for cards (the dominant
-radius), 14px for larger panels, 16px for feature banners, pills at 100px, and dots at 50%. Values
+radius), 14px for larger panels, and dots at 50%. Values
 outside this scale (2px, 3px, 5px, 20px) are drift, except 2px on hairline marks such as bars and dots. Borders are always
 1px solid. The only heavier stroke is the 2px inset underline for active states.
 
@@ -385,14 +369,12 @@ outside this scale (2px, 3px, 5px, 20px) are drift, except 2px on hairline marks
 
 ### Chips (tags and pills)
 - **Tag:** 11px mono on the accent tint (`--accent-dim`) in accent text, 4px radius.
-- **Cloud pill:** a rounded pill with a cloud-hue status dot; the dot carries the colour, the pill
-  stays neutral.
 
 ### Cards / Containers
 - **Corner Style:** 12px.
 - **Background:** page background (`--bg`) on a raised band, or `--bg2` on a base band.
 - **Shadow Strategy:** none at rest; see Elevation & Depth.
-- **Border:** 1px `--border`. On hover, cloud card borders tint toward the hue.
+- **Border:** 1px `--border`.
 - **Internal Padding:** about 20–22px.
 
 ### Inputs / Fields
@@ -414,7 +396,7 @@ outside this scale (2px, 3px, 5px, 20px) are drift, except 2px on hairline marks
 The site's hero object. It is a frame that follows the theme, with a 36px window bar holding three
 traffic-light dots and a centred mono language label from `data-lang`. Contents are 13px Space
 Mono with a 1.75 line height, using classes for the command, comment, accent and string colours. A
-Copy button sits top right: faint until hover or focus, and green "copied" on success. Tabbed
+Copy button sits top right: dim until hover or focus, and green "copied" on success. Tabbed
 variants (install picker, multi-language snippets) replace the window bar with a row of mono tabs,
 where the active tab gets a 2px indigo inset underline. The home install picker wraps its tabs
 rather than scrolling them. Every fenced code block in MDX is wrapped in this frame by

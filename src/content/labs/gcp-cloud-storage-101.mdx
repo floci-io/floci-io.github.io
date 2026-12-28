@@ -56,7 +56,7 @@ No code changes beyond the endpoint.
 docker run -d --name floci-gcp -p 4588:4588 \
   floci/floci-gcp:latest
 
-# wait until it's healthy (the first start takes a few seconds)
+# wait until it's healthy
 until curl -fs http://localhost:4588/health; do sleep 1; done
 ```
 

@@ -56,7 +56,7 @@ The only change to application code is the service endpoint.
 docker run -d --name floci-oci -p 4599:4599 \
   floci/floci-oci:latest
 
-# wait until it's healthy (the first start takes a few seconds)
+# wait until it's healthy
 until curl -fs http://localhost:4599/_floci-oci/health; do
   sleep 1
 done

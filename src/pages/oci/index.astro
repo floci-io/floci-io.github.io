@@ -129,14 +129,14 @@ cat hello-back.txt</span></pre></div>
 <span class="comment"># View logs</span>
 <span class="cmd">floci oci logs</span>
 
-<span class="comment"># Stop the emulator</span>
-<span class="cmd">floci oci stop</span>
-
 <span class="comment"># List enabled OCI services</span>
 <span class="cmd">floci oci services</span>
 
 <span class="comment"># Poll until ready (CI-friendly)</span>
-<span class="cmd">floci oci wait</span></pre></div>
+<span class="cmd">floci oci wait</span>
+
+<span class="comment"># Stop the emulator</span>
+<span class="cmd">floci oci stop</span></pre></div>
 
             <h3 class="qs-step">Start with persistence</h3>
             <div class="code-block" data-lang="bash"><pre
@@ -156,12 +156,15 @@ cat hello-back.txt</span></pre></div>
         <div class="qs-grid">
           <div>
             <h3 class="qs-step">Docker</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># All services on :4599 · socket mount is for Functions and OKE</span>
 <span class="cmd">docker run -d --name floci-oci \
   -p <span class="acc">4599:4599</span> \
   -v /var/run/docker.sock:/var/run/docker.sock \
   floci/floci-oci:<span class="acc">latest</span></span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># All services on :4599 · socket mount is for Functions and OKE</span>
+<span class="cmd">docker run -d --name floci-oci -p <span class="acc">4599:4599</span> -v /var/run/docker.sock:/var/run/docker.sock floci/floci-oci:<span class="acc">latest</span></span></pre></div>
 
             <h3 class="qs-step">docker-compose</h3>
             <div class="code-block" data-lang="yaml"><pre
@@ -174,7 +177,7 @@ cat hello-back.txt</span></pre></div>
       - /var/run/docker.sock:/var/run/docker.sock</span></pre></div>
 
             <h3 class="qs-step">Throwaway key and OCI config</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># Adds a separate [FLOCI] profile; your existing OCI profiles are left untouched</span>
 <span class="cmd">mkdir -p ~/.oci
 [ -f ~/.oci/floci_key.pem ] || openssl genrsa -out ~/.oci/floci_key.pem 2048
@@ -187,9 +190,23 @@ region=us-ashburn-1
 key_file=~/.oci/floci_key.pem
 EOF
 export OCI_CLI_PROFILE=FLOCI</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># Adds a separate [FLOCI] profile; your existing OCI profiles are left untouched</span>
+<span class="cmd">New-Item -ItemType Directory -Force ~/.oci | Out-Null
+if (-not (Test-Path ~/.oci/floci_key.pem)) &#123; docker run --rm alpine/openssl genrsa 2048 | Set-Content ~/.oci/floci_key.pem &#125;
+if (-not (Test-Path ~/.oci/config) -or -not (Select-String -Quiet '^\[FLOCI\]' ~/.oci/config)) &#123; @'
+
+[FLOCI]
+user=ocid1.user.oc1..anyuser
+fingerprint=aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99
+tenancy=ocid1.tenancy.oc1..flocilocaltenancy0000000000000000000000000000000000000000
+region=us-ashburn-1
+key_file=~/.oci/floci_key.pem
+'@ | Add-Content ~/.oci/config &#125;
+$env:OCI_CLI_PROFILE = 'FLOCI'</span></pre></div>
 
             <h3 class="qs-step">Upload a file</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="cmd">export <span class="acc">TENANCY_OCID</span>=ocid1.tenancy.oc1..flocilocaltenancy0000000000000000000000000000000000000000</span>
 <span class="cmd">oci os bucket create \
   --endpoint <span class="acc">http://localhost:4599</span> \
@@ -209,11 +226,26 @@ oci os object get \
   --bucket-name <span class="str">my-bucket</span> \
   --name hello-floci.txt --file hello-back.txt
 cat hello-back.txt</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="cmd"><span class="acc">$env:TENANCY_OCID</span> = 'ocid1.tenancy.oc1..flocilocaltenancy0000000000000000000000000000000000000000'</span>
+
+<span class="comment"># Create a bucket</span>
+<span class="cmd">oci os bucket create --endpoint <span class="acc">http://localhost:4599</span> --namespace-name <span class="str">floci-local</span> --name <span class="str">my-bucket</span> --compartment-id <span class="acc">$env:TENANCY_OCID</span></span>
+
+<span class="comment"># Write a file and upload it</span>
+<span class="cmd"><span class="str">"Oracle Cloud locally: no bill, no drama."</span> | Out-File hello-floci.txt</span>
+<span class="cmd">oci os object put --endpoint <span class="acc">http://localhost:4599</span> --namespace-name <span class="str">floci-local</span> --bucket-name <span class="str">my-bucket</span> --file hello-floci.txt</span>
+
+<span class="comment"># Download it back and read it</span>
+<span class="cmd">oci os object get --endpoint <span class="acc">http://localhost:4599</span> --namespace-name <span class="str">floci-local</span> --bucket-name <span class="str">my-bucket</span> --name <span class="str">hello-floci.txt</span> --file hello-back.txt</span>
+<span class="cmd">Get-Content hello-back.txt</span></pre></div>
           </div>
           <div>
             <h3 class="qs-step">Health check</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="cmd">curl http://localhost:<span class="acc">4599</span>/_floci-oci/health</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="cmd">irm http://localhost:<span class="acc">4599</span>/_floci-oci/health</span></pre></div>
           </div>
         </div>
       </div>
@@ -329,12 +361,6 @@ oci os ns get</span>
 </CloudPage>
 
 <style>
-  :root {
-    --bar-track: rgba(255,255,255,0.05); --row-hover: rgba(255,255,255,0.02);
-  }
-  html.light {
-    --row-hover: rgba(0,0,0,0.02);
-  }
 
   /* CODE */
   .qs-method-tabs { display: flex; gap: 4px; margin-top: 40px; border-bottom: 1px solid var(--border); }

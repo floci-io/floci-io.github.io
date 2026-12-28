@@ -68,7 +68,7 @@ services:
 ```bash
 docker compose up -d
 
-# wait until it's healthy (the first start takes a few seconds)
+# wait until it's healthy
 until curl -fs http://localhost:4577/_floci/health; do sleep 1; done
 ```
 
@@ -82,7 +82,7 @@ floci-az uses the same fixed credentials as Azurite. All Azure SDK tooling expec
 export CONN_STR="DefaultEndpointsProtocol=http;\
 AccountName=devstoreaccount1;\
 AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;\
-BlobEndpoint=http://localhost:4577/devstoreaccount1;"
+BlobEndpoint=http://127.0.0.1:4577/devstoreaccount1;"
 ```
 
 If you use the floci CLI, one command sets everything:
@@ -144,9 +144,9 @@ cat sales-back.csv
 Expected output:
 
 ```
-Name              Blob Type    Blob Tier    Length    Content Type
-----------------  -----------  -----------  --------  --------------
-sales/data.csv    BlockBlob    Hot          155       application/octet-stream
+Name            Blob Type    Blob Tier    Length    Content Type    Last Modified              Snapshot
+--------------  -----------  -----------  --------  --------------  -------------------------  ----------
+sales/data.csv  BlockBlob    Hot          159       text/csv        2026-01-15T10:00:00+00:00
 ```
 
 ---
@@ -162,7 +162,7 @@ CONN = (
     "DefaultEndpointsProtocol=http;"
     "AccountName=devstoreaccount1;"
     "AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;"
-    "BlobEndpoint=http://localhost:4577/devstoreaccount1;"
+    "BlobEndpoint=http://127.0.0.1:4577/devstoreaccount1;"
 )
 
 client = BlobServiceClient.from_connection_string(CONN)
@@ -218,7 +218,7 @@ CONN = (
     "DefaultEndpointsProtocol=http;"
     "AccountName=" + ACCOUNT_NAME + ";"
     "AccountKey=" + ACCOUNT_KEY + ";"
-    "BlobEndpoint=http://localhost:4577/" + ACCOUNT_NAME + ";"
+    "BlobEndpoint=http://127.0.0.1:4577/" + ACCOUNT_NAME + ";"
 )
 
 # Make sure the blob exists before generating the token
@@ -258,7 +258,7 @@ Expected output:
 
 ```
 SAS URL:
-http://localhost:4577/devstoreaccount1/sales-data/sales/data.csv?sv=2020-08-04&...
+http://localhost:4577/devstoreaccount1/sales-data/sales/data.csv?se=2026-01-15T11%3A00%3A00Z&sp=r&...
 
 Content fetched via SAS:
 order_id,region

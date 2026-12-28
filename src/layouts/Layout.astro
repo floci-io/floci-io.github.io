@@ -115,9 +115,8 @@ const schemas = [
     --bg: #070B14; --bg2: #161E2E; --bg3: #0F1520;
     --border: #2A3142; --border-bright: #3D4559;
     --text: #F8FAFC; --text-muted: #94A3B8; --text-dim: #7A889E;
-    --accent: #7A7FD6; --accent-deep: #5559A7; --accent-cream: #E8E9F8;
+    --accent: #7A7FD6; --accent-deep: #5559A7;
     --accent-warm: #6368C2; --accent-dim: rgba(85,89,167,0.12);
-    --indigo: #5559A7; --indigo-mid: #6368C2; --indigo-light: #7A7FD6;
     --green: #22c55e; --red: #ef4444;
     --mono: 'Space Mono', monospace; --sans: 'Sora', sans-serif;
     --nav-bg: rgba(7,11,20,0.92);
@@ -131,7 +130,7 @@ const schemas = [
     --bg: #F8FAFC; --bg2: #F1F5F9; --bg3: #E2E8F0;
     --border: #CBD5E1; --border-bright: #94A3B8;
     --text: #070B14; --text-muted: #475569; --text-dim: #5F6E84;
-    --accent: #5559A7; --accent-cream: #E8E9F8; --accent-warm: #44488C;
+    --accent: #5559A7; --accent-warm: #44488C;
     --accent-dim: rgba(85,89,167,0.1); --nav-bg: rgba(248,250,252,0.92);
     --c-aws: #9A4D00; --c-az: #0067B8; --c-gcp: #1E7E34; --c-oci: #B03A2A;
     --green-text: #1E7E34;
@@ -348,7 +347,7 @@ const schemas = [
   .heading-anchor:hover, .heading-anchor:focus-visible { opacity: 1; }
   .heading-anchor:hover { color: var(--accent); }
   .heading-anchor:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .heading-anchor.copied { color: var(--green); opacity: 1; }
+  .heading-anchor.copied { color: var(--green-text); opacity: 1; }
   @media (hover: none) { .heading-anchor { opacity: 0.4; } }
 
   @keyframes anchor-flash {
@@ -403,7 +402,11 @@ const schemas = [
       var pre = block.querySelector('pre');
       var text;
       if (pre) {
-        text = pre.textContent.trim();
+        // Some blocks hold both shells' version of a line: copy only the one on screen.
+        var shown = pre.cloneNode(true);
+        shown.querySelectorAll(document.documentElement.classList.contains('windows') ? '.unix-only' : '.win-only')
+          .forEach(function(el) { el.remove(); });
+        text = shown.textContent.trim();
       } else {
         // <br>-based block: copy what is rendered. Newlines and indentation in the
         // markup are formatting the browser collapses; only <br> breaks a line and

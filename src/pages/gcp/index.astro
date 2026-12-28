@@ -134,11 +134,11 @@ cat hello-back.txt</span></pre></div>
 <span class="comment"># View logs</span>
 <span class="cmd">floci gcp logs</span>
 
-<span class="comment"># Stop the emulator</span>
-<span class="cmd">floci gcp stop</span>
-
 <span class="comment"># Export env for selected services only</span>
-<span class="cmd unix-only">eval $(floci gcp env --service <span class="str">gcs,pubsub</span>)</span><span class="cmd win-only">floci gcp env --service <span class="str">gcs,pubsub</span> --shell powershell | Out-String | iex</span></pre></div>
+<span class="cmd unix-only">eval $(floci gcp env --service <span class="str">gcs,pubsub</span>)</span><span class="cmd win-only">floci gcp env --service <span class="str">gcs,pubsub</span> --shell powershell | Out-String | iex</span>
+
+<span class="comment"># Stop the emulator</span>
+<span class="cmd">floci gcp stop</span></pre></div>
 
             <h3 class="qs-step">Start with persistence</h3>
             <div class="code-block" data-lang="bash"><pre
@@ -158,22 +158,30 @@ cat hello-back.txt</span></pre></div>
         <div class="qs-grid">
           <div>
             <h3 class="qs-step">docker run</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># All services on :4588 · socket mount is for Cloud Run, Cloud SQL, GKE and Managed Kafka</span>
 <span class="cmd">docker run -d --name floci-gcp \
   -p <span class="acc">4588:4588</span> \
   -v /var/run/docker.sock:/var/run/docker.sock \
   floci/floci-gcp:<span class="acc">latest</span></span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># All services on :4588 · socket mount is for Cloud Run, Cloud SQL, GKE and Managed Kafka</span>
+<span class="cmd">docker run -d --name floci-gcp -p <span class="acc">4588:4588</span> -v /var/run/docker.sock:/var/run/docker.sock floci/floci-gcp:<span class="acc">latest</span></span></pre></div>
 
             <h3 class="qs-step">Set env vars</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># any token works locally</span>
 <span class="cmd">export <span class="acc">CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE</span>=http://localhost:4588/
 export <span class="acc">CLOUDSDK_CORE_PROJECT</span>=floci-local
 export <span class="acc">CLOUDSDK_AUTH_ACCESS_TOKEN</span>=floci</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># any token works locally</span>
+<span class="cmd"><span class="acc">$env:CLOUDSDK_API_ENDPOINT_OVERRIDES_STORAGE</span> = 'http://localhost:4588/'
+<span class="acc">$env:CLOUDSDK_CORE_PROJECT</span> = 'floci-local'
+<span class="acc">$env:CLOUDSDK_AUTH_ACCESS_TOKEN</span> = 'floci'</span></pre></div>
 
             <h3 class="qs-step">Upload a file</h3>
-            <div class="code-block" data-lang="bash"><pre
+            <div class="code-block unix-only" data-lang="bash"><pre
 ><span class="comment"># Create a bucket</span>
 <span class="cmd">gcloud storage buckets create gs://<span class="str">my-bucket</span></span>
 
@@ -188,6 +196,17 @@ gcloud storage cp hello-floci.txt \
   gs://<span class="str">my-bucket</span>/hello-floci.txt \
   hello-back.txt
 cat hello-back.txt</span></pre></div>
+            <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># Create a bucket</span>
+<span class="cmd">gcloud storage buckets create gs://<span class="str">my-bucket</span></span>
+
+<span class="comment"># Write a file and upload it</span>
+<span class="cmd"><span class="str">"No billing alert? Must be floci."</span> | Out-File hello-floci.txt</span>
+<span class="cmd">gcloud storage cp hello-floci.txt gs://<span class="str">my-bucket</span>/hello-floci.txt</span>
+
+<span class="comment"># Download it back and read it</span>
+<span class="cmd">gcloud storage cp gs://<span class="str">my-bucket</span>/hello-floci.txt hello-back.txt</span>
+<span class="cmd">Get-Content hello-back.txt</span></pre></div>
           </div>
           <div>
             <h3 class="qs-step">docker-compose</h3>
@@ -491,13 +510,6 @@ gcloud secrets versions access latest \
 </CloudPage>
 
 <style>
-  /* GCP-specific CSS vars */
-  :root {
-    --bar-track: rgba(255,255,255,0.05); --row-hover: rgba(255,255,255,0.02);
-  }
-  html.light {
-    --row-hover: rgba(0,0,0,0.02);
-  }
 
   /* QUICK START */
   .qs-method-tabs { display: flex; gap: 4px; margin-top: 40px; border-bottom: 1px solid var(--border); }

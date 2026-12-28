@@ -73,7 +73,7 @@ The Docker socket mount lets floci start the floci-duck sidecar on first use.
 ```bash
 docker compose up -d
 
-# wait until it's healthy (the first start takes a few seconds)
+# wait until it's healthy
 until curl -fs http://localhost:4566/_floci/health; do sleep 1; done
 ```
 

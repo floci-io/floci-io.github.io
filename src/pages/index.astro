@@ -42,7 +42,7 @@ const CLOUD_CARDS: { key: Cloud; cls: string }[] = [
         <InstallTerminal />
         <p class="hero-note">
           Needs Docker or Podman running.
-          <a href="#install">Homebrew, Windows and other options</a>
+          <a href="#install">Other ways to install</a>
         </p>
       </div>
     </div>
@@ -113,10 +113,19 @@ AssertionError: assert 1000 == 1200
         </div>
         <div class="agent-rules" id="agent-skill">
           <h3 class="agent-title">Teach your agent once</h3>
-          <div class="code-block" data-lang="bash"><pre
-><span class="comment"># Asks which agents to install it for</span>
+          <div class="code-block unix-only" data-lang="bash"><pre
+><span class="comment"># 1. Install Floci</span>
+<span class="cmd">curl -fsSL <span class="acc">https://floci.io/install.sh</span> | sh</span>
+
+<span class="comment"># 2. Add the skill to your agents</span>
 <span class="cmd">npx skills add <span class="acc">floci-io/floci-cli</span></span></pre></div>
-          <p class="agent-caption"><a href="#install">Install Floci</a> first; <code>npx</code> comes with Node.js. The skill teaches your agent to run the emulators. Floci works with anything that can run a shell command: Claude Code, Codex, Cursor, Kiro, GitHub Copilot, Aider and Gemini CLI.</p>
+          <div class="code-block win-only" data-lang="powershell"><pre
+><span class="comment"># 1. Install Floci</span>
+<span class="cmd">irm <span class="acc">https://floci.io/install.ps1</span> | iex</span>
+
+<span class="comment"># 2. Add the skill to your agents</span>
+<span class="cmd">npx skills add <span class="acc">floci-io/floci-cli</span></span></pre></div>
+          <p class="agent-caption"><code>npx</code> comes with Node.js. The skill teaches your agent to run the emulators. Floci works with anything that can run a shell command: Claude Code, Codex, Cursor, Kiro, GitHub Copilot, Aider and Gemini CLI.</p>
           <details class="agent-manual">
             <summary><span>No skill support? Paste these rules into <code>AGENTS.md</code> or <code>CLAUDE.md</code></span></summary>
           <div class="code-block" data-lang="AGENTS.md"><pre
@@ -124,6 +133,7 @@ AssertionError: assert 1000 == 1200
 - Never run code or tests against a real cloud account. Use floci instead.
 - Start the emulator you need: <span class="acc">`floci start`</span> (AWS), <span class="acc">`floci az start`</span>, <span class="acc">`floci gcp start`</span> or <span class="acc">`floci oci start`</span>.
 - Load its endpoints before running anything: <span class="acc">`eval $(floci env)`</span> (or <span class="acc">`floci az env`</span>, <span class="acc">`floci gcp env`</span>, <span class="acc">`floci oci env`</span>).
+- If each command runs in a new shell, load them every time: <span class="acc">`e="$(floci env)" && eval "$e" && aws s3 ls`</span>.
 - State is disposable: <span class="acc">`floci stop`</span> then <span class="acc">`floci start`</span> gives you a clean cloud.</pre></div>
           </details>
         </div>
@@ -132,12 +142,12 @@ AssertionError: assert 1000 == 1200
 
       <ul class="proof-list reveal">
         <li>
-          <h3>No real credentials, nothing to break.</h3>
-          <p>Agents connect with throwaway keys, so no cloud secret reaches their context or sandbox. Worst case, they reset a local container, not your staging environment or your bill.</p>
+          <h3>No real credentials needed.</h3>
+          <p>Agents work with throwaway keys. If one goes wrong, you reset a container, not your staging environment.</p>
         </li>
         <li>
           <h3>Starts in 24 ms, idles at 13 MiB.</h3>
-          <p>Each emulator is a GraalVM native image in a small container, fast enough to start, test and tear down inside the edit loop. The first run also pulls the image.</p>
+          <p>Each emulator is a GraalVM native image in a small container, fast enough to start, test and tear down between edits. The first run also pulls the image.</p>
         </li>
         <li>
           <h3>Real engines, not mocks.</h3>
@@ -145,7 +155,7 @@ AssertionError: assert 1000 == 1200
         </li>
         <li>
           <h3>MIT, free forever, no auth token.</h3>
-          <p>No sign-up, no API key, no telemetry, no paid tier or feature flags. Every service is available to everyone.</p>
+          <p>No sign-up, no API key, no telemetry, no paid tier, no locked features. Every service is available to everyone.</p>
         </li>
       </ul>
     </div>
@@ -293,8 +303,8 @@ AssertionError: assert 1000 == 1200
 <span class="cmd">floci gcp start</span>   <span class="comment"># GCP</span>
 <span class="cmd">floci oci start</span>   <span class="comment"># OCI</span>
 
-<span class="cmd">floci stop</span>
-<span class="cmd">floci doctor</span></pre></div>
+<span class="cmd">floci doctor</span>
+<span class="cmd">floci stop</span></pre></div>
         </div>
 
         <!-- floci-ui -->
@@ -414,7 +424,7 @@ AssertionError: assert 1000 == 1200
           <h2>Run it locally.</h2>
           <p class="hero-note">
             Needs Docker or Podman running.
-            <a href="#install">Homebrew, Windows and other options</a>
+            <a href="#install">Other ways to install</a>
           </p>
         </div>
         <InstallTerminal />

@@ -71,7 +71,7 @@ services:
 ```bash
 docker compose up -d
 
-# wait until it's healthy (the first start takes a few seconds)
+# wait until it's healthy
 until curl -fs http://localhost:4566/_floci/health; do sleep 1; done
 ```
 
@@ -157,8 +157,8 @@ aws s3 rm s3://raw-data/sales/2024/02/ --recursive
 Expected output from `aws s3 ls s3://raw-data --recursive`:
 
 ```
-2024-01-15 10:00:00        155 sales/2024/01/data.csv
-2024-01-15 10:00:01        156 sales/2024/02/data.csv
+2024-01-15 10:00:00         98 sales/2024/01/data.csv
+2024-01-15 10:00:01         99 sales/2024/02/data.csv
 ```
 
 ---
@@ -172,6 +172,7 @@ Save the following as `presign.py` and run it:
 ```python
 import boto3
 import urllib.request
+from botocore.config import Config
 
 boto_kwargs = dict(
     endpoint_url='http://localhost:4566',
@@ -180,7 +181,7 @@ boto_kwargs = dict(
     aws_secret_access_key='test',
 )
 
-s3 = boto3.client('s3', **boto_kwargs)
+s3 = boto3.client('s3', config=Config(signature_version='s3v4'), **boto_kwargs)
 
 # Make sure the object exists
 s3.create_bucket(Bucket='raw-data')
@@ -249,6 +250,9 @@ cat > policy.json <<'EOF'
   ]
 }
 EOF
+
+# New buckets block public policies, as on real AWS. Allow them on this one
+aws s3api delete-public-access-block --bucket processed-data
 
 aws s3api put-bucket-policy \
   --bucket processed-data \
