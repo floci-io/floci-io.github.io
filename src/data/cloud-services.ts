@@ -249,8 +249,10 @@ export const GCP_SERVICES: CloudService[] = [
   { name: 'Cloud Billing', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs', since: '0.12.0' },
   { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: '0.14.0' },
   { name: 'Cloud DNS', proto: 'REST JSON · zones / record sets', category: 'networking', url: 'https://cloud.google.com/dns/docs', since: '0.15.0' },
-  { name: 'Bigtable', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/bigtable/docs', since: 'main' },
-  { name: 'Cloud FTP', proto: 'REST JSON · control plane', category: 'storage', url: 'https://docs.cloud.google.com/cloud-ftp/overview', since: 'main' },
+  { name: 'Bigtable', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/bigtable/docs', since: '0.17.0' },
+  { name: 'Cloud FTP', proto: 'REST JSON · control plane', category: 'storage', url: 'https://docs.cloud.google.com/cloud-ftp/overview', since: '0.17.0' },
+  { name: 'Artifact Registry', proto: 'REST JSON · Docker registry', category: 'containers', docker: 'default', url: 'https://docs.cloud.google.com/artifact-registry/docs/overview', since: '0.17.0' },
+  { name: 'Service Networking', proto: 'REST JSON · LRO', category: 'networking', url: 'https://docs.cloud.google.com/service-infrastructure/docs/service-networking/getting-started', since: '0.17.0' },
 ];
 
 export const OCI_SERVICES: CloudService[] = [

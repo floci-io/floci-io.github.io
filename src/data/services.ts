@@ -19,7 +19,7 @@
 export const SERVICE_COUNTS = {
   aws: 139,
   azure: 38,
-  gcp: 32,
+  gcp: 34,
   oci: 27,
 } as const;
 

@@ -37,12 +37,12 @@ Container Instances, Container Apps, SignalR, Microsoft Graph, Azure Policy, IoT
 ### floci-gcp (Google Cloud)
 - URL: https://floci.io/gcp/
 - GitHub: https://github.com/floci-io/floci-gcp
-- 32 emulated GCP services on port 4588
+- 34 emulated GCP services on port 4588
 - No project ID or billing account required
 
 Supported services include: Cloud Storage, Pub/Sub, Firestore, Datastore, Secret Manager,
 IAM, Cloud Tasks, Cloud Scheduler, Cloud Run, Cloud SQL, Cloud Functions, Cloud KMS,
-Compute Engine, GKE, BigQuery, Managed Kafka, Cloud Billing Budgets, Cloud DNS, Bigtable, Cloud FTP, and more.
+Compute Engine, GKE, BigQuery, Managed Kafka, Cloud Billing Budgets, Cloud DNS, Bigtable, Cloud FTP, Artifact Registry, and more.
 
 ### floci-oci (Oracle Cloud)
 - URL: https://floci.io/oci/
