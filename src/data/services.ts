@@ -17,9 +17,9 @@
  *   oci   — `*ServiceConfig` accessors on `EmulatorConfig.ServicesConfig`
  */
 export const SERVICE_COUNTS = {
-  aws: 139,
-  azure: 38,
-  gcp: 32,
+  aws: 144,
+  azure: 39,
+  gcp: 34,
   oci: 27,
 } as const;
 

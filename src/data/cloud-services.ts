@@ -144,7 +144,7 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'Fault Injection Service', proto: 'REST JSON', category: 'devtools', url: 'https://docs.aws.amazon.com/fis/', since: '2.0.0' },
   { name: 'CodeGuru Reviewer', proto: 'REST JSON', category: 'devtools', url: 'https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/', since: '2.0.0' },
   { name: 'IAM Access Analyzer', proto: 'REST JSON', category: 'identity', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html', since: '2.1.0' },
-  { name: 'IAM Roles Anywhere', proto: 'REST JSON', category: 'identity', url: 'https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html', since: 'main' },
+  { name: 'IAM Roles Anywhere', proto: 'REST JSON', category: 'identity', url: 'https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html', since: '2.8.0' },
   { name: 'AWS Account', proto: 'REST JSON', category: 'identity', url: 'https://docs.aws.amazon.com/accounts/latest/reference/', since: '2.1.0' },
   { name: 'AppIntegrations', proto: 'REST JSON', category: 'messaging', url: 'https://docs.aws.amazon.com/appintegrations/latest/APIReference/', since: '2.1.0' },
   { name: 'Security Hub', proto: 'REST JSON', category: 'security', url: 'https://docs.aws.amazon.com/securityhub/', since: '2.1.0' },
@@ -175,6 +175,11 @@ export const AWS_SERVICES: CloudService[] = [
   { name: 'Payment Cryptography + Data', proto: 'JSON 1.0 / REST JSON', category: 'security', url: 'https://docs.aws.amazon.com/payment-cryptography/', since: '2.5.0' },
   { name: 'QuickSight', proto: 'REST JSON', category: 'analytics', url: 'https://docs.aws.amazon.com/quicksight/', since: '2.5.0' },
   { name: 'X-Ray', proto: 'REST JSON', category: 'observability', url: 'https://docs.aws.amazon.com/xray/', since: '2.5.0' },
+  { name: 'Performance Insights', proto: 'JSON 1.1', category: 'observability', url: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html', since: '2.8.0' },
+  { name: 'Amplify Hosting', proto: 'REST JSON · builds + sites', category: 'devtools', docker: 'default', url: 'https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html', since: '2.8.0' },
+  { name: 'Amplify Gen 3', proto: 'REST JSON', category: 'devtools', docker: 'default', url: 'https://docs.aws.amazon.com/amplify/', since: '2.8.0' },
+  { name: 'Amplify Backend', proto: 'REST JSON', category: 'devtools', url: 'https://docs.aws.amazon.com/amplify-admin-ui/latest/APIReference/what-is-admin-ui.html', since: '2.8.0' },
+  { name: 'Amplify UI Builder', proto: 'REST JSON', category: 'devtools', docker: 'default', url: 'https://docs.aws.amazon.com/amplifyuibuilder/latest/APIReference/Welcome.html', since: '2.8.0' },
 ];
 
 export const AZURE_SERVICES: CloudService[] = [
@@ -215,7 +220,8 @@ export const AZURE_SERVICES: CloudService[] = [
   { name: 'AI Search', proto: 'ARM · REST JSON · indexes', category: 'analytics', url: 'https://learn.microsoft.com/en-us/azure/search/', since: '0.18.0' },
   { name: 'App Service', proto: 'ARM · HTTP sites · Kudu', category: 'compute', url: 'https://learn.microsoft.com/en-us/azure/app-service/', since: '0.19.0' },
   { name: 'AI Services (Cognitive)', proto: 'ARM · accounts / deployments', category: 'ai', url: 'https://learn.microsoft.com/en-us/azure/ai-services/', since: '0.19.0' },
-  { name: 'Bot Service', proto: 'ARM · Teams connector', category: 'messaging', url: 'https://learn.microsoft.com/en-us/azure/bot-service/', since: 'main' },
+  { name: 'Bot Service', proto: 'ARM · Teams connector', category: 'messaging', url: 'https://learn.microsoft.com/en-us/azure/bot-service/', since: '0.21.0' },
+  { name: 'Data Factory', proto: 'ARM · management plane', category: 'analytics', url: 'https://learn.microsoft.com/en-us/azure/data-factory/', since: '0.21.0' },
 ];
 
 export const GCP_SERVICES: CloudService[] = [
@@ -249,8 +255,10 @@ export const GCP_SERVICES: CloudService[] = [
   { name: 'Cloud Billing', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs', since: '0.12.0' },
   { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: '0.14.0' },
   { name: 'Cloud DNS', proto: 'REST JSON · zones / record sets', category: 'networking', url: 'https://cloud.google.com/dns/docs', since: '0.15.0' },
-  { name: 'Bigtable', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/bigtable/docs', since: 'main' },
-  { name: 'Cloud FTP', proto: 'REST JSON · control plane', category: 'storage', url: 'https://docs.cloud.google.com/cloud-ftp/overview', since: 'main' },
+  { name: 'Bigtable', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/bigtable/docs', since: '0.17.0' },
+  { name: 'Cloud FTP', proto: 'REST JSON · control plane', category: 'storage', url: 'https://docs.cloud.google.com/cloud-ftp/overview', since: '0.17.0' },
+  { name: 'Artifact Registry', proto: 'REST JSON · Docker registry', category: 'containers', docker: 'default', url: 'https://cloud.google.com/artifact-registry/docs', since: '0.17.0' },
+  { name: 'Service Networking', proto: 'REST JSON · LRO', category: 'networking', url: 'https://cloud.google.com/service-infrastructure/docs/service-networking/getting-started', since: '0.17.0' },
 ];
 
 export const OCI_SERVICES: CloudService[] = [

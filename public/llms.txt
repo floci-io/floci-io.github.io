@@ -9,7 +9,7 @@
 ### floci (AWS)
 - URL: https://floci.io/aws/
 - GitHub: https://github.com/floci-io/floci
-- 139 emulated AWS services on port 4566
+- 144 emulated AWS services on port 4566
 - Drop-in LocalStack replacement: same AWS SDK endpoint override, same CLI flags
 - 138× faster startup than LocalStack, 91% less memory
 
@@ -21,28 +21,30 @@ Service Quotas, Control Tower, Lake Formation, EMR Serverless, EMR on EKS, Netwo
 Route 53 Resolver, Managed Prometheus, Amazon Connect, Comprehend, Rekognition,
 Resource Explorer, Fault Injection Service, CodeGuru Reviewer, Security Hub,
 Inspector, Macie, Detective, Verified Permissions, IAM Access Analyzer, IAM Roles Anywhere, DataSync,
-Global Accelerator, Translate, AWS Budgets, AWS Marketplace, and more.
+Global Accelerator, Translate, AWS Budgets, AWS Marketplace, AWS Amplify,
+RDS Performance Insights, and more.
 
 ### floci-az (Azure)
 - URL: https://floci.io/az/
 - GitHub: https://github.com/floci-io/floci-az
-- 38 emulated Azure services on port 4577
+- 39 emulated Azure services on port 4577
 - MIT license: no Azurite license restrictions
 
 Supported services include: Blob Storage, Queue Storage, Table Storage, Azure Functions,
 App Configuration, Key Vault, Event Hubs, Service Bus, Cosmos DB, AKS, Azure SQL,
 Virtual Machines, Cache for Redis, Entra ID, Event Grid, PostgreSQL, MySQL, MariaDB,
-Container Instances, Container Apps, SignalR, Microsoft Graph, Azure Policy, IoT Hub, AI Search, App Service, AI Services, Bot Service, and more.
+Container Instances, Container Apps, SignalR, Microsoft Graph, Azure Policy, IoT Hub, AI Search, App Service, AI Services, Bot Service, Data Factory, and more.
 
 ### floci-gcp (Google Cloud)
 - URL: https://floci.io/gcp/
 - GitHub: https://github.com/floci-io/floci-gcp
-- 32 emulated GCP services on port 4588
+- 34 emulated GCP services on port 4588
 - No project ID or billing account required
 
 Supported services include: Cloud Storage, Pub/Sub, Firestore, Datastore, Secret Manager,
 IAM, Cloud Tasks, Cloud Scheduler, Cloud Run, Cloud SQL, Cloud Functions, Cloud KMS,
-Compute Engine, GKE, BigQuery, Managed Kafka, Cloud Billing Budgets, Cloud DNS, Bigtable, Cloud FTP, and more.
+Compute Engine, GKE, BigQuery, Managed Kafka, Cloud Billing Budgets, Cloud DNS, Bigtable, Cloud FTP,
+Artifact Registry, Service Networking, and more.
 
 ### floci-oci (Oracle Cloud)
 - URL: https://floci.io/oci/
