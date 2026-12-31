@@ -1,0 +1,73 @@
+---
+title: "Release Train: December 2026"
+subtitle: "The Whole Way Through"
+description: "A Git repository becomes a website, a pushed image becomes a running service, a MySQL row lands in Redshift. What the December 31 releases of all four emulators let you do, what to check before you upgrade, and what is still unfinished."
+pubDate: 2026-12-31
+author: hectorvent
+tags: [release, announcement, open-source]
+heroImage: /chronicle/release-train-2026-12/cover.webp
+draft: false
+---
+
+In October, things in Floci started to [really run](/chronicle/release-train-2026-10/). In November, some of them started to [happen on their own](/chronicle/release-train-2026-11/). This time, more of the pieces connect, so you can follow a piece of work from where it starts to where it ends.
+
+A repository becomes a website. An image you push becomes a running service. A row in MySQL ends up in the warehouse. You can walk each of those paths on your laptop now, and see where yours breaks.
+
+- **AWS**: `floci/floci` [2.8.0](https://github.com/floci-io/floci/releases/tag/2.8.0)
+- **Azure**: `floci/floci-az` [0.21.0](https://github.com/floci-io/floci-az/releases/tag/0.21.0)
+- **Google Cloud**: `floci/floci-gcp` [0.17.0](https://github.com/floci-io/floci-gcp/releases/tag/0.17.0)
+- **Oracle Cloud**: `floci/floci-oci` [0.10.0](https://github.com/floci-io/floci-oci/releases/tag/0.10.0)
+
+## What you can do now
+
+**Go from a repository to a website.** AWS Amplify is new in Floci, and it does the work. Point an app at a Git repository and Floci clones it, runs your `amplify.yml` in a container and serves the result ([#12404](https://github.com/floci-io/floci/pull/12404), [#12394](https://github.com/floci-io/floci/pull/12394)). Your tests run before the deploy, and a failed one stops it ([#12600](https://github.com/floci-io/floci/pull/12600)). On Amplify Gen 3, each branch of a backend gets its own PostgreSQL database ([#12801](https://github.com/floci-io/floci/pull/12801)). [@pgermosen](https://github.com/pgermosen) built all of it.
+
+**Go from `docker push` to a running service.** On Google Cloud, push an image to a local Artifact Registry repository and Cloud Run starts it ([#1109](https://github.com/floci-io/floci-gcp/pull/1109), [#1126](https://github.com/floci-io/floci-gcp/pull/1126)). This is [@cefegunay](https://github.com/cefegunay)'s work, and they opened their first pull request to Floci in this same release.
+
+**Move a database into a warehouse.** AWS DMS tasks now carry real data. [@vuthehuyht](https://github.com/vuthehuyht) made them load PostgreSQL, MySQL and MariaDB tables into Redshift, then keep applying changes as they happen ([#11442](https://github.com/floci-io/floci/pull/11442), [#11852](https://github.com/floci-io/floci/pull/11852), [#11988](https://github.com/floci-io/floci/pull/11988)). Once the data is there, a SQL query in Redshift can call a model on a SageMaker endpoint ([#12294](https://github.com/floci-io/floci/pull/12294)).
+
+**Run a DAG the way MWAA runs it.** Airflow 3 environments work ([#11801](https://github.com/floci-io/floci/pull/11801)), and your DAG code now runs as the environment's execution role ([#11972](https://github.com/floci-io/floci/pull/11972)). With IAM enforcement on, a missing permission fails on your laptop first.
+
+**Send metrics, get an alert.** Amazon Managed Service for Prometheus now stores and queries your samples in a real Cortex, evaluates your rules, and sends the alerts to SNS ([#11584](https://github.com/floci-io/floci/pull/11584), [#11597](https://github.com/floci-io/floci/pull/11597)).
+
+**Keep a Bigtable around.** [@snazy](https://github.com/snazy) brought Cloud Bigtable to Google Cloud, one reviewable step at a time: tables, rows, filters, garbage collection and IAM ([#972](https://github.com/floci-io/floci-gcp/pull/972), [#1007](https://github.com/floci-io/floci-gcp/pull/1007), [#1011](https://github.com/floci-io/floci-gcp/pull/1011), [#1094](https://github.com/floci-io/floci-gcp/pull/1094), [#1115](https://github.com/floci-io/floci-gcp/pull/1115)). Choose a persistent storage mode and your rows are still there after a restart.
+
+There's more than fits here. [@jwoa95](https://github.com/jwoa95) added RDS Performance Insights for PostgreSQL ([#11404](https://github.com/floci-io/floci/pull/11404)), [@exoego](https://github.com/exoego) taught EventBridge Scheduler to call almost any AWS action as a target ([#12665](https://github.com/floci-io/floci/pull/12665)), and on Oracle Cloud, load balancers now carry WebSockets ([#264](https://github.com/floci-io/floci-oci/pull/264)). The rest is in the release notes above, and for AWS, where the list outgrew GitHub's page, in the [changelog](https://github.com/floci-io/floci/blob/2.8.0/CHANGELOG.md).
+
+## Before you upgrade
+
+In #006 I wrote about a change that broke a team because it was one line among hundreds in the release notes. So here are the ones I'd want to know about:
+
+- A new MWAA environment that doesn't name a version now gets Airflow 3.3.1. It used to get 2.10.5. Set `FLOCI_SERVICES_MWAA_DEFAULT_VERSION` to keep the old one ([#11801](https://github.com/floci-io/floci/pull/11801)).
+- CloudFormation refuses two things it used to let through: a Lambda function whose name already exists ([#11872](https://github.com/floci-io/floci/pull/11872)), and a security group port that isn't a number ([#12683](https://github.com/floci-io/floci/pull/12683)). AWS refuses them too.
+- On Google Cloud, a BigQuery subscription in Pub/Sub needs its table to exist first ([#1016](https://github.com/floci-io/floci-gcp/pull/1016)).
+
+And one that goes the other way: since 0.16.0, our Azure image didn't start on some older x86 processors. [@glaziermag](https://github.com/glaziermag) found out why and fixed it ([#1037](https://github.com/floci-io/floci-az/pull/1037)). If that was you, please try again, and sorry.
+
+## What this is preparing
+
+**One copy of the plumbing.** [floci-core](https://github.com/floci-io/floci-core), the code all four emulators share, went from 0.2.0 to 0.6.1 since the last train. All four now run the same embedded DNS server ([#12312](https://github.com/floci-io/floci/pull/12312), [#1078](https://github.com/floci-io/floci-az/pull/1078), [#1052](https://github.com/floci-io/floci-gcp/pull/1052), [#245](https://github.com/floci-io/floci-oci/pull/245)). It already paid off once: a write that failed to reach the disk could be reported as saved, and one fix in floci-core corrected it for every cloud. Azure, Google Cloud and Oracle Cloud got it in an extra release on December 16. On AWS it ships today. Container lifecycle and TLS are the big pieces [still to move](https://github.com/floci-io/floci-core/issues/48).
+
+Plenty is still unfinished. Amplify can't build a plain Next.js app yet: it needs an adapter that writes a deploy manifest. DMS moves data into Redshift, and tasks for any other target still only pretend to run. Azure Data Factory is new, but it doesn't run pipelines. If one of those is in your way, please open an issue and tell me what you were trying to do.
+
+## Thank you
+
+90 people merged 1,700 pull requests in the sixteen days behind this release, in the middle of the holidays. [@omatheusmesmo](https://github.com/omatheusmesmo) and [@sethbacon](https://github.com/sethbacon) each landed work in all four emulators. For 34 people, it was the first time they contributed to any of them. Thank you for spending some of that time with us, and welcome:
+
+[@AbdAlrahmanAlQaroot](https://github.com/floci-io/floci-az/pull/1051), [@AbdulrahmanXAmer](https://github.com/floci-io/floci/pull/12310), [@akshattamrakar08](https://github.com/floci-io/floci/pull/12403), [@Andrew-Velox](https://github.com/floci-io/floci/pull/11480), [@ArtemisMucaj](https://github.com/floci-io/floci-az/pull/949), [@atoom](https://github.com/floci-io/floci-az/pull/1046), [@cefegunay](https://github.com/floci-io/floci-gcp/pull/1022), [@DavidGao520](https://github.com/floci-io/floci/pull/12649), [@duynhne](https://github.com/floci-io/floci/pull/12786), [@ekisu](https://github.com/floci-io/floci/pull/11684), [@fatihuzuntas](https://github.com/floci-io/floci/pull/11822), [@filimonovadm](https://github.com/floci-io/floci/pull/12683), [@FilipNowakowicz](https://github.com/floci-io/floci-az/pull/1104), [@gejun123456](https://github.com/floci-io/floci/pull/13075), [@georgegebbett](https://github.com/floci-io/floci/pull/11506), [@gerbenvds](https://github.com/floci-io/floci/pull/11437), [@glaziermag](https://github.com/floci-io/floci-az/pull/1037), [@helmipradita](https://github.com/floci-io/floci-gcp/pull/1026), [@inevident](https://github.com/floci-io/floci/pull/12717), [@KrishnDhola](https://github.com/floci-io/floci/pull/12140), [@Malay-dev](https://github.com/floci-io/floci-az/pull/1087), [@ManoharUchiha](https://github.com/floci-io/floci/pull/12846), [@maxkuo-gc](https://github.com/floci-io/floci/pull/11280), [@michaelgiraldo](https://github.com/floci-io/floci/pull/11535), [@naslouby-salahe](https://github.com/floci-io/floci/pull/12457), [@quantum-shubham](https://github.com/floci-io/floci/pull/12690), [@rodrigolimaivt](https://github.com/floci-io/floci/pull/11777), [@ryrk1020](https://github.com/floci-io/floci/pull/11990), [@SamuelIVX](https://github.com/floci-io/floci/pull/10954), [@shmaliy](https://github.com/floci-io/floci/pull/12669), [@skanushka](https://github.com/floci-io/floci/pull/13071), [@Subhasis0007](https://github.com/floci-io/floci/pull/13003), [@tripleWhammy](https://github.com/floci-io/floci/pull/11400), [@varanauskas](https://github.com/floci-io/floci/pull/12015).
+
+Sponsors keep Floci free. Sponsorship buys gratitude and nothing else, so here is the gratitude:
+
+- **Gold**: [IceGuard](https://github.com/iceguard) and [Softmax](https://softmax.com/)
+- **Community**: [AutoScout24](https://www.autoscout24.com), [Nexxion AI](https://nexxion.ai/), [Rod Jenkins](https://github.com/scriptmonkey), [RangeWX](https://rangewx.com) and [Kris Monsen](https://github.com/N35N0M)
+- **Friends of the Flock**: [chant](https://intentius.io/chant), [Blake Girardot](https://github.com/Blake-Loveland), [Allan Pereira Abrahão](https://github.com/all-an), [Matheus Oliveira](https://github.com/omatheusmesmo), [Daniel Silva](https://github.com/danielsilva-loanpro), [Dmitry Spikhalsky](https://github.com/Spikhalskiy), [Ethan Troy](https://github.com/ethanolivertroy), [Ramperto Pasaribu](https://github.com/ramperto), [kk](https://github.com/kannandreams), [Albert E. Hidalgo Taveras](https://github.com/itsalb3rt), [Eduardo Lugo Vela](https://github.com/JESUSLUG) and [Nickalus Brewer](https://github.com/Nickalus12)
+
+Thanks as well to everyone sponsoring privately.
+
+Floci stays free, MIT-licensed, no gates, no telemetry.
+
+The next release is on Friday, January 15, together with State of the Flock #007. Happy New Year.
+
+Join the Flock: [GitHub](https://github.com/floci-io/floci) · [r/floci](https://reddit.com/r/floci) · [Slack](https://floci.io/slack) · [floci.io](http://floci.io)
+
+Any Cloud. Locally. Let's keep Emulating.
